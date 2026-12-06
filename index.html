@@ -1143,18 +1143,7 @@
     .theme-sky, .theme-sky::after, .stripe-donate-btn, .stripe-donate-btn::after { animation: none !important; }
   }
 
-  /* ---- Spin the wheel + free tools ---- */
-  .wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0 6px}
-  .wheel-box{position:relative;width:min(300px,78vw);aspect-ratio:1}
-  .wheel-box canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 0 18px rgba(126,204,192,.18))}
-  .wheel-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--glow);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));z-index:2}
-  .wheel-hub{position:absolute;inset:0;margin:auto;width:22%;height:22%;border-radius:50%;background:var(--deep);border:1px solid rgba(126,204,192,.45);display:grid;place-items:center;color:var(--glow);font-size:1.1rem;cursor:pointer;z-index:2}
-  .spin-btn{font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);background:var(--teal-light);border:none;border-radius:999px;padding:10px 22px;cursor:pointer;transition:transform .15s,opacity .2s}
-  .spin-btn:hover{transform:translateY(-1px)} .spin-btn:disabled{opacity:.55;cursor:default}
-  .wheel-result{min-height:62px;width:100%;text-align:center;font-size:.8rem;color:var(--mist)}
-  .wheel-result a{display:inline-block;margin-top:8px;color:var(--glow);text-decoration:none;border:1px solid rgba(126,204,192,.35);padding:8px 16px;border-radius:2px}
-  .wheel-result a:hover{background:rgba(126,204,192,.08)}
-  .wheel-hint{font-size:.68rem;opacity:.7;text-align:center;margin:0}
+  /* ---- Free tools ---- */
   .tool-note{font-size:.7rem;opacity:.7;text-align:center;margin:12px 0 0}
 </style>
 </head>
@@ -1215,23 +1204,23 @@
   </header>
 
 
-  <!-- Spin the Wheel -->
+  <!-- Spin the Wheel (app) -->
   <div class="accordion-section">
   <button class="accordion-toggle" onclick="toggleAccordion(this)" aria-expanded="false">
     <div class="section-label">[ spin the wheel ]</div>
     <span class="accordion-chevron">✦</span>
   </button>
   <div class="accordion-body">
-    <div class="wheel-wrap">
-      <p class="wheel-hint">not sure where to wander? let the wheel choose.</p>
-      <div class="wheel-box">
-        <div class="wheel-pointer" aria-hidden="true"></div>
-        <canvas id="fs-wheel" width="600" height="600" aria-label="Wheel of Feral Scripture links"></canvas>
-        <div class="wheel-hub" id="fs-wheel-hub" role="button" aria-label="Spin the wheel">✦</div>
+  <div class="links-stack">
+    <a class="link-card" href="wheel.html">
+      <div class="link-icon">🎡</div>
+      <div class="link-text">
+        <div class="link-title">Turn the Wheel — Feral Scripture</div>
+        <div class="link-desc">spin through the photographs, poems, prints & shop</div>
       </div>
-      <button class="spin-btn" id="fs-spin" type="button">spin ✦</button>
-      <div class="wheel-result" id="fs-wheel-result" aria-live="polite"></div>
-    </div>
+      <div class="link-arrow">→</div>
+    </a>
+  </div>
   </div>
   </div><!-- /accordion wheel -->
 
@@ -1418,6 +1407,14 @@
       <div class="link-text">
         <div class="link-title">Pull a Card — Feral Scripture Oracle</div>
         <div class="link-desc">a free daily card: one photograph, one verse, one question</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+    <a class="link-card" href="wheel.html">
+      <div class="link-icon">🎡</div>
+      <div class="link-text">
+        <div class="link-title">Turn the Wheel</div>
+        <div class="link-desc">spin through the photographs, poems, prints & shop</div>
       </div>
       <div class="link-arrow">→</div>
     </a>
@@ -2070,63 +2067,6 @@ function toggleAccordion(btn) {
 }
 </script>
 
-<script>
-(function(){
-  var SEG=[
-    {t:'Substack',d:'poetry & prose',u:'https://substack.com/@feralscripture',e:'✍'},
-    {t:'Pull a Card',d:'the free oracle',u:'oracle.html',e:'🃏',same:true},
-    {t:'DJ Shhh',d:'live mixes on YouTube',u:'https://youtube.com/playlist?list=PL4pnJsLs32lmbtdQSGFqY7EcpRJ9SkHZi&s',e:'🎧'},
-    {t:'Etsy',d:'Call It a Vibe prints',u:'https://callitavibe.etsy.com',e:'🖼️'},
-    {t:'Instagram',d:'a lens through my eyes',u:'https://instagram.com/0rganicmechanic',e:'📷'},
-    {t:'Feral Market',d:'eggs, plants, words',u:'https://luma.com/kafw4g5v',e:'🥚'},
-    {t:'Farmish',d:'grow with me',u:'https://app.getfarmish.com/profile/628ae3a6-0407-47c5-b42b-221371102b50',e:'🌱'},
-    {t:'Golden Hour',d:'poems & coffee',u:'https://luma.com/m8plhiy9',e:'☕'},
-    {t:'Coffee',d:'buy me a coffee: feral beginnings',u:'https://buymeacoffee.com/feralscripture',e:'🌿'}
-  ];
-  var COL=['#2a8a7a','#5a3f7a','#4e7a5c','#5a8fbf','#8b6db5','#3db89e','#72b08a','#6a5a9a','#2f6f8f'];
-  var cv=document.getElementById('fs-wheel'); if(!cv) return;
-  var g=cv.getContext('2d'), N=SEG.length, R=300, rot=0, spinning=false;
-  var btn=document.getElementById('fs-spin'), hub=document.getElementById('fs-wheel-hub'), out=document.getElementById('fs-wheel-result');
-  function draw(){
-    g.clearRect(0,0,600,600); g.save(); g.translate(300,300); g.rotate(rot);
-    for(var i=0;i<N;i++){
-      var a0=i*2*Math.PI/N, a1=(i+1)*2*Math.PI/N;
-      g.beginPath(); g.moveTo(0,0); g.arc(0,0,R-6,a0,a1); g.closePath();
-      g.fillStyle=COL[i%COL.length]; g.globalAlpha=.88; g.fill(); g.globalAlpha=1;
-      g.strokeStyle='rgba(11,15,20,.9)'; g.lineWidth=3; g.stroke();
-      g.save(); g.rotate((a0+a1)/2); g.textAlign='right'; g.fillStyle='#eef6f4';
-      g.font='600 26px "Space Mono", monospace'; g.fillText(SEG[i].t,R-34,9);
-      g.restore();
-    }
-    g.beginPath(); g.arc(0,0,R-6,0,2*Math.PI); g.strokeStyle='rgba(126,204,192,.55)'; g.lineWidth=4; g.stroke();
-    g.restore();
-  }
-  // Fix the Farmish URL to match the existing link on the page exactly
-  var fm=[].slice.call(document.querySelectorAll('a[href*="getfarmish.com"]'))[0]; if(fm) SEG[6].u=fm.getAttribute('href');
-  function spin(){
-    if(spinning) return; spinning=true; btn.disabled=true; out.innerHTML='';
-    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var pick=Math.floor(Math.random()*N), seg=2*Math.PI/N;
-    // pointer sits at the top (-90deg); land pick's centre there
-    var target=-Math.PI/2-(pick+.5)*seg+(Math.random()-.5)*seg*.6;
-    var cur=rot%(2*Math.PI); var delta=((target-cur)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
-    var total=delta+(reduce?0:2*Math.PI*(5+Math.floor(Math.random()*3)));
-    var start=rot, t0=performance.now(), dur=reduce?300:4200;
-    function step(now){
-      var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,4);
-      rot=start+total*e; draw();
-      if(p<1) requestAnimationFrame(step); else done(pick);
-    }
-    requestAnimationFrame(step);
-  }
-  function done(i){
-    spinning=false; btn.disabled=false; var s=SEG[i];
-    out.innerHTML='<div>the wheel says: <strong style="color:var(--glow)">'+s.e+' '+s.t+'</strong> — '+s.d+'</div>'+
-      '<a href="'+s.u+'"'+(s.same?'':' target="_blank" rel="noopener"')+'>go there →</a>';
-  }
-  btn.addEventListener('click',spin); hub.addEventListener('click',spin);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw); draw();
-})();
-</script>
+
 </body>
 </html>
