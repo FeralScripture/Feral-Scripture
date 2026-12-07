@@ -1144,6 +1144,10 @@
   }
 
   /* ---- Free tools ---- */
+
+  .letter-block{margin:6px 0 34px;padding:18px 16px 14px;border:1px solid rgba(126,204,192,.22);background:rgba(10,14,18,.45);border-radius:4px;text-align:center}
+  .letter-copy{font-size:.92rem;line-height:1.6;margin:0 0 12px;opacity:.9}
+  .letter-frame{width:100%;max-width:480px;height:320px;border:0;border-radius:4px;background:#fff;display:block;margin:0 auto}
   .tool-note{font-size:.7rem;opacity:.7;text-align:center;margin:12px 0 0}
 </style>
 </head>
@@ -1203,26 +1207,6 @@
 
   </header>
 
-
-  <!-- Spin the Wheel (app) -->
-  <div class="accordion-section">
-  <button class="accordion-toggle" onclick="toggleAccordion(this)" aria-expanded="false">
-    <div class="section-label">[ spin the wheel ]</div>
-    <span class="accordion-chevron">✦</span>
-  </button>
-  <div class="accordion-body">
-  <div class="links-stack">
-    <a class="link-card" href="wheel.html">
-      <div class="link-icon">🎡</div>
-      <div class="link-text">
-        <div class="link-title">Turn the Wheel — Feral Scripture</div>
-        <div class="link-desc">spin through the photographs, poems, prints & shop</div>
-      </div>
-      <div class="link-arrow">→</div>
-    </a>
-  </div>
-  </div>
-  </div><!-- /accordion wheel -->
 
   <!-- The Words -->
   <div class="accordion-section">
@@ -1410,10 +1394,18 @@
       </div>
       <div class="link-arrow">→</div>
     </a>
+    <a class="link-card" href="studio/">
+      <div class="link-icon">✒️</div>
+      <div class="link-text">
+        <div class="link-title">Poem Post Studio</div>
+        <div class="link-desc">set your own words on my photographs, then download the post</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
     <a class="link-card" href="wheel.html">
       <div class="link-icon">🎡</div>
       <div class="link-text">
-        <div class="link-title">Turn the Wheel</div>
+        <div class="link-title">Turn the Wheel — Feral Scripture Hub</div>
         <div class="link-desc">spin through the photographs, poems, prints & shop</div>
       </div>
       <div class="link-arrow">→</div>
@@ -1422,6 +1414,14 @@
   <p class="tool-note">more free tools are on the way ✦</p>
   </div>
   </div><!-- /accordion tools -->
+
+
+  <!-- The Sunday Letter (Substack signup) -->
+  <div class="section-label centered">[ the sunday letter ]</div>
+  <div class="letter-block">
+    <p class="letter-copy">one card, one poem, one question, every Sunday morning.<br>free, and you can leave anytime.</p>
+    <iframe class="letter-frame" src="https://feralscripture.substack.com/embed" title="Subscribe to Feral Scripture on Substack" loading="lazy" scrolling="no"></iframe>
+  </div>
 
   <!-- Manifesto -->
   <div class="manifesto">
