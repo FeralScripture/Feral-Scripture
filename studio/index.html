@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poem Post Studio | Feral Scripture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Special+Elite&family=Karla:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working studio; the post is the hero, controls stay calm and quick.
+   IDEA: a darkroom light table: the print in the middle, tools in a tray beside it.
+   PICTURE: the live canvas preview, large, updating with every change.
+   COLOUR and TYPE: charcoal tray, bone paper, rust action colour; Karla for tools, poem fonts in the canvas.
+   LAYOUT: canvas left, tray right; stacks to canvas then tray on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ece7dd,#151514);--tray:light-dark(#f7f4ee,#1f1f1d);--ink:light-dark(#1d1c1a,#ece7dd);--mute:light-dark(#6a655c,#a39e93);--line:light-dark(#d8d1c4,#34332f);--rust:#b84a30}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a href="../" style="position:relative;display:inline-block;margin:12px 0 0 12px;z-index:50;font:600 13px Karla,system-ui,sans-serif;color:#efe8da;background:rgba(15,20,18,.72);border:1px solid rgba(239,232,218,.25);padding:6px 12px;border-radius:999px;text-decoration:none">&larr; Feral Scripture</a>
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;padding:18px max(3vw,14px) 8px}
+h1{margin:0;font:600 clamp(28px,4vw,40px)/1.05 'Fraunces',serif}
+.top p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:18px;padding:8px max(3vw,14px) 40px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:12px;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/22px 22px;border-radius:14px;padding:14px;display:grid;place-items:center;min-height:360px}
+@media(max-width:860px){.stage{position:relative;top:0}}
+canvas#cv{max-width:100%;max-height:78vh;height:auto;border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.35);cursor:grab;touch-action:none}
+.stage small{color:var(--mute);margin-top:8px}
+.tray{background:var(--tray);border:1px solid var(--line);border-radius:14px;padding:6px 16px 16px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+details:last-of-type{border-bottom:0}
+summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+select,input[type=text],textarea{width:100%;font:16px Karla,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px}
+textarea{min-height:110px;font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic}
+input[type=range]{width:100%;accent-color:var(--rust);min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:600 14px Karla,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 13px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.go{background:var(--rust);color:#fff;border-color:var(--rust);width:100%;font-size:16px;margin-top:12px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:230px;overflow:auto;padding:2px}
+.strip button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;aspect-ratio:1;background:#000;cursor:pointer}
+.strip button[aria-pressed=true]{border-color:var(--rust)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.fams{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.fams button{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.fams button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.cap{white-space:pre-wrap;background:transparent;border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:14.5px;min-height:90px}
+#out{display:none;margin-top:12px}#out img{width:100%;border-radius:8px}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+<div class="top"><div><h1>Poem Post Studio</h1><p>Turn any line and any photograph into a post, a pin, a story or a listing image.</p></div></div>
+<div class="wrap">
+ <div class="stage"><canvas id="cv" width="1080" height="1350" aria-label="Post preview"></canvas><small>Drag the photo to reposition it.</small></div>
+ <div class="tray">
+  <details open><summary>Format</summary>
+   <div class="seg" id="fmt"></div>
+  </details>
+  <details open><summary>Words</summary>
+   <label for="preset">Start from a Feral Scripture excerpt</label>
+   <select id="preset"></select>
+   <label for="verse">Verse (one line per line)</label>
+   <textarea id="verse"></textarea>
+   <label for="credit">Credit line</label>
+   <input type="text" id="credit">
+   <label for="handle">Handle or shop name (optional)</label>
+   <input type="text" id="handle" placeholder="e.g. your Etsy shop name">
+  </details>
+  <details open><summary>Photo</summary>
+   <div class="fams" id="fams" aria-label="Filter by colour"></div>
+   <div class="strip" id="strip"></div>
+   <label for="own">Or use your own photo</label>
+   <input type="file" id="own" accept="image/*">
+   <label for="zoom">Zoom</label><input type="range" id="zoom" min="100" max="250" value="100">
+  </details>
+  <details open><summary>Style</summary>
+   <label>Layout</label><div class="seg" id="lay"></div>
+   <label>Typeface</label><div class="seg" id="font"></div>
+   <label for="size">Text size</label><input type="range" id="size" min="60" max="160" value="100">
+   <label>Text position</label><div class="seg" id="pos"></div>
+   <label for="dark">Shade behind text</label><input type="range" id="dark" min="0" max="90" value="45">
+   <label>Ink</label><div class="seg" id="ink"></div>
+  </details>
+  <details><summary>Caption and hashtags</summary>
+   <label for="goal">What is this post for?</label>
+   <select id="goal"><option value="poem">Sharing a poem</option><option value="print">Selling a print</option><option value="book">The poetry book</option><option value="photo">The photo book</option><option value="oracle">The oracle deck</option></select>
+   <label>Caption (edit freely, then copy)</label>
+   <div class="cap" id="cap" contenteditable="true"></div>
+   <button class="btn" id="copy" style="margin-top:8px">Copy caption</button>
+  </details>
+  <button class="btn go" id="save">Save image</button>
+  <p class="note" id="saveNote">Saves a full-resolution PNG.</p>
+  <div id="out"><p class="note">Press and hold (or right-click) the image to save it.</p><img alt="Finished post"></div>
+ </div>
+</div>
+<script id="data" type="application/json">{"poems": [{"title": "The Geometry of Light", "photo": "fs-199", "lines": ["let it find me like dawn:", "soft, unarmed,", "and ready to begin again"], "ask": "What would you begin again, if no one were watching?"}, {"title": "Cosmological Patience", "photo": "fs-155", "lines": ["Love is an axiom older than language —", "patient as sediment,", "as understanding as water", "finding its level in the dark."], "ask": "Where in your life are you being asked to wait?"}, {"title": "Yourself", "photo": "fs-028", "lines": ["Be patient with yourself", "Be kind to yourself", "Give yourself grace"], "ask": "When did you last give yourself grace?"}, {"title": "From Within", "photo": "fs-198", "lines": ["Peace is never lost", "Peace is found from within"], "ask": "What peace have you been looking for outside yourself?"}, {"title": "Just Love", "photo": "fs-056", "lines": ["Just. Love. Endlessly."], "ask": "Who deserves your simplest love today?"}, {"title": "Unfolding", "photo": "fs-063", "lines": ["Just as a flowering bud", "Must blossom to the world", "For all to cherish and love", "In perfect divinity", "So shall you"], "ask": "What is quietly blossoming in you right now?"}, {"title": "Onward", "photo": "fs-112", "lines": ["I continue", "I rise", "I press on", "I. Move. Forward"], "ask": "What would moving forward look like this week, in one small step?"}, {"title": "Breaking Waves", "photo": "fs-044", "lines": ["Waves crash along the shore", "Coming and Going", "Leaving and Taking", "Just as people do"], "ask": "Who has come and gone, and what did they leave behind?"}, {"title": "Endless Ocean", "photo": "fs-180", "lines": ["The only guarantee", "Any of us have", "Is perpetual change"], "ask": "What is changing that you keep treating as permanent?"}, {"title": "There is More", "photo": "fs-148", "lines": ["And I see beauty in all of it", "And I know beauty is real"], "ask": "Where did you last see something beautiful and believe it?"}, {"title": "WiLD", "photo": "fs-010", "lines": ["Life is Wild?", "Why?", "In a good way."], "ask": "What happened lately that made no sense and all the sense it needed?"}, {"title": "Canmore Snowfall", "photo": "fs-197", "lines": ["Each falling snowflake a memory, a secret, a story,", "waiting for those who search the skies to listen —"], "ask": "What memory falls on you like snow?"}, {"title": "Happy", "photo": "fs-068", "lines": ["I will be happy.", "I am happy."], "ask": "What would you choose if happiness were a decision?"}, {"title": "Day of Hope", "photo": "fs-050", "lines": ["I hope one day", "For another day"], "ask": "What do you hope for, just for tomorrow?"}, {"title": "Give Love", "photo": "fs-014", "lines": ["Give yourself the same love", "The same love that you give persistently to others"], "ask": "Who do you love more generously than you love yourself?"}, {"title": "Transformative", "photo": "fs-141", "lines": ["The experiences", "We share", "Become Transformative"], "ask": "Which shared moment changed you?"}, {"title": "Life Lives", "photo": "fs-160", "lines": ["It all exists…", "It Lives", "Within you"], "ask": "What abundance is already within reach?"}, {"title": "Impermanence", "photo": "fs-024", "lines": ["For Love is Always the answer", "To All of the questions"], "ask": "What question are you trying to answer without love?"}, {"title": "Peace", "photo": "fs-113", "lines": ["Look", "To the future", "To find peace", "In mind", "For Peace", "Of Mind"], "ask": "What would it mean to look forward instead of back?"}, {"title": "Star Gazing", "photo": "fs-204", "lines": ["Galaxies swirling endlessly through your eyes", "Stars exploding in your smile"], "ask": "Who makes you feel like the night sky?"}, {"title": "The Geometry of Light", "photo": "fs-174", "lines": ["Now I carry peace not as stillness,", "but as motion:", "a river that remembers the glacier,", "a pulse that honors the wound."], "ask": "What wound are you carrying as motion instead of stillness?"}, {"title": "Cosmological Patience", "photo": "fs-156", "lines": ["If the truth it carries is hard,", "it delivers it the way dawn arrives —", "without apology,", "but never without light."], "ask": "What hard truth are you ready to hear gently?"}, {"title": "There is More", "photo": "fs-087", "lines": ["…I know there is more"], "ask": "What tells you there is more?"}, {"title": "Endless Ocean", "photo": "fs-201", "lines": ["It also begs", "For us to listen intently."], "ask": "What is the universe asking you to listen to?"}], "gallery": ["fs-063", "fs-014", "fs-115", "fs-105", "fs-148", "fs-067", "fs-108", "fs-156", "fs-186", "fs-188", "fs-069", "fs-157", "fs-016", "fs-032", "fs-054", "fs-065", "fs-103", "fs-111", "fs-172", "fs-180", "fs-012", "fs-010", "fs-068", "fs-074", "fs-087", "fs-097", "fs-138", "fs-166", "fs-101", "fs-136", "fs-043", "fs-162", "fs-011", "fs-125", "fs-160", "fs-062", "fs-078", "fs-079", "fs-127", "fs-155", "fs-007", "fs-141", "fs-092", "fs-041", "fs-024", "fs-048", "fs-113", "fs-044", "fs-055", "fs-037", "fs-038", "fs-107", "fs-114", "fs-118", "fs-198", "fs-112", "fs-154", "fs-174", "fs-201", "fs-050", "fs-175", "fs-199", "fs-021", "fs-026", "fs-197", "fs-178", "fs-045", "fs-149", "fs-204", "fs-102", "fs-184", "fs-053", "fs-017", "fs-194", "fs-015", "fs-023", "fs-195", "fs-187", "fs-056", "fs-057", "fs-028", "fs-042", "fs-019", "fs-001"], "photos": {"fs-001": {"id": "FS-001", "fam": "Monochrome", "year": "", "hue": 28, "w": 1152, "h": 2048}, "fs-007": {"id": "FS-007", "fam": "Green", "year": "", "hue": 88, "w": 1449, "h": 2576}, "fs-010": {"id": "FS-010", "fam": "Orange", "year": "", "hue": 38, "w": 2212, "h": 1666}, "fs-011": {"id": "FS-011", "fam": "Yellow", "year": "", "hue": 68, "w": 1666, "h": 2212}, "fs-012": {"id": "FS-012", "fam": "Orange", "year": "", "hue": 32, "w": 1666, "h": 2212}, "fs-014": {"id": "FS-014", "fam": "Red", "year": "2016", "hue": 348, "w": 1932, "h": 1932}, "fs-015": {"id": "FS-015", "fam": "Monochrome", "year": "2016", "hue": 38, "w": 1932, "h": 1932}, "fs-016": {"id": "FS-016", "fam": "Orange", "year": "2017", "hue": 28, "w": 1717, "h": 2147}, "fs-017": {"id": "FS-017", "fam": "Violet & Pink", "year": "2017", "hue": 298, "w": 2521, "h": 1717}, "fs-019": {"id": "FS-019", "fam": "Monochrome", "year": "2017", "hue": 2, "w": 1440, "h": 2560}, "fs-021": {"id": "FS-021", "fam": "Blue", "year": "2017", "hue": 222, "w": 2576, "h": 1449}, "fs-023": {"id": "FS-023", "fam": "Monochrome", "year": "2018", "hue": 38, "w": 2576, "h": 1449}, "fs-024": {"id": "FS-024", "fam": "Blue", "year": "2018", "hue": 198, "w": 1659, "h": 2212}, "fs-026": {"id": "FS-026", "fam": "Blue", "year": "2018", "hue": 222, "w": 2576, "h": 1450}, "fs-028": {"id": "FS-028", "fam": "Monochrome", "year": "2018", "hue": 92, "w": 2576, "h": 1450}, "fs-032": {"id": "FS-032", "fam": "Orange", "year": "2020", "hue": 28, "w": 2455, "h": 1512}, "fs-037": {"id": "FS-037", "fam": "Blue", "year": "2022", "hue": 208, "w": 1659, "h": 2212}, "fs-038": {"id": "FS-038", "fam": "Blue", "year": "2022", "hue": 208, "w": 2212, "h": 1659}, "fs-041": {"id": "FS-041", "fam": "Blue", "year": "2022", "hue": 192, "w": 2212, "h": 1659}, "fs-042": {"id": "FS-042", "fam": "Monochrome", "year": "2022", "hue": 198, "w": 2212, "h": 1659}, "fs-043": {"id": "FS-043", "fam": "Yellow", "year": "2022", "hue": 58, "w": 2212, "h": 1659}, "fs-044": {"id": "FS-044", "fam": "Blue", "year": "2022", "hue": 202, "w": 2184, "h": 1697}, "fs-045": {"id": "FS-045", "fam": "Blue", "year": "2022", "hue": 232, "w": 2212, "h": 1659}, "fs-048": {"id": "FS-048", "fam": "Blue", "year": "2023", "hue": 198, "w": 2212, "h": 1659}, "fs-050": {"id": "FS-050", "fam": "Blue", "year": "2023", "hue": 218, "w": 2212, "h": 1659}, "fs-053": {"id": "FS-053", "fam": "Violet & Pink", "year": "2023", "hue": 272, "w": 1932, "h": 1932}, "fs-054": {"id": "FS-054", "fam": "Orange", "year": "2023", "hue": 28, "w": 2212, "h": 1659}, "fs-055": {"id": "FS-055", "fam": "Blue", "year": "2023", "hue": 202, "w": 2212, "h": 1659}, "fs-056": {"id": "FS-056", "fam": "Monochrome", "year": "2023", "hue": 198, "w": 2212, "h": 1659}, "fs-057": {"id": "FS-057", "fam": "Monochrome", "year": "2023", "hue": 2, "w": 1440, "h": 1440}, "fs-062": {"id": "FS-062", "fam": "Green", "year": "2023", "hue": 78, "w": 1440, "h": 1080}, "fs-063": {"id": "FS-063", "fam": "Red", "year": "2023", "hue": 338, "w": 2212, "h": 1659}, "fs-065": {"id": "FS-065", "fam": "Orange", "year": "2023", "hue": 28, "w": 1440, "h": 1080}, "fs-067": {"id": "FS-067", "fam": "Orange", "year": "2023", "hue": 18, "w": 2212, "h": 1659}, "fs-068": {"id": "FS-068", "fam": "Orange", "year": "2023", "hue": 38, "w": 2212, "h": 1659}, "fs-069": {"id": "FS-069", "fam": "Orange", "year": "2023", "hue": 22, "w": 2212, "h": 1659}, "fs-074": {"id": "FS-074", "fam": "Orange", "year": "2023", "hue": 38, "w": 1659, "h": 2212}, "fs-078": {"id": "FS-078", "fam": "Green", "year": "2023", "hue": 78, "w": 2212, "h": 1659}, "fs-079": {"id": "FS-079", "fam": "Green", "year": "2023", "hue": 78, "w": 2212, "h": 1659}, "fs-087": {"id": "FS-087", "fam": "Orange", "year": "2023", "hue": 38, "w": 1659, "h": 2212}, "fs-092": {"id": "FS-092", "fam": "Blue", "year": "2023", "hue": 178, "w": 1659, "h": 2212}, "fs-097": {"id": "FS-097", "fam": "Orange", "year": "2023", "hue": 38, "w": 1659, "h": 2212}, "fs-101": {"id": "FS-101", "fam": "Yellow", "year": "2023", "hue": 48, "w": 2212, "h": 1659}, "fs-102": {"id": "FS-102", "fam": "Violet & Pink", "year": "2023", "hue": 238, "w": 1659, "h": 2212}, "fs-103": {"id": "FS-103", "fam": "Orange", "year": "2023", "hue": 28, "w": 2212, "h": 1659}, "fs-105": {"id": "FS-105", "fam": "Red", "year": "2023", "hue": 358, "w": 1659, "h": 2212}, "fs-107": {"id": "FS-107", "fam": "Blue", "year": "2023", "hue": 208, "w": 2212, "h": 1659}, "fs-108": {"id": "FS-108", "fam": "Orange", "year": "2023", "hue": 18, "w": 2212, "h": 1659}, "fs-111": {"id": "FS-111", "fam": "Orange", "year": "2023", "hue": 28, "w": 2212, "h": 1659}, "fs-112": {"id": "FS-112", "fam": "Blue", "year": "2023", "hue": 212, "w": 1659, "h": 2212}, "fs-113": {"id": "FS-113", "fam": "Blue", "year": "2023", "hue": 198, "w": 2212, "h": 1659}, "fs-114": {"id": "FS-114", "fam": "Blue", "year": "2023", "hue": 208, "w": 1659, "h": 2212}, "fs-115": {"id": "FS-115", "fam": "Red", "year": "2023", "hue": 348, "w": 2212, "h": 1659}, "fs-118": {"id": "FS-118", "fam": "Blue", "year": "2023", "hue": 208, "w": 1440, "h": 1440}, "fs-125": {"id": "FS-125", "fam": "Yellow", "year": "2023", "hue": 68, "w": 1659, "h": 2212}, "fs-127": {"id": "FS-127", "fam": "Green", "year": "2023", "hue": 82, "w": 2212, "h": 1659}, "fs-136": {"id": "FS-136", "fam": "Yellow", "year": "2023", "hue": 48, "w": 2212, "h": 1659}, "fs-138": {"id": "FS-138", "fam": "Orange", "year": "2023", "hue": 38, "w": 1440, "h": 1080}, "fs-141": {"id": "FS-141", "fam": "Green", "year": "2023", "hue": 128, "w": 2212, "h": 1659}, "fs-148": {"id": "FS-148", "fam": "Red", "year": "2024", "hue": 8, "w": 2212, "h": 1666}, "fs-149": {"id": "FS-149", "fam": "Blue", "year": "2024", "hue": 242, "w": 2212, "h": 1666}, "fs-154": {"id": "FS-154", "fam": "Blue", "year": "2024", "hue": 212, "w": 1666, "h": 2212}, "fs-155": {"id": "FS-155", "fam": "Green", "year": "2024", "hue": 82, "w": 2212, "h": 1666}, "fs-156": {"id": "FS-156", "fam": "Orange", "year": "2024", "hue": 18, "w": 2212, "h": 1666}, "fs-157": {"id": "FS-157", "fam": "Orange", "year": "2024", "hue": 22, "w": 1666, "h": 2212}, "fs-160": {"id": "FS-160", "fam": "Green", "year": "2024", "hue": 32, "w": 2212, "h": 1659}, "fs-162": {"id": "FS-162", "fam": "Yellow", "year": "2024", "hue": 58, "w": 2212, "h": 1665}, "fs-166": {"id": "FS-166", "fam": "Yellow", "year": "2024", "hue": 42, "w": 2212, "h": 1665}, "fs-172": {"id": "FS-172", "fam": "Orange", "year": "2024", "hue": 28, "w": 1666, "h": 2212}, "fs-174": {"id": "FS-174", "fam": "Blue", "year": "2024", "hue": 212, "w": 2212, "h": 1666}, "fs-175": {"id": "FS-175", "fam": "Blue", "year": "2025", "hue": 218, "w": 2212, "h": 1666}, "fs-178": {"id": "FS-178", "fam": "Blue", "year": "2025", "hue": 228, "w": 2212, "h": 1666}, "fs-180": {"id": "FS-180", "fam": "Orange", "year": "2025", "hue": 28, "w": 2212, "h": 1665}, "fs-184": {"id": "FS-184", "fam": "Violet & Pink", "year": "2025", "hue": 258, "w": 2212, "h": 1666}, "fs-186": {"id": "FS-186", "fam": "Orange", "year": "2025", "hue": 18, "w": 2212, "h": 1666}, "fs-187": {"id": "FS-187", "fam": "Monochrome", "year": "2025", "hue": 58, "w": 2212, "h": 1666}, "fs-188": {"id": "FS-188", "fam": "Orange", "year": "2025", "hue": 18, "w": 2212, "h": 1666}, "fs-194": {"id": "FS-194", "fam": "Monochrome", "year": "2025", "hue": 218, "w": 1665, "h": 2212}, "fs-195": {"id": "FS-195", "fam": "Monochrome", "year": "2025", "hue": 222, "w": 1666, "h": 2212}, "fs-197": {"id": "FS-197", "fam": "Blue", "year": "2025", "hue": 222, "w": 2212, "h": 1666}, "fs-198": {"id": "FS-198", "fam": "Blue", "year": "2025", "hue": 208, "w": 2212, "h": 1666}, "fs-199": {"id": "FS-199", "fam": "Blue", "year": "2025", "hue": 218, "w": 1666, "h": 2212}, "fs-201": {"id": "FS-201", "fam": "Blue", "year": "2026", "hue": 212, "w": 2212, "h": 1666}, "fs-204": {"id": "FS-204", "fam": "Blue", "year": "2026", "hue": 242, "w": 1666, "h": 2212}}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=s=>document.querySelector(s);
+const FMT=[['Square post',1080,1080],['Portrait post',1080,1350],['Story / Reel',1080,1920],['Pin',1000,1500],['Listing photo',2000,2000]];
+const LAY=[['overlay','Over photo'],['paper','Paper card'],['split','Side by side'],['quiet','Quiet caption']];
+const FONTS=[['Cormorant Garamond','italic 500','Garamond'],['Fraunces','italic 400','Fraunces'],['Special Elite','400','Typewriter'],['Karla','600','Clean']];
+const POS=[['top','Top'],['mid','Middle'],['bot','Bottom']];
+const INK=[['auto','Auto'],['light','Light'],['dark','Dark']];
+const FAM={Red:'#b3262e',Orange:'#d8681f',Yellow:'#d9a520',Green:'#3f7d3a',Blue:'#2459a8','Violet & Pink':'#7b3f9e',Monochrome:'#777'};
+const S={fmt:1,lay:'overlay',font:0,pos:'bot',ink:'auto',photo:D.poems[0].photo,ox:0,oy:0,zoom:1,fam:null,own:null};
+const cv=$('#cv'),g=cv.getContext('2d'); const cache={}; let dl=null;
+function img(src){return cache[src]||(cache[src]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src}))}
+const sFmt=(()=>{const el=$('#fmt');el.innerHTML=FMT.map((f,i)=>`<button type="button" data-v="${i}">${f[0]}</button>`).join('');const set=()=>el.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===S.fmt)));el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.fmt=+b.dataset.v;S.ox=S.oy=0;set();draw()};set()})();
+function makeSeg(id,list,key,val){const el=$(id);el.innerHTML=list.map((x,i)=>`<button type="button" data-v="${i}">${x[x.length-1]}</button>`).join('');const set=()=>el.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(val(list[i],i)===S[key])));el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.v;S[key]=val(list[i],i);set();draw()};set()}
+makeSeg('#lay',LAY,'lay',x=>x[0]);makeSeg('#font',FONTS,'font',(x,i)=>i);makeSeg('#pos',POS,'pos',x=>x[0]);makeSeg('#ink',INK,'ink',x=>x[0]);
+// words
+$('#preset').innerHTML='<option value="-1">Write my own</option>'+D.poems.map((p,i)=>`<option value="${i}">${p.title}: ${p.lines[0].replace(/[<>&]/g,'')}</option>`).join('');
+function usePreset(i){const p=D.poems[i];$('#preset').value=String(i);$('#verse').value=p.lines.join('\n');$('#credit').value=`from “${p.title}” — Feral Scripture`;S.photo=p.photo;S.own=null;S.ox=S.oy=0;strip();caption()}
+$('#preset').onchange=e=>{const i=+e.target.value;if(i>=0)usePreset(i);draw()};
+['#verse','#credit','#handle'].forEach(s=>$(s).addEventListener('input',()=>{draw();caption()}));
+// photos
+$('#fams').innerHTML=`<button type="button" title="All colours" aria-label="All colours" data-f="" style="background:conic-gradient(#b3262e,#d8681f,#d9a520,#3f7d3a,#2459a8,#7b3f9e,#b3262e)"></button>`+Object.entries(FAM).map(([k,c])=>`<button type="button" title="${k}" aria-label="${k}" data-f="${k}" style="background:${c}"></button>`).join('');
+$('#fams').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.fam=b.dataset.f||null;strip()};
+function strip(){const ids=D.gallery.filter(id=>!S.fam||D.photos[id].fam===S.fam);$('#strip').innerHTML=ids.map(id=>`<button type="button" data-id="${id}" aria-pressed="${!S.own&&id===S.photo}" aria-label="Photo ${D.photos[id].id}"><img loading="lazy" src="thumb/${id}.jpg" alt=""></button>`).join('');$('#fams').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.f||null)===S.fam)))}
+$('#strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.photo=b.dataset.id;S.own=null;S.ox=S.oy=0;strip();draw()};
+$('#own').onchange=e=>{const f=e.target.files[0];if(!f)return;S.own=URL.createObjectURL(f);S.ox=S.oy=0;strip();draw()};
+$('#zoom').oninput=e=>{S.zoom=e.target.value/100;draw()};
+['#size','#dark'].forEach(s=>$(s).addEventListener('input',draw));
+// drag
+let drag=null;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox:S.ox,oy:S.oy};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const k=cv.width/cv.getBoundingClientRect().width;S.ox=drag.ox+(e.clientX-drag.x)*k;S.oy=drag.oy+(e.clientY-drag.y)*k;draw()});
+addEventListener('pointerup',()=>drag=null);
+function cover(im,x,y,w,h){const r=Math.max(w/im.width,h/im.height)*S.zoom;const dw=im.width*r,dh=im.height*r;let dx=x+(w-dw)/2+S.ox,dy=y+(h-dh)/2+S.oy;dx=Math.min(x,Math.max(x+w-dw,dx));dy=Math.min(y,Math.max(y+h-dh,dy));g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.drawImage(im,dx,dy,dw,dh);g.restore()}
+function lum(x,y,w,h){try{const d=g.getImageData(x|0,y|0,Math.max(1,w|0),Math.max(1,h|0)).data;let s=0,n=0;for(let i=0;i<d.length;i+=160){s+=.3*d[i]+.59*d[i+1]+.11*d[i+2];n++}return s/n}catch(e){return 90}}
+function wrapLines(lines,maxW){const out=[];for(const l of lines){const words=l.split(' ');let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t}out.push(cur)}return out}
+let token=0;
+async function draw(){
+  const my=++token;const [,W,H]=FMT[S.fmt];cv.width=W;cv.height=H;
+  const im=await img(S.own||('full/'+S.photo+'.jpg')).catch(()=>null);if(my!==token)return;
+  const F=FONTS[S.font];await document.fonts.load(`${F[1]} 40px "${F[0]}"`).catch(()=>{});if(my!==token)return;
+  const lines=$('#verse').value.split('\n').filter(x=>x.trim()!=='');const credit=$('#credit').value.trim();const handle=$('#handle').value.trim();
+  const sz=$('#size').value/100,shade=$('#dark').value/100;
+  g.fillStyle='#f4efe4';g.fillRect(0,0,W,H);
+  let box,inkCol;
+  if(S.lay==='overlay'||S.lay==='quiet'){if(im)cover(im,0,0,W,H);const zoneH=H*(S.lay==='quiet'?0.22:0.48);const y0=S.pos==='top'?0:S.pos==='mid'?(H-zoneH)/2:H-zoneH;
+    const auto=lum(0,y0,W,zoneH)>140?'dark':'light';const mode=S.ink==='auto'?(shade>0.3?'light':auto):S.ink;inkCol=mode==='light'?'#fbf8f2':'#1d1c1a';
+    const sc=mode==='light'?'0,0,0':'244,239,228';const gr=g.createLinearGradient(0,S.pos==='bot'?y0+zoneH:y0,0,S.pos==='bot'?y0:y0+zoneH);
+    if(S.pos==='mid'){g.fillStyle=`rgba(${sc},${shade*0.85})`;g.fillRect(0,y0,W,zoneH)}else{gr.addColorStop(0,`rgba(${sc},${shade})`);gr.addColorStop(1,`rgba(${sc},0)`);g.fillStyle=gr;g.fillRect(0,y0,W,zoneH)}
+    box=[W*0.09,y0+zoneH*0.08,W*0.82,zoneH*0.84];}
+  else if(S.lay==='paper'){const m=W*0.06,ph=H*0.6;if(im)cover(im,m,m,W-2*m,ph);inkCol=S.ink==='light'?'#6b655b':'#1d1c1a';box=[W*0.1,m+ph+H*0.03,W*0.8,H-ph-m-H*0.11];}
+  else{const half=W>H?W*0.55:W;if(W>H){if(im)cover(im,0,0,half,H);box=[half+W*0.05,H*0.12,W-half-W*0.1,H*0.7]}else{const ph=H*0.5;if(im)cover(im,0,0,W,ph);box=[W*0.1,ph+H*0.05,W*0.8,H*0.36]}inkCol='#1d1c1a';}
+  // fit verse
+  let fs=Math.round(W*0.062*sz);const maxFs=fs;let wl;
+  for(;fs>14;fs-=2){g.font=`${F[1]} ${fs}px "${F[0]}"`;wl=wrapLines(lines,box[2]);if(wl.length*fs*1.32<=box[3]*0.82)break}
+  const lh=fs*1.32,th=wl.length*lh+(credit?fs*1.4:0);let y=box[1]+(box[3]-th)/2+fs*0.95;
+  g.textAlign='center';g.fillStyle=inkCol;g.font=`${F[1]} ${fs}px "${F[0]}"`;
+  if(S.lay==='overlay'||S.lay==='quiet'){g.shadowColor=inkCol==='#fbf8f2'?'rgba(0,0,0,.55)':'rgba(255,255,255,.4)';g.shadowBlur=fs*0.25}
+  for(const l of wl){g.fillText(l,box[0]+box[2]/2,y);y+=lh}
+  g.shadowBlur=0;
+  if(credit){g.font=`400 ${Math.max(16,Math.round(fs*0.42))}px Karla`;g.globalAlpha=.85;g.fillText(credit,box[0]+box[2]/2,y+fs*0.25);g.globalAlpha=1}
+  if(handle){g.font=`600 ${Math.round(W*0.018)}px Karla`;g.textAlign='right';g.fillStyle=(S.lay==='paper'||S.lay==='split')?'#6b655b':'rgba(255,255,255,.85)';g.fillText(handle,W-W*0.035,H-W*0.03)}
+  caption();
+}
+const TAGS={poem:'#poetry #poetrycommunity #poemsofinstagram #spilledink #healingjourney #feralscripture',print:'#poetryprint #wallart #printablewallart #etsyfinds #photographyprint #feralscripture',book:'#poetrybook #newpoetry #indieauthor #bookstagram #poetrycommunity #feralscripture',photo:'#photobook #coffeetablebook #photography #colorstory #travelphotography #feralscripture',oracle:'#oraclecards #dailyreflection #journalprompts #selfreflection #poetry #feralscripture'};
+const CTA={poem:'Save this for a day you need it.',print:'This one is available as a printable 5x7 and 8x10 in the shop. Link in bio.',book:'From my poetry collection, Feral Scripture. Link in bio.',photo:'One of the photographs in Feral Light, a book arranged by color. Link in bio.',oracle:'Draw your own card of the day. Link in bio.'};
+function caption(){const v=$('#verse').value.trim();const cr=$('#credit').value.trim();const goal=$('#goal').value;$('#cap').textContent=`${v}\n${cr?'\n'+cr:''}\n\n${CTA[goal]}\n\n${TAGS[goal]}`}
+$('#goal').onchange=caption;
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cap').innerText);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Select the text and copy it'}setTimeout(()=>$('#copy').textContent='Copy caption',1800)};
+$('#save').onclick=async()=>{await draw();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name=`feral-scripture-${FMT[S.fmt][0].toLowerCase().replace(/\W+/g,'-')}.png`;
+  if(dl){try{await dl.save({filename:name,data:blob});$('#saveNote').textContent='Saved.';return}catch(e){}}
+  $('#out img').src=URL.createObjectURL(blob);$('#out').style.display='block';$('#out').scrollIntoView({behavior:'smooth',block:'nearest'})};
+usePreset(0);strip();draw();
+(function hook(n){if(window.claude&&claude.use){claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}else if(n<40)setTimeout(()=>hook(n+1),250)})(0);
+}
+</script>
+</body>
+</html>
