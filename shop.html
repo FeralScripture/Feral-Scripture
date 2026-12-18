@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://feralscripture.github.io/Feral-Scripture/studio/full/fs-204.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&family=Karla:wght@400;600;700&family=Kalam:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&family=Karla:wght@400;600;700&family=Kalam:wght@400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,600&display=swap" rel="stylesheet">
 <style>
 /* IDEA: a field station at the edge of the cosmos. Products are specimens on a periodic table of moods;
    each mood has its own element colour. PICTURE: the hero orbit of photo-planets around the Milky Way. */
@@ -86,6 +86,8 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
     </div>
   </div>
 </section>
+
+<div class="wrap"><div class="fsl" data-fsl></div></div>
 
 <style>
 .legend{padding:56px 0 8px}
@@ -167,8 +169,10 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
     <div class="flask" style="--c:var(--night)"><div class="img" style="background-image:url(studio/thumb/fs-204.jpg)"></div><div class="t"><h3>The Oracle Deck</h3><p>44 cards: one photograph, one verse, one question each.</p><span class="st">card deck · in progress</span></div></div>
     <div class="flask" style="--c:var(--wander)"><div class="img" style="background-image:url(studio/thumb/fs-149.jpg)"></div><div class="t"><h3>The Scharaldi Sutra</h3><p>Unfold. Unarm. Unmask. A book of practiced principles.</p><span class="st">book · in progress</span></div></div>
   </div>
-  <div class="cta"><a class="btn" href="https://substack.com/@feralscripture" target="_blank" rel="noopener">Get the Sunday Letter</a><a class="btn ghost" href="oracle.html">Pull a free card meanwhile</a></div>
+  <div class="cta"><a class="btn ghost" href="oracle.html">Pull a free card meanwhile</a></div>
 </div></section>
+
+<div class="wrap"><div class="fsl" data-fsl></div></div>
 
 <style>
 footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--mute);font-size:14px}
@@ -259,5 +263,85 @@ function draw(ts){const r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.
 const ro=new ResizeObserver(size);ro.observe(cv);
 }
 </script>
+<!-- FS-EXTRAS: Sunday Letter seal + Field Shop orb -->
+<style>
+.fsl{position:relative;z-index:2;max-width:620px;margin:26px auto 34px;font-family:'Cormorant Garamond',Georgia,serif;color:#eef3f6;text-align:left}
+.fsl-env{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:26px 24px 24px;border-radius:18px;background:linear-gradient(160deg,#141a2a,#0d1018 60%);overflow:hidden;isolation:isolate}
+.fsl-env::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1.5px;background:conic-gradient(from var(--fsa,0deg),#ff4fa3,#ff9f1c,#ffd23f,#3de0b0,#4cc9ff,#a98bff,#ff4fa3);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:fslturn 9s linear infinite;z-index:-1}
+@property --fsa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes fslturn{to{--fsa:360deg}}
+.fsl-env::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(to bottom right,transparent 49.5%,rgba(255,255,255,.06) 50%,transparent 50.5%),linear-gradient(to bottom left,transparent 49.5%,rgba(255,255,255,.06) 50%,transparent 50.5%);pointer-events:none;transform-origin:top;transition:transform .7s}
+.fsl.open .fsl-env::after{transform:scaleY(-1)}
+.fsl .fsl-k{font:700 12px 'Space Mono',monospace;letter-spacing:.04em;color:#ffd23f;margin:0 0 6px}
+.fsl h3{font:700 clamp(22px,4vw,30px)/1.1 'Playfair Display',Georgia,serif;margin:0 0 8px;color:#fff}
+.fsl p{margin:0;font-size:18px;line-height:1.45;color:#c9d6de}
+.fsl-seal{position:relative;width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff7ac0,#c2257a 45%,#6b1a74 80%);box-shadow:0 6px 0 #4a0f52,0 10px 30px rgba(255,79,163,.45),inset 0 -6px 14px rgba(0,0,0,.35);color:#ffd23f;transition:transform .5s,opacity .5s,filter .5s;animation:fslpulse 2.6s ease-in-out infinite}
+.fsl-seal svg{width:58%;height:58%;display:block;margin:auto}
+.fsl-seal span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:12px;font:700 11px 'Space Mono',monospace;color:#ffd23f;white-space:nowrap}
+.fsl-seal:hover{filter:brightness(1.15);transform:rotate(-8deg) scale(1.05)}
+.fsl-seal:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes fslpulse{50%{box-shadow:0 6px 0 #4a0f52,0 10px 44px rgba(255,79,163,.85),inset 0 -6px 14px rgba(0,0,0,.35)}}
+.fsl.open .fsl-seal{transform:rotate(25deg) scale(.6);opacity:0;pointer-events:none}
+.fsl-letter{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s ease}
+.fsl.open .fsl-letter{grid-template-rows:1fr}
+.fsl-letter>div{overflow:hidden}
+.fsl-paper{margin:-8px 10px 0;padding:24px 22px 20px;border-radius:0 0 14px 14px;background:#f6f1e7;color:#22201c;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.fsl .fsl-paper .fsl-k{color:#8b4a9e}
+.fsl-taste{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;margin:4px 0 16px}
+.fsl-taste i{display:block;aspect-ratio:1;border-radius:10px;background:center/cover}
+.fsl-taste q{display:block;quotes:none;font:italic 600 20px/1.35 'Cormorant Garamond',Georgia,serif;color:#22201c}
+.fsl-taste small{display:block;margin-top:8px;font:400 15px/1.4 Kalam,cursive;color:#5b4a6e}
+.fsl-paper iframe{display:block;width:100%;height:300px;border:0;border-radius:10px;background:#fff}
+.fsl .fsl-paper .fsl-fine{font-size:14px;color:#6a6258;margin-top:10px}
+@media(max-width:520px){.fsl-env{grid-template-columns:1fr;text-align:center;justify-items:center;padding-bottom:44px}.fsl-taste{grid-template-columns:80px minmax(0,1fr)}}
+.fs-orb{position:fixed;left:16px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none;color:#eef3f6}
+.fs-orb .pl{position:relative;width:74px;height:74px;flex:none;animation:fsbob 5s ease-in-out infinite}
+.fs-orb .pl i{position:absolute;inset:0;border-radius:50%;background:center/cover url(studio/thumb/fs-204.jpg);box-shadow:0 0 0 3px #0b0f14,0 0 26px rgba(255,210,63,.6)}
+.fs-orb .pl::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(#ff4fa3,#ff9f1c,#ffd23f,#3de0b0,#4cc9ff,#a98bff,#ff4fa3);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:fsspin 6s linear infinite}
+.fs-orb .pl::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(255,210,63,.7);animation:fsping 3.2s ease-out infinite}
+.fs-orb .mo{position:absolute;inset:-16px;animation:fsspin 7s linear infinite}
+.fs-orb .mo b{position:absolute;left:50%;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#ffd23f;box-shadow:0 0 12px #ffd23f}
+.fs-orb .tg{padding:9px 14px;border-radius:999px;background:rgba(11,15,20,.9);border:1px solid rgba(255,210,63,.55);font:700 12px 'Space Mono',monospace;white-space:nowrap;opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s;pointer-events:none}
+.fs-orb.show .tg,.fs-orb:hover .tg,.fs-orb:focus-visible .tg{opacity:1;transform:none}
+.fs-orb:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:999px}
+@keyframes fsbob{50%{transform:translateY(-8px)}}
+@keyframes fsspin{to{transform:rotate(360deg)}}
+@keyframes fsping{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.55);opacity:0}}
+@media(max-width:600px){.fs-orb .pl{width:58px;height:58px}.fs-orb .tg{font-size:11px;padding:7px 11px}}
+@media (prefers-reduced-motion:reduce){.fsl *,.fsl-env::before,.fs-orb *,.fs-orb .pl::before,.fs-orb .pl::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){
+var T=[["199","let it find me like dawn: soft, unarmed, and ready to begin again","What would you begin again, if no one were watching?"],
+["028","Be patient with yourself. Be kind to yourself. Give yourself grace.","When did you last give yourself grace?"],
+["198","Peace is never lost. Peace is found from within.","What peace have you been looking for outside yourself?"],
+["063","Just as a flowering bud must blossom to the world, so shall you.","What is quietly blossoming in you right now?"],
+["044","Waves crash along the shore, coming and going, just as people do.","Who has come and gone, and what did they leave behind?"],
+["010","Life is wild? Why? In a good way.","What happened lately that made no sense and all the sense it needed?"],
+["197","Each falling snowflake a memory, a secret, a story.","What memory falls on you like snow?"],
+["204","Galaxies swirling endlessly through your eyes.","Who makes you feel like the night sky?"],
+["201","It also begs for us to listen intently.","What is the universe asking you to listen to?"]];
+var SEAL='<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="50" r="40" stroke-dasharray="4 6"/><path d="M50 12 L55 45 L88 50 L55 55 L50 88 L45 55 L12 50 L45 45 Z" fill="currentColor" stroke="none"/><circle cx="50" cy="50" r="9" fill="#6b1a74" stroke="none"/></svg>';
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function build(el){
+  var t=T[Math.floor(Math.random()*T.length)];
+  el.innerHTML='<div class="fsl-env"><div><p class="fsl-k">✉ the sunday letter</p><h3>Something real arrives every Sunday.</h3><p>One card, one poem, one question, in your inbox Sunday morning. Free, and you can leave anytime.</p></div><button class="fsl-seal" type="button" aria-expanded="false" aria-label="Break the seal: open the Sunday Letter signup">'+SEAL+'<span>break the seal</span></button></div><div class="fsl-letter"><div><div class="fsl-paper"><p class="fsl-k">a taste of what arrives</p><div class="fsl-taste"><i style="background-image:url(studio/thumb/fs-'+t[0]+'.jpg)"></i><div><q>'+esc(t[1])+'</q><small>this week\'s question: '+esc(t[2])+'</small></div></div><div class="fsl-form"></div><p class="fsl-fine">Delivered by Substack. One email a week, no spam, unsubscribe in one click.</p></div></div></div>';
+  var b=el.querySelector('.fsl-seal');
+  b.addEventListener('click',function(){
+    if(el.classList.contains('open'))return;
+    el.classList.add('open');b.setAttribute('aria-expanded','true');
+    var f=el.querySelector('.fsl-form');
+    if(!f.firstChild){var i=document.createElement('iframe');i.src='https://feralscripture.substack.com/embed';i.title='Subscribe to the Sunday Letter on Substack';i.setAttribute('scrolling','no');f.appendChild(i)}
+  });
+}
+function init(){
+  var els=document.querySelectorAll('[data-fsl]');for(var k=0;k<els.length;k++)build(els[k]);
+  var o=document.querySelector('.fs-orb');
+  if(o){setTimeout(function(){o.classList.add('show')},2500);setTimeout(function(){o.classList.remove('show')},14000)}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- /FS-EXTRAS -->
 </body>
 </html>
