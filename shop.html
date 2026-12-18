@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Field Shop | Feral Scripture</title>
+<meta name="description" content="Printable photography sets, poetry prints, writing prompts and a 2027 calendar from Feral Scripture, laid out as a periodic table of moods. Instant digital downloads.">
+<meta property="og:title" content="The Field Shop | Feral Scripture">
+<meta property="og:description" content="Photographs, poems and printable things, sorted by mood. Instant downloads.">
+<meta property="og:image" content="https://feralscripture.github.io/Feral-Scripture/studio/full/fs-204.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&family=Karla:wght@400;600;700&family=Kalam:wght@400&display=swap" rel="stylesheet">
+<style>
+/* IDEA: a field station at the edge of the cosmos. Products are specimens on a periodic table of moods;
+   each mood has its own element colour. PICTURE: the hero orbit of photo-planets around the Milky Way. */
+:root{color-scheme:dark;--bg:#0b0f14;--bg2:#121826;--ink:#eef3f6;--mute:#a7b4c0;--line:rgba(255,255,255,.12);
+--bloom:#ff4fa3;--glow:#ff9f1c;--wander:#3de0b0;--calm:#4cc9ff;--night:#a98bff;--words:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:700 15px Karla,sans-serif;cursor:pointer;text-decoration:none;color:#0b0f14;background:var(--words)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:focus-visible,.chip:focus-visible,.el:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.top .home{font:700 18px "Playfair Display",serif;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:18px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--ink)}
+@media(max-width:560px){.top nav a.hide{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="home" href="./">← Feral Scripture</a>
+  <nav><a href="#table">The table</a><a class="hide" href="#lab">In the lab</a><a class="hide" href="#how">How it works</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:
+ radial-gradient(60% 70% at 85% 30%,rgba(169,139,255,.35),transparent 70%),
+ radial-gradient(50% 60% at 10% 90%,rgba(255,79,163,.22),transparent 70%),
+ radial-gradient(40% 50% at 60% 100%,rgba(61,224,176,.18),transparent 70%),var(--bg)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;min-height:min(86vh,720px);padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(46px,8vw,92px);font-weight:900}
+.hero h1 em{font-style:italic;color:var(--words)}
+.hero p{font-size:18px;color:var(--mute);max-width:30em;margin:18px 0 26px}
+.hero .hand{font-family:Kalam,cursive;color:var(--wander);font-size:20px;margin:0 0 10px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.orbit{position:relative;aspect-ratio:1;width:min(100%,560px);justify-self:center}
+.orbit .core{position:absolute;inset:31%;border-radius:50%;background:center/cover url(studio/full/fs-204.jpg);box-shadow:0 0 80px rgba(169,139,255,.55),0 0 0 10px rgba(255,255,255,.04)}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.18);animation:spin 70s linear infinite}
+.ring.r2{inset:13%;animation-duration:48s;animation-direction:reverse}
+.planet{position:absolute;width:19%;aspect-ratio:1;border-radius:50%;background:center/cover;box-shadow:0 0 0 3px var(--c),0 0 26px var(--c);transform:translate(-50%,-50%);left:var(--x);top:var(--y)}
+.planet span{position:absolute;left:50%;top:104%;transform:translateX(-50%);font:700 11px "Space Mono",monospace;color:var(--c);white-space:nowrap}
+.ring .planet{animation:spin 70s linear infinite reverse}
+.ring.r2 .planet{animation:spin 48s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;min-height:0}.orbit{width:min(92%,420px)}}
+</style>
+<section class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="hand">a field station at the edge of the cosmos</p>
+      <h1>The Field Shop of <em>Feral Scripture</em></h1>
+      <p>Photographs and poems, sorted like elements by the mood they carry. Everything here is a digital download: buy it, print it, hang it the same day.</p>
+      <div class="cta">
+        <a class="btn" href="#table">Browse the table</a>
+        <button class="btn ghost" id="pick" type="button">✦ Let the cosmos pick</button>
+      </div>
+    </div>
+    <div class="orbit" aria-label="Photographs from the shop orbiting a Milky Way photograph">
+      <div class="ring" id="r1"></div>
+      <div class="ring r2" id="r2"></div>
+      <div class="core"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.legend{padding:56px 0 8px}
+.legend h2{font-size:clamp(32px,5vw,48px)}
+.legend p{color:var(--mute);max-width:42em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--c,var(--line));background:transparent;color:var(--ink);font:700 15px Karla,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,#fff)}
+.chip[aria-pressed=true]{background:var(--c,#fff);color:#0b0f14}
+.chip[aria-pressed=true] i{background:#0b0f14}
+</style>
+<section class="legend wrap" id="table">
+  <h2>The periodic table of moods</h2>
+  <p>Thirteen specimens so far, each one a set you can print. The specimen card shows exactly what's in the set. Pick a mood to see what glows in it, or tap any element to open its specimen card.</p>
+  <div class="chips" id="chips"></div>
+</section>
+
+<style>
+.table{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;padding:26px 0 70px}
+.el{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:0;padding:0;cursor:pointer;text-align:left;color:#fff;background:#111 center/cover;font:inherit;transition:transform .25s,opacity .25s,filter .25s}
+.el::before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 92%,transparent) 0 34%,rgba(11,15,20,.15) 62%,rgba(11,15,20,.85))}
+.el>*{position:relative}
+.el .n{position:absolute;top:10px;left:12px;font:700 13px "Space Mono",monospace;color:#0b0f14}
+.el .p{position:absolute;top:10px;right:12px;font:700 13px "Space Mono",monospace;color:#0b0f14}
+.el .s{position:absolute;top:28px;left:12px;font:900 54px/1 "Playfair Display",serif;color:#0b0f14}
+.el .nm{position:absolute;left:12px;right:12px;bottom:12px;font-weight:700;font-size:16px;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.el .nm small{display:block;font:400 12px "Space Mono",monospace;color:#dfe7ee;margin-top:3px}
+.el:hover{transform:translateY(-4px) rotate(-1deg)}
+.el.dim{opacity:.18;filter:grayscale(1)}
+.el.q{--c:#fff;background:conic-gradient(from 0deg,var(--bloom),var(--glow),var(--words),var(--wander),var(--calm),var(--night),var(--bloom))}
+.el.q::before{background:radial-gradient(circle at 50% 55%,rgba(11,15,20,.1),rgba(11,15,20,.75))}
+.el.q .s{font-size:72px;color:#fff;left:50%;top:38%;transform:translate(-50%,-50%)}
+.el.q .n{color:#fff}
+</style>
+<section class="wrap"><div class="table" id="grid"></div></section>
+
+<style>
+.how{background:var(--bg2);border-block:1px solid var(--line)}
+.how .wrap{padding:60px 20px}
+.how h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps div{padding:20px;border-radius:16px;background:rgba(255,255,255,.04);border-top:3px solid var(--c)}
+.steps b{display:block;font:700 19px "Playfair Display",serif;margin-bottom:6px}
+.steps span{color:var(--mute);font-size:15px}
+@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="how" id="how"><div class="wrap">
+  <h2>From specimen to wall in four steps</h2>
+  <div class="steps">
+    <div style="--c:var(--bloom)"><b>Pick a set</b><span>Open a specimen card to see what's inside.</span></div>
+    <div style="--c:var(--glow)"><b>Check out</b><span>Checkout runs through Etsy for now, so your purchase is protected.</span></div>
+    <div style="--c:var(--wander)"><b>Download</b><span>Your files are ready the moment you pay. Nothing ships.</span></div>
+    <div style="--c:var(--calm)"><b>Print anywhere</b><span>At home, at a local print shop, or with any online photo lab.</span></div>
+  </div>
+</div></section>
+
+<style>
+.lab{padding:70px 0}
+.lab h2{font-size:clamp(32px,5vw,48px)}
+.lab>.wrap>p{color:var(--mute);max-width:40em}
+.flasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0}
+.flask{border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.flask .img{aspect-ratio:4/3;background:center/cover;position:relative}
+.flask .img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--bg2))}
+.flask div.t{padding:4px 18px 20px}
+.flask h3{font-size:22px;margin-bottom:6px}
+.flask p{margin:0;color:var(--mute);font-size:15px}
+.flask .st{display:inline-block;margin-top:12px;font:700 12px "Space Mono",monospace;color:var(--c)}
+@media(max-width:900px){.flasks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flasks{grid-template-columns:1fr}}
+</style>
+<section class="lab" id="lab"><div class="wrap">
+  <h2>Still in the lab</h2>
+  <p>Printed, bound and boxed things are on the way. Sign up for the Sunday Letter to hear first when each one comes out of the lab.</p>
+  <div class="flasks">
+    <div class="flask" style="--c:var(--glow)"><div class="img" style="background-image:url(studio/thumb/fs-054.jpg)"></div><div class="t"><h3>Feral Scripture: Poems &amp; Writings</h3><p>The poetry book, from first light to rebuilding.</p><span class="st">paperback · in progress</span></div></div>
+    <div class="flask" style="--c:var(--calm)"><div class="img" style="background-image:url(studio/thumb/fs-113.jpg)"></div><div class="t"><h3>Feral Light</h3><p>A coffee-table book of the photographs.</p><span class="st">photo book · in progress</span></div></div>
+    <div class="flask" style="--c:var(--night)"><div class="img" style="background-image:url(studio/thumb/fs-204.jpg)"></div><div class="t"><h3>The Oracle Deck</h3><p>44 cards: one photograph, one verse, one question each.</p><span class="st">card deck · in progress</span></div></div>
+    <div class="flask" style="--c:var(--wander)"><div class="img" style="background-image:url(studio/thumb/fs-149.jpg)"></div><div class="t"><h3>The Scharaldi Sutra</h3><p>Unfold. Unarm. Unmask. A book of practiced principles.</p><span class="st">book · in progress</span></div></div>
+  </div>
+  <div class="cta"><a class="btn" href="https://substack.com/@feralscripture" target="_blank" rel="noopener">Get the Sunday Letter</a><a class="btn ghost" href="oracle.html">Pull a free card meanwhile</a></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+footer p{margin:0 auto 0 0;max-width:38em}
+footer a{color:var(--ink)}
+</style>
+<footer><div class="wrap">
+  <p>Every photograph and poem here is original work by Daniel Scharaldi. Checkout runs through the Call It a Vibe shop on Etsy for now; direct checkout is on the way.</p>
+  <a href="./">Home</a><a href="https://instagram.com/0rganicmechanic" target="_blank" rel="noopener">Instagram</a><a href="https://buymeacoffee.com/feralscripture" target="_blank" rel="noopener">Buy me a coffee</a>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:24px;max-width:min(880px,94vw);width:100%;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(5,7,12,.75);backdrop-filter:blur(4px)}
+.card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.card .ph{min-height:340px;background:#f4efe6 center/contain no-repeat;position:relative}
+.card .ph b{position:absolute;left:16px;top:14px;font:900 64px/1 "Playfair Display",serif;color:#0b0f14;background:var(--c);padding:6px 14px 10px;border-radius:14px}
+.card .tx{padding:26px 26px 24px;border-top:6px solid var(--c)}
+.card .meta{font:700 12px "Space Mono",monospace;color:var(--c)}
+.card h3{font-size:30px;margin:8px 0 12px}
+.card .ds{color:var(--mute);margin:0 0 12px}
+.card ul{margin:0 0 14px;padding-left:18px;color:var(--mute);font-size:15px}
+.card q{display:block;font:italic 700 18px/1.35 "Playfair Display",serif;margin:0 0 18px;quotes:none;border-left:3px solid var(--c);padding-left:12px}
+.card .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.card .pr{font:700 26px "Space Mono",monospace;margin-right:auto}
+.card .buy{background:var(--c)}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(11,15,20,.7);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.chosen{font-family:Kalam,cursive;color:var(--c);font-size:18px;margin:0 0 4px}
+@media(max-width:700px){.card{grid-template-columns:1fr}.card .ph{min-height:230px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x" id="close" type="button" aria-label="Close">×</button>
+  <div class="card" id="card"></div>
+</dialog>
+
+<script>
+{
+const E='https://www.etsy.com/listing/';
+const M={bloom:['Bloom','var(--bloom)'],glow:['Glow','var(--glow)'],wander:['Wander','var(--wander)'],calm:['Calm','var(--calm)'],night:['Night','var(--night)'],words:['Words','var(--words)']};
+const P=[
+ {s:'Bl',n:'Bloom',m:'bloom',f:'063',p:'4.50',id:'4633773786',c:'669eff/9040322067/il_570xN.9040322067_8wr5',t:'Floral & Color Photography Set',d:'Six close-ups in pink, red and violet: plumeria, a water lily, hydrangea and more.',i:['6 printable photographs','Made to hang together as a gallery wall','Instant digital download']},
+ {s:'Gn',n:'Forest Green',m:'bloom',f:'079',p:'4.50',id:'4633780008',c:'743bf3/9040383001/il_570xN.9040383001_9c91',t:'Forest Green Photography Set',d:'Six greens: tree canopies, a city-park pond, an alpine churchyard and a wild columbine.',i:['6 printable photographs','Forest and botanical prints','Instant digital download']},
+ {s:'Su',n:'Orange Sunset',m:'glow',f:'180',p:'4.50',id:'4633775078',c:'9daee9/9040344373/il_570xN.9040344373_6dy2',t:'Orange Sunset Photography Set',d:'Six sunsets over water, from the bones of Brighton\'s West Pier to the Gulf of Mexico.',i:['6 printable photographs','Sunset wall art set','Instant digital download']},
+ {s:'Au',n:'Golden',m:'glow',f:'166',p:'4.50',id:'4633779032',c:'898c44/8992567096/il_570xN.8992567096_94df',t:'Golden Landscape Photography Set',d:'Gold is Au on the real table. Six warm photographs: a golden prairie, ironwork, a sunflower, the Flatirons.',i:['6 printable photographs','Sunlit nature prints','Instant digital download']},
+ {s:'Tr',n:'Travel & Color',m:'wander',f:'067',p:'4.50',id:'4633770145',c:'79e7aa/9040353795/il_570xN.9040353795_kq8d',t:'Travel & Color Photography Set',d:'Six bright details from the road: a Thai temple, a market stall, a gilded ballroom and a lion fountain.',i:['6 printable photographs','Travel gallery wall set','Instant digital download']},
+ {s:'Ow',n:'Stone & Brass',m:'wander',f:'087',p:'4.50',id:'4633771753',c:'b09b1f/8992556814/il_570xN.8992556814_fhg3',t:'Stone & Brass Detail Photography Set',d:'Six close-ups of old stone, bronze and brass: carved doors, an iron gate, an antique post box.',i:['6 printable photographs','Old-world architecture prints','Instant digital download']},
+ {s:'Oc',n:'Ocean Blue',m:'calm',f:'044',p:'4.50',id:'4633775111',c:'c6e802/8992586086/il_570xN.8992586086_ljkq',t:'Ocean Blue Photography Set',d:'Six blue waters: a breaking wave, mirror lakes and open sea under a high sun.',i:['6 printable photographs','Coastal and water wall art','Instant digital download']},
+ {s:'Mt',n:'Blue Landscape',m:'calm',f:'197',p:'4.50',id:'4633777451',c:'f61467/9040408237/il_570xN.9040408237_jpqm',t:'Blue Landscape Photography Set',d:'Six cold blues: snowy peaks, a frozen creek, sunbeams through pines and a starry sky.',i:['6 printable photographs','Mountain landscape prints','Instant digital download']},
+ {s:'Bt',n:'Blue Travel',m:'night',f:'092',p:'4.50',id:'4633782232',c:'c5e26a/8992592958/il_570xN.8992592958_qxl7',t:'Blue Travel & Detail Photography Set',d:'Six blues from the road: lion-head door knockers, a stone cairn, a ferris wheel at night, a harbor, ice and a river city.',i:['6 printable photographs','Blue travel wall art','Instant digital download']},
+ {s:'Bw',n:'Black & White',m:'night',f:'015',g:1,p:'4.50',id:'4633778517',c:'152402/8992612502/il_570xN.8992612502_hicn',t:'Black and White Photography Set',d:'Six monochrome photographs: an iron bridge, snowy steps, a cathedral, mountains and a heart of stones.',i:['6 printable photographs','Monochrome gallery wall set','Instant digital download']},
+ {s:'Po',n:'Poetry Prints',m:'words',f:'199',p:'7.99',id:'4633787198',c:'03b926/9040439043/il_570xN.9040439043_fqzk',t:'Poetry Art Print Set of 12',d:'Twelve poems set on my own photographs, for the walls that need words.',i:['12 poem and photograph prints','Printable at 5x7 and 8x10','Instant digital download']},
+ {s:'Wp',n:'Writing Prompts',m:'words',f:'108',p:'4.99',id:'4633782197',c:'756320/9040448637/il_570xN.9040448637_cbf6',t:'52 Photo Writing Prompt Cards',d:'One photograph and one question for every week of the year. For writers, poets and classrooms.',i:['52 printable prompt cards','A creative writing deck','Instant digital download']},
+ {s:'Ca',n:'Calendar 2027',m:'words',f:'201',p:'4.99',id:'4633779933',c:'28d6f3/8992622146/il_570xN.8992622146_j1i4',t:'2027 Printable Photo Calendar',d:'Twelve months, twelve photographs, one printable PDF.',i:['8.5x11 monthly pages','Nature and travel photography','Instant download PDF']}
+];
+const L=['Trust. Believe. Receive. Rinse & repeat.','There is beauty in all things held with love.','Life is wild. In a good way.','You will always get to where you need to be.','What we name chance is the cosmos in costume.','Kind of like the universe.','Peace is never lost. Peace is found from within.','Atoms dance in cosmic infinity, feral and unashamed.','The only destination is destiny.','You\'re here. Right now. And that\'s pretty special.','Send love. Send it far. Send it swiftly.','Answers to questions never asked.'];
+const $=q=>document.querySelector(q);
+const img=(f,sz)=>'studio/'+(sz||'thumb')+'/fs-'+f+'.jpg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+$('#grid').innerHTML=P.map((x,i)=>'<button class="el" type="button" data-i="'+i+'" data-m="'+x.m+'" style="--c:'+M[x.m][1]+';background-image:url('+img(x.f)+')'+(x.g?';filter:grayscale(1)':'')+'" aria-label="'+esc(x.n+', '+M[x.m][0]+', $'+x.p)+'"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="p">$'+x.p+'</span><span class="s">'+x.s+'</span><span class="nm">'+esc(x.n)+'<small>'+M[x.m][0].toLowerCase()+'</small></span></button>').join('')+'<button class="el q" type="button" id="q" aria-label="Unknown element: let the cosmos pick"><span class="n">??</span><span class="s">?</span><span class="nm">Unknown element<small>tap to let the cosmos pick</small></span></button>';
+
+$('#chips').innerHTML='<button class="chip" type="button" data-m="all" aria-pressed="true">All</button>'+Object.keys(M).map(k=>'<button class="chip" type="button" data-m="'+k+'" aria-pressed="false" style="--c:'+M[k][1]+'"><i></i>'+M[k][0]+'</button>').join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+ document.querySelectorAll('.el').forEach(el=>el.classList.toggle('dim',b.dataset.m!=='all'&&el.dataset.m!==b.dataset.m&&el.id!=='q'));});
+
+const r1=[0,3,6,9,11],r2=[2,7,12];
+function ring(id,ids){const n=ids.length;$(id).innerHTML=ids.map((k,j)=>{const a=j/n*Math.PI*2-Math.PI/2,x=P[k];return '<div class="planet" style="--x:'+(50+50*Math.cos(a))+'%;--y:'+(50+50*Math.sin(a))+'%;--c:'+M[x.m][1]+';background-image:url('+img(x.f)+')"><span>'+x.s+'</span></div>'}).join('')}
+ring('#r1',r1);ring('#r2',r2);
+
+const dlg=$('#dlg');
+function open(i,chosen){const x=P[i],c=M[x.m][1];
+ $('#card').style.setProperty('--c',c);
+ $('#card').innerHTML='<div class="ph" style="background-image:url(https://i.etsystatic.com/36377453/r/il/'+x.c+'.jpg)"><b>'+x.s+'</b></div><div class="tx">'+(chosen?'<p class="chosen">The cosmos chose this one for you</p>':'')+'<div class="meta">Specimen '+String(i+1).padStart(2,'0')+' · mood: '+M[x.m][0]+'</div><h3 id="dt">'+esc(x.t)+'</h3><p class="ds">'+esc(x.d)+'</p><ul>'+x.i.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><q>'+esc(L[Math.floor(Math.random()*L.length)])+'</q><div class="row"><span class="pr">$'+x.p+'</span><a class="btn buy" href="'+E+x.id+'" target="_blank" rel="noopener">Get it on Etsy →</a></div></div>';
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.el');if(!b)return;if(b.id==='q')open(Math.floor(Math.random()*P.length),true);else open(+b.dataset.i)});
+$('#pick').addEventListener('click',()=>open(Math.floor(Math.random()*P.length),true));
+$('#close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const cv=$('#stars'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let S=[],run=false;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);
+ S=Array.from({length:Math.round(r.width*r.height/2600)},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*1.3+.2,t:Math.random()*6}));if(still)draw(0);else if(!run){run=true;requestAnimationFrame(draw)}}
+function draw(ts){const r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);
+ for(const s of S){cx.globalAlpha=.35+.65*Math.abs(Math.sin(s.t+ts/1400));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
+ if(!still)requestAnimationFrame(draw)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+}
+</script>
+</body>
+</html>
