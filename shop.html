@@ -186,7 +186,7 @@ dialog{border:0;padding:0;border-radius:24px;max-width:min(880px,94vw);width:100
 dialog::backdrop{background:rgba(5,7,12,.75);backdrop-filter:blur(4px)}
 .card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .card .ph{min-height:340px;background:#f4efe6 center/contain no-repeat;position:relative}
-.card .ph b{position:absolute;left:16px;top:14px;font:900 64px/1 "Playfair Display",serif;color:#0b0f14;background:var(--c);padding:6px 14px 10px;border-radius:14px}
+.card .ph b{position:absolute;left:14px;bottom:14px;font:900 44px/1 "Playfair Display",serif;color:#0b0f14;background:var(--c);padding:6px 14px 10px;border-radius:14px}
 .card .tx{padding:26px 26px 24px;border-top:6px solid var(--c)}
 .card .meta{font:700 12px "Space Mono",monospace;color:var(--c)}
 .card h3{font-size:30px;margin:8px 0 12px}
@@ -237,7 +237,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
  document.querySelectorAll('.el').forEach(el=>el.classList.toggle('dim',b.dataset.m!=='all'&&el.dataset.m!==b.dataset.m&&el.id!=='q'));});
 
 const r1=[0,3,6,9,11],r2=[2,7,12];
-function ring(id,ids){const n=ids.length;$(id).innerHTML=ids.map((k,j)=>{const a=j/n*Math.PI*2-Math.PI/2,x=P[k];return '<div class="planet" style="--x:'+(50+50*Math.cos(a))+'%;--y:'+(50+50*Math.sin(a))+'%;--c:'+M[x.m][1]+';background-image:url('+img(x.f)+')"><span>'+x.s+'</span></div>'}).join('')}
+function ring(id,ids){const n=ids.length;$(id).innerHTML=ids.map((k,j)=>{const a=j/n*Math.PI*2-Math.PI/2,x=P[k];return '<div class="planet" style="--x:'+(50+50*Math.cos(a))+'%;--y:'+(50+50*Math.sin(a))+'%;--c:'+M[x.m][1]+';background-image:url('+img(x.f)+')'+(x.g?';filter:grayscale(1)':'')+'"><span>'+x.s+'</span></div>'}).join('')}
 ring('#r1',r1);ring('#r2',r2);
 
 const dlg=$('#dlg');
