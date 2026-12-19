@@ -1426,11 +1426,6 @@
   </div>
   </div><!-- /accordion tools -->
 
-
-  <!-- The Sunday Letter (Substack signup) -->
-  <div class="section-label centered">[ the sunday letter ]</div>
-  <div class="fsl" data-fsl></div>
-
   <!-- Manifesto -->
   <div class="manifesto">
     <p class="manifesto-body">
@@ -1463,6 +1458,10 @@
       </p>
     </div>
   </div>
+
+  <!-- The Sunday Letter (Substack signup) -->
+  <div class="section-label centered">[ the sunday letter ]</div>
+  <div class="fsl" data-fsl></div>
 
   <!-- qrcode.js — generates Stripe QR client side -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -2157,5 +2156,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- /FS-EXTRAS -->
+<style id="fsl-breathe">.fsl:not(.open) .fsl-seal{animation:fslpulse 2.6s ease-in-out infinite,fslbreathe 4.2s ease-in-out infinite}.fsl:not(.open) .fsl-seal svg{animation:fslturn 30s linear infinite,fslglow 4.2s ease-in-out infinite}@keyframes fslbreathe{0%,100%{scale:1}50%{scale:1.08}}@keyframes fslturn{to{rotate:360deg}}@keyframes fslglow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,215,140,0))}50%{filter:drop-shadow(0 0 6px rgba(255,215,140,.8))}}@media (prefers-reduced-motion:reduce){.fsl .fsl-seal,.fsl .fsl-seal svg{animation:none!important}}</style>
 </body>
 </html>
