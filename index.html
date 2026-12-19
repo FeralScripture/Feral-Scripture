@@ -2156,6 +2156,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- /FS-EXTRAS -->
-<style id="fsl-breathe">.fsl:not(.open) .fsl-seal{animation:fslpulse 2.6s ease-in-out infinite,fslbreathe 4.2s ease-in-out infinite}.fsl:not(.open) .fsl-seal svg{animation:fslturn 30s linear infinite,fslglow 4.2s ease-in-out infinite}@keyframes fslbreathe{0%,100%{scale:1}50%{scale:1.08}}@keyframes fslturn{to{rotate:360deg}}@keyframes fslglow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,215,140,0))}50%{filter:drop-shadow(0 0 6px rgba(255,215,140,.8))}}@media (prefers-reduced-motion:reduce){.fsl .fsl-seal,.fsl .fsl-seal svg{animation:none!important}}</style>
+<style id="fsl-breathe">.fsl:not(.open) .fsl-seal{animation:fslpulse 2.6s ease-in-out infinite,fslbreathe 4.2s ease-in-out infinite}
+.fsl:not(.open) .fsl-seal svg{animation:fslstar 30s linear infinite,fslglow 4.2s ease-in-out infinite}
+@keyframes fslbreathe{0%,100%{scale:1}50%{scale:1.08}}
+@keyframes fslstar{to{rotate:360deg}}
+@keyframes fslglow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,215,140,0))}50%{filter:drop-shadow(0 0 6px rgba(255,215,140,.8))}}
+.fsl .fsl-env{background:linear-gradient(160deg,rgba(20,26,42,.62),rgba(13,16,24,.48) 60%);-webkit-backdrop-filter:blur(10px) saturate(125%);backdrop-filter:blur(10px) saturate(125%);box-shadow:0 10px 44px -14px rgba(169,139,255,.45);animation:fslhalo 10s ease-in-out infinite}
+.fsl .fsl-env::before{background:linear-gradient(110deg,rgba(255,79,163,.25),rgba(255,79,163,.85),rgba(255,210,63,.7),rgba(61,224,176,.85),rgba(76,201,255,.8),rgba(169,139,255,.85),rgba(255,79,163,.25));background-size:300% 100%;animation:fslflow 18s ease-in-out infinite alternate;rotate:none;transform:none;opacity:1}
+@keyframes fslflow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes fslhalo{0%,100%{box-shadow:0 10px 44px -14px rgba(169,139,255,.45)}50%{box-shadow:0 10px 50px -12px rgba(61,224,176,.4)}}
+@media (prefers-reduced-motion:reduce){.fsl .fsl-seal,.fsl .fsl-seal svg,.fsl .fsl-env,.fsl .fsl-env::before{animation:none!important}}</style>
 </body>
 </html>
