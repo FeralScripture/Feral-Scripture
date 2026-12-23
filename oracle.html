@@ -124,7 +124,7 @@ let mode='daily', drawn=[], dl=null;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function today(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
 function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-function pick(n){const a=[...C.keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+function bagNext(){let b=store.get('fs-oracle-bag',[]);if(!Array.isArray(b)||!b.length||b.some(i=>i>=C.length)){b=[...C.keys()];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}}const v=b.shift();store.set('fs-oracle-bag',b);return v} function pick(n){const out=[];let guard=0;while(out.length<n&&guard++<200){const v=bagNext();if(!out.includes(v))out.push(v)}return out}
 const backSVG='<svg viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#9fb08a" stroke-width=".8"><rect x="6" y="6" width="88" height="128" rx="6"/><rect x="10" y="10" width="80" height="120" rx="4" stroke-opacity=".5"/><path d="M50 26v88"/>'+Array.from({length:9},(_,i)=>{const y=34+i*9,l=16-i*1.3;return `<path d="M50 ${y}q${l*.6} -4 ${l} -9M50 ${y}q-${l*.6} -4 -${l} -9"/>`}).join('')+'<circle cx="50" cy="118" r="3.5" fill="#9fb08a"/></g><text x="50" y="132" fill="#9fb08a" font-size="5.2" text-anchor="middle" font-family="Cormorant Garamond" letter-spacing="1.2">FERAL SCRIPTURE</text></svg>';
 function cardHTML(i,label){const c=C[i];return `<div class="slot"><div class="pos">${esc(label||'')}</div><button class="card" data-i="${i}" aria-label="Turn over card"><div class="inner"><div class="face back">${backSVG}</div><div class="face front"><div class="ph" style="background-image:url('${IM(c.photo)}')"></div><div class="verse">${c.lines.map(l=>'<p>'+esc(l)+'</p>').join('')}</div><div class="src">from “${esc(c.title)}” — Feral Scripture</div></div></div></button></div>`}
 function layout(){
@@ -142,12 +142,12 @@ function reveal(){
   $('#reflect').hidden=false; $('#save').hidden=false;
 }
 function draw(){
-  if(mode==='daily'){const h=hash(today());drawn=[h%C.length]} else drawn=pick(mode==='three'?3:1);
+  if(mode==='daily'){let t=store.get('fs-oracle-today',null);if(!t||t.d!==today()||!(t.i<C.length)){t={d:today(),i:bagNext()};store.set('fs-oracle-today',t)}drawn=[t.i]} else drawn=pick(mode==='three'?3:1);
   layout();
 }
 document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));mode=b.dataset.mode;$('#draw').textContent=mode==='daily'?'Show today’s card':'Shuffle and draw';draw()}));
 $('#draw').addEventListener('click',()=>{const t=$('#table');t.style.transition='opacity .25s';t.style.opacity=0;setTimeout(()=>{draw();t.style.opacity=1},250)});
-$('#keep').addEventListener('click',()=>{const k=$('#journal').dataset.key;store.set(k,{t:$('#journal').value});const h=store.get('hist',[]).filter(x=>x.k!==k);h.unshift({k,d:today(),i:drawn,t:$('#journal').value.slice(0,140)});store.set('hist',h.slice(0,60));$('#saved').textContent='Kept on this device';hist()});
+let jT=null;$('#journal').addEventListener('input',()=>{clearTimeout(jT);jT=setTimeout(()=>{if($('#journal').value.trim())$('#keep').click()},900)}); $('#keep').addEventListener('click',()=>{const k=$('#journal').dataset.key;store.set(k,{t:$('#journal').value});const h=store.get('hist',[]).filter(x=>x.k!==k);h.unshift({k,d:today(),i:drawn,t:$('#journal').value.slice(0,140)});store.set('hist',h.slice(0,60));$('#saved').textContent='Kept on this device';hist()});
 function hist(){const h=store.get('hist',[]);$('#noHist').hidden=h.length>0;$('#hist').innerHTML=h.map(x=>{const c=C[x.i[0]];return `<li><img src="${IM(c.photo)}" alt=""><div><strong>${esc(x.i.map(i=>C[i].title).join(' · '))}</strong><br><small>${esc(x.d)}${x.t?' — '+esc(x.t):''}</small></div></li>`}).join('')}
 // render card to image
 function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src})}

@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 <section class="hero">
   <div class="kick">a daily practice · free</div>
   <h1>The Field Page</h1>
-  <p class="lede">Every day the field offers one photograph, one word and one question. Answer with one true sentence. Then save it, print it, and keep it in your Field File. A year of these is a book about you.</p>
+  <p class="lede">Every visit the field deals you your own photograph, word and question, shuffled just for you. Answer with one true sentence. Then save it, print it, and keep it in your Field File. A year of these is a book about you.</p>
 </section>
 
 <div class="grid">
@@ -100,11 +100,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 
     <div class="btns">
       <button id="keep" type="button">✦ Keep it in my Field File</button>
+      <button id="again" class="ghost" type="button">↻ Draw another page</button>
       <button id="save" class="ghost" type="button">Save image</button>
       <button id="print" class="ghost" type="button">Print 4×6</button>
       <button id="share" class="ghost" type="button" hidden>Share</button>
     </div>
-    <p class="note">Your words stay on this device. Nothing is sent anywhere.</p>
+    <p class="note" id="autoNote">Everything you write saves itself on this device as you type. Nothing is sent anywhere.</p>
   </section>
 
   <section class="panel preview" aria-label="Your page, live preview">
@@ -116,7 +117,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 <section class="panel file" aria-labelledby="fileH">
   <h2 id="fileH">Your Field File</h2>
   <p class="streak" id="streak"></p>
-  <p class="note" id="fileNote">Pages you keep collect here on this device. Tap one to open, re-save or re-print it.</p>
+  <p class="note" id="fileNote">Every page you write is kept here automatically, on this device. Tap one to open, re-save or re-print it.</p>
   <div class="file-list" id="fileList"></div>
 </section>
 
@@ -139,19 +140,24 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 <script>
 const DATA={"prompts": [{"theme": "Truth above comfort.", "q": "What truth have I been avoiding because it would ask something of me?"}, {"theme": "Truth above comfort.", "q": "Where does comfort keep me small?"}, {"theme": "Truth above comfort.", "q": "Who in my life tells me the truth? How do I respond when they do?"}, {"theme": "Freedom above convenience.", "q": "What conveniences have quietly become cages?"}, {"theme": "Freedom above convenience.", "q": "What skill would make me freer if I learned it?"}, {"theme": "Freedom above convenience.", "q": "When do I feel most free? What made that moment possible?"}, {"theme": "Nature above dogma.", "q": "Which beliefs did I inherit instead of choose?"}, {"theme": "Nature above dogma.", "q": "What has nature shown me that no book could?"}, {"theme": "Nature above dogma.", "q": "Where in my life am I following a map that no longer matches the land?"}, {"theme": "Responsibility without self-erasure.", "q": "What am I carrying that was never mine to carry?"}, {"theme": "Responsibility without self-erasure.", "q": "Where have I disappeared inside my roles?"}, {"theme": "Responsibility without self-erasure.", "q": "What would it look like to care for others without abandoning myself?"}, {"theme": "Rebellion against corporate greed, capitalism, intolerance, and patriarchy.", "q": "Where do I measure my worth by productivity?"}, {"theme": "Rebellion against corporate greed, capitalism, intolerance, and patriarchy.", "q": "What systems shape my choices without my consent?"}, {"theme": "Rebellion against corporate greed, capitalism, intolerance, and patriarchy.", "q": "What small, kind alternative could I build where I am?"}, {"theme": "Kindness over correctness.", "q": "When have I chosen being right over being close?"}, {"theme": "Kindness over correctness.", "q": "Who corrected me with kindness, and how did it change me?"}, {"theme": "Kindness over correctness.", "q": "What would change if I listened to understand instead of to respond?"}, {"theme": "Peace over pride.", "q": "What grudge am I keeping alive, and what does it cost me?"}, {"theme": "Peace over pride.", "q": "Where does my pride protect a wound?"}, {"theme": "Peace over pride.", "q": "What would I gain if I let this one go?"}, {"theme": "On Letting Go", "q": "Which version of myself am I really grieving?"}, {"theme": "On Letting Go", "q": "What loop have I kept returning to, and why?"}, {"theme": "On Letting Go", "q": "What would a sacred release look like here?"}, {"theme": "Notes on Growth & Uncomfortable Change", "q": "Where am I resisting a change that has already happened?"}, {"theme": "Notes on Growth & Uncomfortable Change", "q": "Have I outgrown a container I keep trying to fit inside?"}, {"theme": "Notes on Growth & Uncomfortable Change", "q": "Who can I love from the perimeter?"}, {"theme": "From the Depths of Loss", "q": "How has a loss expanded me, not just emptied me?"}, {"theme": "From the Depths of Loss", "q": "What did they leave in my bloodstream?"}, {"theme": "From the Depths of Loss", "q": "What would I like them to know about who I am now?"}, {"theme": "The Students, the Families, the Calling", "q": "Where do I quietly create space for others?"}, {"theme": "The Students, the Families, the Calling", "q": "What have people thanked me for that I dismissed as nothing?"}, {"theme": "The Students, the Families, the Calling", "q": "What ripple do I want to leave?"}, {"theme": "Similes, Spoken Freely", "q": "Peace, like…"}, {"theme": "Similes, Spoken Freely", "q": "Fear, like…"}, {"theme": "Similes, Spoken Freely", "q": "Home, like…"}, {"theme": "On Being a Question", "q": "What question has my life been asking?"}, {"theme": "On Being a Question", "q": "Where do I need certainty, and what would it feel like to soften?"}, {"theme": "On Being a Question", "q": "When did serendipity last find me?"}, {"theme": "From the Coop to the Cosmos", "q": "What small living thing reflects the larger pattern of my life?"}, {"theme": "From the Coop to the Cosmos", "q": "What does caretaking teach me about patience?"}, {"theme": "From the Coop to the Cosmos", "q": "Where am I letting instinct guide me, and where am I overriding it?"}], "photos": ["fs-001.jpg", "fs-007.jpg", "fs-010.jpg", "fs-011.jpg", "fs-012.jpg", "fs-014.jpg", "fs-015.jpg", "fs-016.jpg", "fs-017.jpg", "fs-019.jpg", "fs-021.jpg", "fs-023.jpg", "fs-024.jpg", "fs-026.jpg", "fs-028.jpg", "fs-032.jpg", "fs-037.jpg", "fs-038.jpg", "fs-041.jpg", "fs-042.jpg", "fs-043.jpg", "fs-044.jpg", "fs-045.jpg", "fs-048.jpg", "fs-050.jpg", "fs-053.jpg", "fs-054.jpg", "fs-055.jpg", "fs-056.jpg", "fs-057.jpg", "fs-062.jpg", "fs-063.jpg", "fs-065.jpg", "fs-067.jpg", "fs-068.jpg", "fs-069.jpg", "fs-074.jpg", "fs-078.jpg", "fs-079.jpg", "fs-087.jpg", "fs-092.jpg", "fs-097.jpg", "fs-101.jpg", "fs-102.jpg", "fs-103.jpg", "fs-105.jpg", "fs-107.jpg", "fs-108.jpg", "fs-111.jpg", "fs-112.jpg", "fs-113.jpg", "fs-114.jpg", "fs-115.jpg", "fs-118.jpg", "fs-125.jpg", "fs-127.jpg", "fs-136.jpg", "fs-138.jpg", "fs-141.jpg", "fs-148.jpg", "fs-149.jpg", "fs-154.jpg", "fs-155.jpg", "fs-156.jpg", "fs-157.jpg", "fs-160.jpg", "fs-162.jpg", "fs-166.jpg", "fs-172.jpg", "fs-174.jpg", "fs-175.jpg", "fs-178.jpg", "fs-180.jpg", "fs-184.jpg", "fs-186.jpg", "fs-187.jpg", "fs-188.jpg", "fs-194.jpg", "fs-195.jpg", "fs-197.jpg", "fs-198.jpg", "fs-199.jpg", "fs-201.jpg", "fs-204.jpg"]};
 const WORDS=[["Unfold","Let yourself change. What am I growing toward today?"],["Unarm","Set down a defense. What am I bracing against that I could release?"],["Unmask","Be honest. Where am I performing instead of being?"]];
-const START=Date.UTC(2026,11,23);
 const KEY='fs-field-file-v1';
 const $=id=>document.getElementById(id);
-
-function dayNum(d){return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5);}
-function pick(n){const N=((n%100000)+100000)%100000;
-  return {photo:DATA.photos[(N*37+11)%DATA.photos.length],p:DATA.prompts[(N*5+3)%DATA.prompts.length],w:WORDS[N%3],no:N+1};}
+function ls(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+/* a personal shuffled deck per visitor: every pull is random, nothing repeats until the whole deck has been dealt */
+function bag(name,n){let b=ls('fs-bag-'+name,[]);if(!Array.isArray(b)||!b.length||b.some(i=>i>=n)){b=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}}const v=b.shift();lss('fs-bag-'+name,b);return v}
+function freshPage(date){const n=ls('fs-field-count',load().length)+1;lss('fs-field-count',n);
+  return {id:date+'-'+n,date,photo:DATA.photos[bag('photos',DATA.photos.length)],p:DATA.prompts[bag('prompts',DATA.prompts.length)],w:WORDS[bag('words',WORDS.length)],no:n,a1:'',a2:'',a3:'',nm:ls('fs-name','')}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function store(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+const pid=p=>p.id||p.date;
 
-const today=new Date();
-let cur={date:today.toISOString().slice(0,10),...pick(dayNum(today)),a1:'',a2:'',a3:'',nm:''};
+const TODAY=localDate(new Date());
+let todayPage=ls('fs-field-today',null);
+if(!todayPage||todayPage.date!==TODAY){todayPage=freshPage(TODAY);lss('fs-field-today',todayPage)}
+let cur=todayPage;
 const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 
 const img=new Image();
@@ -201,30 +207,32 @@ function draw(){
   const nm=($('nm').value||'').trim();ctx.textAlign='right';ctx.font="400 34px Kalam";ctx.fillStyle='#ffd23f';if(nm)ctx.fillText('— '+nm,px+pw,H-68);ctx.textAlign='left';
 }
 function collect(){['a1','a2','a3','nm'].forEach(k=>cur[k]=$(k).value);return cur}
-['a1','a2','a3','nm'].forEach(k=>$(k).addEventListener('input',()=>{if(k==='a1')$('c1').textContent=$('a1').value.length;draw()}));
+function keepCur(quiet){collect();if(!cur.a1.trim())return false;
+  const all=load().filter(p=>pid(p)!==pid(cur));all.unshift({...cur});
+  const ok=store(all.slice(0,400));if(ok){renderFile();if(!quiet)toast('Kept in your Field File ✦')}else if(!quiet)toast('Could not save here. Use Save image instead.');return ok}
+let saveT=null;
+function autosave(){collect();if(cur.date===TODAY&&pid(cur)===pid(todayPage)){todayPage=cur;lss('fs-field-today',cur)}lss('fs-name',cur.nm||'');
+  clearTimeout(saveT);saveT=setTimeout(()=>{if(keepCur(true))$('autoNote').textContent='Saved on this device ✓  It keeps saving as you write.'},700)}
+['a1','a2','a3','nm'].forEach(k=>$(k).addEventListener('input',()=>{if(k==='a1')$('c1').textContent=$('a1').value.length;draw();autosave()}));
 
 function fileName(){return 'field-page-'+cur.date+'.png'}
 $('save').onclick=()=>{draw();$('cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fileName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Saved ✦')},'image/png')};
 $('print').onclick=()=>{draw();$('printImg').src=$('cv').toDataURL('image/png');setTimeout(()=>window.print(),300)};
 if(navigator.canShare){$('share').hidden=false;$('share').onclick=()=>{draw();$('cv').toBlob(async b=>{const f=new File([b],fileName(),{type:'image/png'});try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'My Field Page'})}catch(e){}},'image/png')}}
 
-$('keep').onclick=()=>{
-  collect();if(!cur.a1.trim()){toast('Write one true sentence first');$('a1').focus();return}
-  const all=load().filter(p=>p.date!==cur.date);all.unshift({...cur});
-  if(store(all.slice(0,400))){toast('Kept in your Field File ✦');renderFile()}else toast('Could not save here. Use Save image instead.')
-};
-function streak(all){const ds=new Set(all.map(p=>p.date));let n=0,d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(ds.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+$('keep').onclick=()=>{collect();if(!cur.a1.trim()){toast('Write one true sentence first');$('a1').focus();return}keepCur(false)};
+$('again').onclick=()=>{autosave();const keepName=$('nm').value;todayPage=freshPage(TODAY);todayPage.nm=keepName;lss('fs-field-today',todayPage);setPage({...todayPage});toast('A new page, dealt just for you');window.scrollTo({top:0,behavior:'smooth'})};
+function streak(all){const ds=new Set(all.map(p=>p.date));let n=0,d=new Date();for(;;){const k=localDate(d);if(ds.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
 function renderFile(){
   const all=load(),L=$('fileList');L.innerHTML='';
   const s=streak(all);$('streak').textContent=all.length?`${all.length} page${all.length>1?'s':''} kept${s>1?' · '+s+' days in a row':''}`:'';
-  if(!all.length){$('fileNote').textContent='Nothing kept yet. Write today\u2019s page and tap “Keep it in my Field File”.';return}
-  $('fileNote').textContent='Pages you keep collect here on this device. Tap one to open, re-save or re-print it.';
+  if(!all.length){$('fileNote').textContent='Nothing here yet. Write one true sentence on today\u2019s page and it keeps itself.';return}
+  $('fileNote').textContent='Every page you write is kept here automatically, on this device. Tap one to open, re-save or re-print it.';
   all.forEach(p=>{const b=document.createElement('button');b.className='fp';b.type='button';
     b.innerHTML=`<div style="background-image:url(studio/thumb/${p.photo})"></div><p>${p.w[0]}<span>${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</span></p>`;
     b.onclick=()=>{setPage({...p});window.scrollTo({top:0,behavior:'smooth'})};L.appendChild(b)});
 }
-const existing=load().find(p=>p.date===cur.date);
-document.fonts.ready.then(()=>{setPage(existing?{...existing}:cur);renderFile()});
+document.fonts.ready.then(()=>{setPage({...todayPage});renderFile()});
 Promise.all(["900 84px 'Playfair Display'","italic 700 40px 'Playfair Display'","400 46px Kalam","700 22px 'Space Mono'"].map(f=>document.fonts.load(f))).then(draw).catch(()=>{});
 </script>
 </body>

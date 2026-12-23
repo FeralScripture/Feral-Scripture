@@ -84,12 +84,12 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>(/^https:\/\//.test(u)||/^(\.\/|[\w-]+\.html$)/.test(u))?u:'#shop';
-const R=D.ring,N=R.length;let cur=0,rot=0;
+const R=D.ring,N=R.length;let cur=0,rot=0; const VO=[...D.verses.keys()];for(let i=VO.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[VO[i],VO[j]]=[VO[j],VO[i]]}
 $('#ring').innerHTML=R.map((p,i)=>{const a=i/N*2*Math.PI-Math.PI/2;return `<button data-i="${i}" style="left:${50+43*Math.cos(a)}%;top:${50+43*Math.sin(a)}%" aria-label="Photo ${esc(p.id)}"><img src="${IM(p.f)}" alt="" loading="lazy"></button>`}).join('');
 function pick(i,spin){cur=(i+N)%N;const p=R[cur];document.documentElement.style.setProperty('--h',p.hue);
  const big=$('#big');big.style.opacity=0;setTimeout(()=>{big.src=IM(p.f);big.onload=()=>big.style.opacity=1},220);
  $('#cap').textContent=p.id+(p.year?' · '+p.year:'');
- const v=D.verses[cur%D.verses.length];$('#verse').innerHTML=v.lines.map(esc).join('<br>')+`<br><span style="font:400 13px Karla;color:var(--mute)">from “${esc(v.title)}”</span>`;
+ const v=D.verses[VO[cur%VO.length]];$('#verse').innerHTML=v.lines.map(esc).join('<br>')+`<br><span style="font:400 13px Karla;color:var(--mute)">from “${esc(v.title)}”</span>`;
  if(spin){rot=-cur/N*360;$('#ring').style.transform=`rotate(${rot}deg)`;document.querySelectorAll('.ring button').forEach(b=>b.style.rotate=(-rot)+'deg')}
  document.querySelectorAll('.ring button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cur)))}
 $('#ring').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,true)});
@@ -98,7 +98,7 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick(cur+1,true);if(e.key
 $('#links').innerHTML=D.links.map((l,i)=>`<a class="${i===0?'main':''}" href="${esc(safe(l.url))}"${/^https?:/.test(l.url)?' target="_blank" rel="noopener"':''}>${esc(l.label)}<span>${esc(l.note)}</span></a>`).join('');
 $('#cards').innerHTML=D.products.map(p=>`<article class="card"><img src="${IM(p.f)}" alt="" loading="lazy"><div><b>${esc(p.name)}</b><p>${esc(p.desc)}</p><a href="${esc(safe(p.url))}" target="_blank" rel="noopener">${esc(p.cta)} →</a></div></article>`).join('');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-pick(0,true);let idle=Date.now();addEventListener('pointerdown',()=>idle=Date.now());
+pick(Math.floor(Math.random()*N),true);let idle=Date.now();addEventListener('pointerdown',()=>idle=Date.now());
 if(!calm)setInterval(()=>{if(Date.now()-idle>9000)pick(cur+1,true)},6000);
 }
 </script>
