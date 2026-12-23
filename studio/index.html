@@ -65,6 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   <details open><summary>Words</summary>
    <label for="preset">Start from a Feral Scripture excerpt</label>
    <select id="preset"></select>
+   <button type="button" class="btn" id="surprise" style="margin-top:8px">↻ Surprise me with a poem</button>
    <label for="verse">Verse (one line per line)</label>
    <textarea id="verse"></textarea>
    <label for="credit">Credit line</label>
@@ -172,7 +173,21 @@ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cap').i
 $('#save').onclick=async()=>{await draw();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name=`feral-scripture-${FMT[S.fmt][0].toLowerCase().replace(/\W+/g,'-')}.png`;
   if(dl){try{await dl.save({filename:name,data:blob});$('#saveNote').textContent='Saved.';return}catch(e){}}
   $('#out img').src=URL.createObjectURL(blob);$('#out').style.display='block';$('#out').scrollIntoView({behavior:'smooth',block:'nearest'})};
-usePreset(0);strip();draw();
+/* random first poem from a personal shuffled deck, and everything remembered on this device */
+const SKEY='fs-studio-v1';
+function bagPoem(){let b;try{b=JSON.parse(localStorage.getItem('fs-bag-studio'))}catch(e){}if(!Array.isArray(b)||!b.length||b.some(i=>i>=D.poems.length)){b=[...D.poems.keys()];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}}const v=b.shift();try{localStorage.setItem('fs-bag-studio',JSON.stringify(b))}catch(e){}return v}
+function syncSegs(){const idx={fmt:S.fmt,lay:LAY.findIndex(x=>x[0]===S.lay),font:S.font,pos:POS.findIndex(x=>x[0]===S.pos),ink:INK.findIndex(x=>x[0]===S.ink)};
+  Object.keys(idx).forEach(k=>document.querySelectorAll('#'+k+' button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx[k]))))}
+let saved=null;try{saved=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
+if(saved&&typeof saved.verse==='string'&&D.photos[saved.S&&saved.S.photo]){
+  ['fmt','lay','font','pos','ink','photo','ox','oy','zoom','fam'].forEach(k=>{if(saved.S[k]!==undefined)S[k]=saved.S[k]});
+  $('#verse').value=saved.verse;$('#credit').value=saved.credit||'';$('#handle').value=saved.handle||'';$('#preset').value=String(saved.preset??-1);
+  $('#zoom').value=Math.round((S.zoom||1)*100);if(saved.size)$('#size').value=saved.size;if(saved.dark!=null)$('#dark').value=saved.dark;if(saved.goal)$('#goal').value=saved.goal;
+  syncSegs();strip();caption();draw();
+}else{usePreset(bagPoem());strip();draw();}
+$('#surprise').onclick=()=>{usePreset(bagPoem());draw()};
+let lastSnap='';setInterval(()=>{const snap=JSON.stringify({verse:$('#verse').value,credit:$('#credit').value,handle:$('#handle').value,preset:$('#preset').value,size:$('#size').value,dark:$('#dark').value,goal:$('#goal').value,
+  S:{fmt:S.fmt,lay:S.lay,font:S.font,pos:S.pos,ink:S.ink,photo:S.photo,ox:S.ox,oy:S.oy,zoom:S.zoom,fam:S.fam}});if(snap!==lastSnap){lastSnap=snap;try{localStorage.setItem(SKEY,snap)}catch(e){}}},1200);
 (function hook(n){if(window.claude&&claude.use){claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}else if(n<40)setTimeout(()=>hook(n+1),250)})(0);
 }
 </script>
