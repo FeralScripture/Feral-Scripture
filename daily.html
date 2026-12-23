@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Field Page | Feral Scripture</title>
+<meta name="description" content="One photograph, one question, one true sentence. Make today's Field Page, then save it, print it, and keep it in your Field File.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&family=Karla:wght@400;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XF3P44VN7E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XF3P44VN7E');
+</script>
+<style>
+:root{--bg:#0b0f14;--bg2:#121824;--ink:#eef3f6;--mute:#a9b4c2;--gold:#ffd23f;--lav:#a98bff;--teal:#3de0b0;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(61,224,176,.10),transparent 60%),radial-gradient(ellipse 70% 50% at 90% 100%,rgba(169,139,255,.14),transparent 60%),var(--bg);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;min-height:100vh}
+a{color:var(--gold)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font:700 13px 'Space Mono',monospace}
+header a{color:var(--ink);text-decoration:none;opacity:.85}
+.hero{text-align:center;padding:18px 0 8px}
+.kick{font:700 12px 'Space Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--teal)}
+h1{font:900 clamp(38px,7vw,64px)/1.05 'Playfair Display',serif;margin:10px 0 10px;text-shadow:0 2px 0 #000,0 0 26px rgba(255,210,63,.35)}
+.lede{color:var(--mute);max-width:36em;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin:28px 0 40px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:rgba(18,24,36,.78);border:1px solid var(--line);border-radius:22px;padding:22px}
+.today-photo{width:100%;aspect-ratio:4/3;border-radius:14px;background:#000 center/cover;margin-bottom:14px;box-shadow:0 12px 40px -18px #000}
+.word{font:900 34px 'Playfair Display',serif;color:var(--gold);margin:0;letter-spacing:.02em;animation:breathe 4.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{text-shadow:0 0 6px rgba(255,210,63,.25)}50%{text-shadow:0 0 22px rgba(255,210,63,.75)}}
+.word-ask{color:var(--mute);margin:2px 0 14px;font-size:15px}
+.theme{font:700 12px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+.q{font:italic 700 24px/1.3 'Playfair Display',serif;margin:6px 0 18px}
+label{display:block;font:700 12px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:14px 0 6px}
+textarea,input{width:100%;background:#0b0f14;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:20px/1.4 Kalam,cursive;padding:10px 12px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparent}
+.count{font:400 11px 'Space Mono',monospace;color:var(--mute);text-align:right;margin-top:3px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button,.btn{font:700 14px 'Space Mono',monospace;border-radius:999px;padding:12px 18px;border:1.5px solid var(--gold);background:var(--gold);color:#0b0f14;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.preview canvas{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 20px 60px -20px #000}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold);color:#0b0f14;font:700 14px 'Space Mono',monospace;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.file h2,.more h2{font:900 30px 'Playfair Display',serif;margin:0 0 6px}
+.file-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.fp{background:#0b0f14;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--ink);font:inherit}
+.fp div{height:90px;background:center/cover}
+.fp p{margin:0;padding:8px 10px;font:700 12px 'Space Mono',monospace}
+.fp p span{display:block;font-weight:400;color:var(--mute)}
+.streak{font:700 13px 'Space Mono',monospace;color:var(--gold)}
+.more{margin:0 0 50px}
+.more .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.more .c{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(18,24,36,.6)}
+.more .c b{display:block;font:900 19px 'Playfair Display',serif;margin-bottom:4px}
+.more .c span{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+@media print{body *{visibility:hidden}#printImg,#printImg *{visibility:visible}#printImg{position:fixed;inset:0;display:block!important;width:100%;height:auto}@page{size:4in 6in;margin:0}}
+#printImg{display:none}
+@media (prefers-reduced-motion:reduce){.word{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="./">← Feral Scripture</a><a href="shop.html">the field shop →</a></header>
+
+<section class="hero">
+  <div class="kick">a daily practice · free</div>
+  <h1>The Field Page</h1>
+  <p class="lede">Every day the field offers one photograph, one word and one question. Answer with one true sentence. Then save it, print it, and keep it in your Field File. A year of these is a book about you.</p>
+</section>
+
+<div class="grid">
+  <section class="panel" aria-labelledby="todayH">
+    <div class="today-photo" id="photo" role="img" aria-label="Today's photograph by Daniel Scharaldi"></div>
+    <p class="theme" id="dateLine"></p>
+    <h2 class="word" id="todayH"></h2>
+    <p class="word-ask" id="wordAsk"></p>
+    <p class="theme" id="theme"></p>
+    <p class="q" id="q"></p>
+
+    <label for="a1">One true sentence</label>
+    <textarea id="a1" rows="3" maxlength="220" placeholder="Answer the question. Keep it honest, keep it short."></textarea>
+    <div class="count"><span id="c1">0</span>/220</div>
+
+    <label for="a2">One thing I noticed outside today</label>
+    <input id="a2" maxlength="90" placeholder="a heron, the smell of rain, light on the porch…">
+
+    <label for="a3">Today I will…</label>
+    <input id="a3" maxlength="90" placeholder="one small, kind thing">
+
+    <label for="nm">Your name or initials (optional)</label>
+    <input id="nm" maxlength="40" placeholder="for the corner of your page">
+
+    <div class="btns">
+      <button id="keep" type="button">✦ Keep it in my Field File</button>
+      <button id="save" class="ghost" type="button">Save image</button>
+      <button id="print" class="ghost" type="button">Print 4×6</button>
+      <button id="share" class="ghost" type="button" hidden>Share</button>
+    </div>
+    <p class="note">Your words stay on this device. Nothing is sent anywhere.</p>
+  </section>
+
+  <section class="panel preview" aria-label="Your page, live preview">
+    <canvas id="cv" width="1200" height="1800" aria-label="Preview of your Field Page card"></canvas>
+    <p class="note">Sized for a 4×6 photo print. Save it to your phone or print it at home, a drugstore kiosk or any photo lab.</p>
+  </section>
+</div>
+
+<section class="panel file" aria-labelledby="fileH">
+  <h2 id="fileH">Your Field File</h2>
+  <p class="streak" id="streak"></p>
+  <p class="note" id="fileNote">Pages you keep collect here on this device. Tap one to open, re-save or re-print it.</p>
+  <div class="file-list" id="fileList"></div>
+</section>
+
+<section class="more" aria-labelledby="moreH" style="margin-top:34px">
+  <h2 id="moreH">Want the whole practice?</h2>
+  <p class="note">Every question here comes from <em>The Scharaldi Sutra</em>, a guided journal of seven tenets and seven meditations.</p>
+  <div class="cards">
+    <a class="c" href="https://www.amazon.com/dp/B0HX4KDJCH" target="_blank" rel="noopener"><b>The Scharaldi Sutra</b><span>guided practice journal · paperback · $11.11 on Amazon →</span></a>
+    <a class="c" href="oracle.html"><b>Pull an oracle card</b><span>free · a card and a verse for the day →</span></a>
+    <a class="c" href="https://substack.com/@feralscripture" target="_blank" rel="noopener"><b>The Sunday Letter</b><span>one card, one poem, one question every Sunday · free →</span></a>
+  </div>
+</section>
+
+<footer>Photographs and words: Daniel Scharaldi / Feral Scripture. Make as many pages as you like for your own keeping.</footer>
+</div>
+
+<img id="printImg" alt="">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA={"prompts": [{"theme": "Truth above comfort.", "q": "What truth have I been avoiding because it would ask something of me?"}, {"theme": "Truth above comfort.", "q": "Where does comfort keep me small?"}, {"theme": "Truth above comfort.", "q": "Who in my life tells me the truth? How do I respond when they do?"}, {"theme": "Freedom above convenience.", "q": "What conveniences have quietly become cages?"}, {"theme": "Freedom above convenience.", "q": "What skill would make me freer if I learned it?"}, {"theme": "Freedom above convenience.", "q": "When do I feel most free? What made that moment possible?"}, {"theme": "Nature above dogma.", "q": "Which beliefs did I inherit instead of choose?"}, {"theme": "Nature above dogma.", "q": "What has nature shown me that no book could?"}, {"theme": "Nature above dogma.", "q": "Where in my life am I following a map that no longer matches the land?"}, {"theme": "Responsibility without self-erasure.", "q": "What am I carrying that was never mine to carry?"}, {"theme": "Responsibility without self-erasure.", "q": "Where have I disappeared inside my roles?"}, {"theme": "Responsibility without self-erasure.", "q": "What would it look like to care for others without abandoning myself?"}, {"theme": "Rebellion against corporate greed, capitalism, intolerance, and patriarchy.", "q": "Where do I measure my worth by productivity?"}, {"theme": "Rebellion against corporate greed, capitalism, intolerance, and patriarchy.", "q": "What systems shape my choices without my consent?"}, {"theme": "Rebellion against corporate greed, capitalism, intolerance, and patriarchy.", "q": "What small, kind alternative could I build where I am?"}, {"theme": "Kindness over correctness.", "q": "When have I chosen being right over being close?"}, {"theme": "Kindness over correctness.", "q": "Who corrected me with kindness, and how did it change me?"}, {"theme": "Kindness over correctness.", "q": "What would change if I listened to understand instead of to respond?"}, {"theme": "Peace over pride.", "q": "What grudge am I keeping alive, and what does it cost me?"}, {"theme": "Peace over pride.", "q": "Where does my pride protect a wound?"}, {"theme": "Peace over pride.", "q": "What would I gain if I let this one go?"}, {"theme": "On Letting Go", "q": "Which version of myself am I really grieving?"}, {"theme": "On Letting Go", "q": "What loop have I kept returning to, and why?"}, {"theme": "On Letting Go", "q": "What would a sacred release look like here?"}, {"theme": "Notes on Growth & Uncomfortable Change", "q": "Where am I resisting a change that has already happened?"}, {"theme": "Notes on Growth & Uncomfortable Change", "q": "Have I outgrown a container I keep trying to fit inside?"}, {"theme": "Notes on Growth & Uncomfortable Change", "q": "Who can I love from the perimeter?"}, {"theme": "From the Depths of Loss", "q": "How has a loss expanded me, not just emptied me?"}, {"theme": "From the Depths of Loss", "q": "What did they leave in my bloodstream?"}, {"theme": "From the Depths of Loss", "q": "What would I like them to know about who I am now?"}, {"theme": "The Students, the Families, the Calling", "q": "Where do I quietly create space for others?"}, {"theme": "The Students, the Families, the Calling", "q": "What have people thanked me for that I dismissed as nothing?"}, {"theme": "The Students, the Families, the Calling", "q": "What ripple do I want to leave?"}, {"theme": "Similes, Spoken Freely", "q": "Peace, like…"}, {"theme": "Similes, Spoken Freely", "q": "Fear, like…"}, {"theme": "Similes, Spoken Freely", "q": "Home, like…"}, {"theme": "On Being a Question", "q": "What question has my life been asking?"}, {"theme": "On Being a Question", "q": "Where do I need certainty, and what would it feel like to soften?"}, {"theme": "On Being a Question", "q": "When did serendipity last find me?"}, {"theme": "From the Coop to the Cosmos", "q": "What small living thing reflects the larger pattern of my life?"}, {"theme": "From the Coop to the Cosmos", "q": "What does caretaking teach me about patience?"}, {"theme": "From the Coop to the Cosmos", "q": "Where am I letting instinct guide me, and where am I overriding it?"}], "photos": ["fs-001.jpg", "fs-007.jpg", "fs-010.jpg", "fs-011.jpg", "fs-012.jpg", "fs-014.jpg", "fs-015.jpg", "fs-016.jpg", "fs-017.jpg", "fs-019.jpg", "fs-021.jpg", "fs-023.jpg", "fs-024.jpg", "fs-026.jpg", "fs-028.jpg", "fs-032.jpg", "fs-037.jpg", "fs-038.jpg", "fs-041.jpg", "fs-042.jpg", "fs-043.jpg", "fs-044.jpg", "fs-045.jpg", "fs-048.jpg", "fs-050.jpg", "fs-053.jpg", "fs-054.jpg", "fs-055.jpg", "fs-056.jpg", "fs-057.jpg", "fs-062.jpg", "fs-063.jpg", "fs-065.jpg", "fs-067.jpg", "fs-068.jpg", "fs-069.jpg", "fs-074.jpg", "fs-078.jpg", "fs-079.jpg", "fs-087.jpg", "fs-092.jpg", "fs-097.jpg", "fs-101.jpg", "fs-102.jpg", "fs-103.jpg", "fs-105.jpg", "fs-107.jpg", "fs-108.jpg", "fs-111.jpg", "fs-112.jpg", "fs-113.jpg", "fs-114.jpg", "fs-115.jpg", "fs-118.jpg", "fs-125.jpg", "fs-127.jpg", "fs-136.jpg", "fs-138.jpg", "fs-141.jpg", "fs-148.jpg", "fs-149.jpg", "fs-154.jpg", "fs-155.jpg", "fs-156.jpg", "fs-157.jpg", "fs-160.jpg", "fs-162.jpg", "fs-166.jpg", "fs-172.jpg", "fs-174.jpg", "fs-175.jpg", "fs-178.jpg", "fs-180.jpg", "fs-184.jpg", "fs-186.jpg", "fs-187.jpg", "fs-188.jpg", "fs-194.jpg", "fs-195.jpg", "fs-197.jpg", "fs-198.jpg", "fs-199.jpg", "fs-201.jpg", "fs-204.jpg"]};
+const WORDS=[["Unfold","Let yourself change. What am I growing toward today?"],["Unarm","Set down a defense. What am I bracing against that I could release?"],["Unmask","Be honest. Where am I performing instead of being?"]];
+const START=Date.UTC(2026,11,23);
+const KEY='fs-field-file-v1';
+const $=id=>document.getElementById(id);
+
+function dayNum(d){return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5);}
+function pick(n){const N=((n%100000)+100000)%100000;
+  return {photo:DATA.photos[(N*37+11)%DATA.photos.length],p:DATA.prompts[(N*5+3)%DATA.prompts.length],w:WORDS[N%3],no:N+1};}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function store(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+
+const today=new Date();
+let cur={date:today.toISOString().slice(0,10),...pick(dayNum(today)),a1:'',a2:'',a3:'',nm:''};
+const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+
+const img=new Image();
+function setPage(pg){
+  cur=pg;
+  $('photo').style.backgroundImage=`url(studio/full/${pg.photo})`;
+  $('dateLine').textContent=fmtDate(pg.date)+' · field page no. '+pg.no;
+  $('todayH').textContent=pg.w[0]; $('wordAsk').textContent=pg.w[1];
+  $('theme').textContent=pg.p.theme; $('q').textContent=pg.p.q;
+  ['a1','a2','a3','nm'].forEach(k=>$(k).value=pg[k]||'');
+  $('c1').textContent=(pg.a1||'').length;
+  img.onload=draw; img.src='studio/full/'+pg.photo;
+}
+
+function wrap(ctx,text,x,y,maxW,lh,maxLines){
+  const words=String(text).split(/\s+/).filter(Boolean);let line='',lines=[];
+  for(const w of words){const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}
+  if(line)lines.push(line);
+  if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…'}
+  lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh));return y+lines.length*lh;
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+function draw(){
+  const cv=$('cv'),ctx=cv.getContext('2d'),W=1200,H=1800;
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#101624');g.addColorStop(1,'#0a0d13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,210,63,.55)';ctx.lineWidth=3;rr(ctx,28,28,W-56,H-56,26);ctx.stroke();
+  // photo, cover-cropped
+  const px=70,py=70,pw=W-140,ph=900;ctx.save();rr(ctx,px,py,pw,ph,18);ctx.clip();
+  if(img.complete&&img.naturalWidth){const s=Math.max(pw/img.naturalWidth,ph/img.naturalHeight),iw=img.naturalWidth*s,ih=img.naturalHeight*s;ctx.drawImage(img,px+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}
+  ctx.restore();
+  let y=py+ph+70;
+  ctx.fillStyle='#3de0b0';ctx.font="700 26px 'Space Mono'";ctx.textAlign='left';
+  ctx.fillText((fmtDate(cur.date)).toUpperCase(),px,y);
+  ctx.textAlign='right';ctx.fillText('NO. '+cur.no,px+pw,y);ctx.textAlign='left';
+  y+=92;ctx.fillStyle='#ffd23f';ctx.font="900 84px 'Playfair Display'";ctx.shadowColor='rgba(255,210,63,.5)';ctx.shadowBlur=24;ctx.fillText(cur.w[0],px,y);ctx.shadowBlur=0;
+  y+=62;ctx.fillStyle='#eef3f6';ctx.font="italic 700 40px 'Playfair Display'";y=wrap(ctx,cur.p.q,px,y,pw,52,3);
+  y+=34;ctx.fillStyle='#f6ecd2';ctx.font="400 46px Kalam";
+  const a1=($('a1').value||'').trim();
+  y=wrap(ctx,a1||'…',px,y,pw,58,4);
+  const a2=($('a2').value||'').trim(),a3=($('a3').value||'').trim();
+  y+=22;ctx.font="700 22px 'Space Mono'";
+  if(a2){ctx.fillStyle='#a98bff';ctx.fillText('NOTICED',px,y);ctx.fillStyle='#eef3f6';ctx.font="400 34px Kalam";wrap(ctx,a2,px+240,y+4,pw-240,40,1);y+=58;ctx.font="700 22px 'Space Mono'"}
+  if(a3){ctx.fillStyle='#a98bff';ctx.fillText('TODAY I WILL',px,y);ctx.fillStyle='#eef3f6';ctx.font="400 34px Kalam";wrap(ctx,a3,px+240,y+4,pw-240,40,1)}
+  ctx.fillStyle='rgba(238,243,246,.6)';ctx.font="700 20px 'Space Mono'";
+  ctx.fillText('FERAL SCRIPTURE · THE FIELD PAGE',px,H-70);
+  const nm=($('nm').value||'').trim();ctx.textAlign='right';ctx.font="400 34px Kalam";ctx.fillStyle='#ffd23f';if(nm)ctx.fillText('— '+nm,px+pw,H-68);ctx.textAlign='left';
+}
+function collect(){['a1','a2','a3','nm'].forEach(k=>cur[k]=$(k).value);return cur}
+['a1','a2','a3','nm'].forEach(k=>$(k).addEventListener('input',()=>{if(k==='a1')$('c1').textContent=$('a1').value.length;draw()}));
+
+function fileName(){return 'field-page-'+cur.date+'.png'}
+$('save').onclick=()=>{draw();$('cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fileName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Saved ✦')},'image/png')};
+$('print').onclick=()=>{draw();$('printImg').src=$('cv').toDataURL('image/png');setTimeout(()=>window.print(),300)};
+if(navigator.canShare){$('share').hidden=false;$('share').onclick=()=>{draw();$('cv').toBlob(async b=>{const f=new File([b],fileName(),{type:'image/png'});try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'My Field Page'})}catch(e){}},'image/png')}}
+
+$('keep').onclick=()=>{
+  collect();if(!cur.a1.trim()){toast('Write one true sentence first');$('a1').focus();return}
+  const all=load().filter(p=>p.date!==cur.date);all.unshift({...cur});
+  if(store(all.slice(0,400))){toast('Kept in your Field File ✦');renderFile()}else toast('Could not save here. Use Save image instead.')
+};
+function streak(all){const ds=new Set(all.map(p=>p.date));let n=0,d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(ds.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function renderFile(){
+  const all=load(),L=$('fileList');L.innerHTML='';
+  const s=streak(all);$('streak').textContent=all.length?`${all.length} page${all.length>1?'s':''} kept${s>1?' · '+s+' days in a row':''}`:'';
+  if(!all.length){$('fileNote').textContent='Nothing kept yet. Write today\u2019s page and tap “Keep it in my Field File”.';return}
+  $('fileNote').textContent='Pages you keep collect here on this device. Tap one to open, re-save or re-print it.';
+  all.forEach(p=>{const b=document.createElement('button');b.className='fp';b.type='button';
+    b.innerHTML=`<div style="background-image:url(studio/thumb/${p.photo})"></div><p>${p.w[0]}<span>${new Date(p.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</span></p>`;
+    b.onclick=()=>{setPage({...p});window.scrollTo({top:0,behavior:'smooth'})};L.appendChild(b)});
+}
+const existing=load().find(p=>p.date===cur.date);
+document.fonts.ready.then(()=>{setPage(existing?{...existing}:cur);renderFile()});
+Promise.all(["900 84px 'Playfair Display'","italic 700 40px 'Playfair Display'","400 46px Kalam","700 22px 'Space Mono'"].map(f=>document.fonts.load(f))).then(draw).catch(()=>{});
+</script>
+</body>
+</html>

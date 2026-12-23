@@ -1305,11 +1305,11 @@
       </div>
       <div class="link-arrow">→</div>
     </a>
-    <a class="link-card card-etsy" href="https://callitavibe.etsy.com" target="_blank" rel="noopener">
+    <a class="link-card card-etsy" href="https://feralscripture.etsy.com" target="_blank" rel="noopener">
       <div class="link-icon">🖼️</div>
       <div class="link-text">
-        <div class="link-title">Call It a Vibe — Etsy</div>
-        <div class="link-desc">photographs — shot from the pulse</div>
+        <div class="link-title">Feral Scripture — Etsy</div>
+        <div class="link-desc">canvas prints, photo book & printable sets</div>
       </div>
       <div class="link-arrow">→</div>
     </a>
@@ -1398,6 +1398,14 @@
   </button>
   <div class="accordion-body">
   <div class="links-stack">
+    <a class="link-card" href="daily.html">
+      <div class="link-icon">📜</div>
+      <div class="link-text">
+        <div class="link-title">The Field Page — make one every day</div>
+        <div class="link-desc">one photo, one question, your true sentence. save it, print it, keep it ✦ new</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
     <a class="link-card" href="oracle.html">
       <div class="link-icon">🃏</div>
       <div class="link-text">
@@ -2076,7 +2084,7 @@ function toggleAccordion(btn) {
 </script>
 
 
-<a class="fs-orb" href="shop.html" aria-label="Open The Field Shop"><span class="pl"><i></i><span class="mo"><b></b></span></span><span class="tg">✦ the field shop is open →</span></a>
+<a class="fs-orb" href="shop.html" aria-label="Open The Field Shop"><span class="pl"><i></i><span class="mo"><b></b></span></span><span class="tg">✦ the field is open — come gather →<small>books · canvas · oracle deck · prints</small></span></a>
 <!-- FS-EXTRAS: Sunday Letter seal + Field Shop orb -->
 <style>
 .fsl{position:relative;z-index:2;max-width:620px;margin:26px auto 34px;font-family:'Cormorant Garamond',Georgia,serif;color:#eef3f6;text-align:left}
@@ -2167,5 +2175,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @keyframes fslflow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 @keyframes fslhalo{0%,100%{box-shadow:0 10px 44px -14px rgba(169,139,255,.45)}50%{box-shadow:0 10px 50px -12px rgba(61,224,176,.4)}}
 @media (prefers-reduced-motion:reduce){.fsl .fsl-seal,.fsl .fsl-seal svg,.fsl .fsl-env,.fsl .fsl-env::before{animation:none!important}}</style>
+<style id="fs-bold-titles">
+/* Section titles: larger, bolder, shadowed, gently breathing */
+.section-label{
+  font-size:clamp(0.92rem,3.4vw,1.08rem)!important;font-weight:700;letter-spacing:.24em;
+  color:#e6d6ff!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 10px rgba(169,139,255,.75),0 0 22px rgba(255,210,63,.28);
+  animation:fade-up .7s ease forwards, fs-title-breathe 4.8s ease-in-out 1.2s infinite;
+  transform-origin:left center;
+}
+.section-label.centered{transform-origin:center}
+.accordion-toggle .section-label{opacity:1;animation:fs-title-breathe 4.8s ease-in-out infinite}
+.section-label::after{height:2px;opacity:.7}
+@keyframes fs-title-breathe{
+  0%,100%{transform:scale(1);text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 8px rgba(169,139,255,.6),0 0 18px rgba(255,210,63,.18)}
+  50%{transform:scale(1.045);text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 16px rgba(169,139,255,1),0 0 34px rgba(255,210,63,.5)}
+}
+.accordion-chevron{font-size:.9rem!important}
+/* Field Shop button: top-right, always labelled */
+.fs-orb{left:auto!important;right:14px;top:14px;bottom:auto!important;flex-direction:row-reverse}
+.fs-orb .pl{width:56px!important;height:56px!important}
+.fs-orb .tg{opacity:1!important;transform:none!important;font-size:13px!important;padding:9px 15px!important;
+  border:1.5px solid #ffd23f!important;box-shadow:0 0 18px rgba(255,210,63,.45);animation:fs-tag-breathe 3.6s ease-in-out infinite}
+.fs-orb .tg small{display:block;font:400 10px 'Space Mono',monospace;opacity:.8;letter-spacing:.08em}
+@keyframes fs-tag-breathe{0%,100%{box-shadow:0 0 10px rgba(255,210,63,.35)}50%{box-shadow:0 0 26px rgba(255,210,63,.8)}}
+@media(max-width:600px){.fs-orb{right:20px;top:14px}.fs-orb .pl{width:44px!important;height:44px!important}.fs-orb .tg{font-size:11px!important;padding:7px 11px!important}.fs-orb .tg small{display:none}}
+@media (prefers-reduced-motion:reduce){.section-label,.fs-orb .tg{animation:none!important;opacity:1}}
+</style>
 </body>
 </html>
