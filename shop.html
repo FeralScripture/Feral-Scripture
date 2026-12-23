@@ -45,11 +45,12 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
 .top nav{display:flex;gap:18px;font-size:15px}
 .top nav a{text-decoration:none;color:var(--mute)}
 .top nav a:hover{color:var(--ink)}
-@media(max-width:560px){.top nav a.hide{display:none}}
+.top nav a,.top .home{white-space:nowrap}
+@media(max-width:560px){.top nav a.hide,.top nav .long{display:none}.top nav{gap:14px}}
 </style>
 <header class="top"><div class="wrap">
   <a class="home" href="./">← Feral Scripture</a>
-  <nav><a href="#table">The table</a><a href="#direct">Direct</a><a class="hide" href="#lab">In the lab</a><a class="hide" href="#how">How it works</a></nav>
+  <nav><a href="#lab">Shipped<span class="long"> to you</span></a><a href="#downloads">Downloads</a><a class="hide" href="#how">How it works</a></nav>
 </div></header>
 
 <style>
@@ -81,9 +82,9 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
     <div>
       <p class="hand">a field station at the edge of the cosmos</p>
       <h1>The Field Shop of <em>Feral Scripture</em></h1>
-      <p>Photographs and poems, sorted like elements by the mood they carry. The prints and poem sets are instant downloads: buy it, print it, hang it the same day. Books, canvases and the oracle deck are printed for you and shipped.</p>
+      <p>Photographs and poems, sorted like elements. Two ways to take something home: <b>printed and shipped to you</b> (canvas prints, books, the oracle deck), or <b>instant downloads</b> you print yourself the same day.</p>
       <div class="cta">
-        <a class="btn" href="#table">Browse the table</a>
+        <a class="btn" href="#map">See what’s here</a>
         <button class="btn ghost" id="pick" type="button">✦ Let the cosmos pick</button>
       </div>
     </div>
@@ -95,8 +96,98 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
   </div>
 </section>
 
+
+
+
+
+
 <style>
-.legend{padding:56px 0 8px}
+.map{padding:56px 20px 10px}
+.map h2,.sec h2{font-size:clamp(32px,5vw,48px)}
+.map>p,.sec .lede{color:var(--mute);max-width:44em;margin:10px 0 0}
+.groups{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2fr);gap:26px;margin-top:26px}
+.grp h3{display:flex;align-items:center;gap:10px;font:700 13px "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gc);margin:0 0 12px}
+.grp h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gc),transparent);opacity:.5}
+.keys{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.key{position:relative;display:block;aspect-ratio:1;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;background:#111 center/cover;transition:transform .25s}
+.key::before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 92%,transparent) 0 38%,rgba(11,15,20,.2) 64%,rgba(11,15,20,.88))}
+.key>*{position:relative}
+.key .n{position:absolute;top:9px;left:11px;font:700 12px "Space Mono",monospace;color:#0b0f14}
+.key .p{position:absolute;top:8px;right:9px;font:700 11px "Space Mono",monospace;color:#0b0f14;background:rgba(255,255,255,.85);border-radius:999px;padding:2px 7px}
+.key .s{position:absolute;top:24px;left:11px;font:900 clamp(34px,4vw,46px)/1 "Playfair Display",serif;color:#0b0f14}
+.key .nm{position:absolute;left:11px;right:11px;bottom:10px;font-weight:700;font-size:15px;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.key .nm small{display:block;font:400 11px "Space Mono",monospace;color:#dfe7ee;margin-top:3px}
+.key:hover{transform:translateY(-4px) rotate(-1deg)}
+.key:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:900px){.groups{grid-template-columns:1fr}}
+@media(max-width:560px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="map wrap" id="map">
+  <h2>Two ways to take something home</h2>
+  <p>Everything here is original work, sorted like a periodic table. The left group is printed for you and shipped to your door. The right group downloads the moment you pay, for you to print at home or at any print shop.</p>
+  <div class="groups">
+    <div class="grp" style="--gc:var(--words)"><h3>Printed &amp; shipped to you</h3><div class="keys" style="--n:4">
+      <a class="key" href="#lab-canvas" style="--c:var(--calm);background-image:url(studio/thumb/canvas-gulf.jpg)"><span class="n">01</span><span class="p">$55.55+</span><span class="s">Cv</span><span class="nm">Canvas prints<small>30 photos to choose from</small></span></a>
+      <a class="key" href="#lab-light" style="--c:var(--wander);background-image:url(studio/thumb/fs-113.jpg)"><span class="n">02</span><span class="p">$44.44+</span><span class="s">Fl</span><span class="nm">Photo book<small>hardcover · 82 photos</small></span></a>
+      <a class="key" href="#lab-deck" style="--c:var(--night);background-image:url(studio/thumb/fs-204.jpg)"><span class="n">03</span><span class="p">$44.44</span><span class="s">Od</span><span class="nm">Oracle deck<small>44 cards + guide</small></span></a>
+      <a class="key" href="#lab-books" style="--c:var(--words);background-image:url(studio/thumb/fs-054.jpg)"><span class="n">04</span><span class="p">$11.11+</span><span class="s">Bk</span><span class="nm">Books &amp; journals<small>paperback</small></span></a>
+    </div></div>
+    <div class="grp" style="--gc:var(--wander)"><h3>Instant download · print it yourself</h3><div class="keys" style="--n:2">
+      <a class="key" href="#table" style="--c:var(--bloom);background-image:url(studio/thumb/fs-063.jpg)"><span class="n">05</span><span class="p">$3.33+</span><span class="s">Mo</span><span class="nm">Sets by mood<small>13 sets · on Etsy</small></span></a>
+      <a class="key" href="#direct" style="--c:var(--glow);background-image:url(studio/thumb/fs-054.jpg)"><span class="n">06</span><span class="p">$3.33+</span><span class="s">Ds</span><span class="nm">From the studio<small>21 sets · via Payhip</small></span></a>
+    </div></div>
+  </div>
+</section>
+<style>
+.sec{padding:70px 0 20px}
+.sec .kicker{font:700 13px "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--kc,var(--words));margin:0 0 8px}
+.labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0 10px}
+.lx{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);scroll-margin-top:80px}
+.lx .face{position:relative;aspect-ratio:16/11;background:#111 center/cover}
+.lx .face::before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 92%,transparent) 0 30%,rgba(11,15,20,.1) 58%,rgba(18,24,38,1))}
+.lx .face>*{position:absolute}
+.lx .n{top:11px;left:14px;font:700 13px "Space Mono",monospace;color:#0b0f14}
+.lx .k{top:11px;right:14px;font:700 11px "Space Mono",monospace;color:#0b0f14;background:rgba(255,255,255,.85);border-radius:999px;padding:2px 8px;text-transform:uppercase;letter-spacing:.04em}
+.lx .s{top:30px;left:14px;font:900 60px/1 "Playfair Display",serif;color:#0b0f14}
+.lx .nm{left:16px;right:16px;bottom:8px;font:900 24px/1.1 "Playfair Display",serif;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.lx .bd{padding:8px 16px 16px;display:flex;flex-direction:column;flex:1}
+.lx .bd p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.lx .op{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.lx .op a,.lx .op span{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 14px;border-radius:12px;text-decoration:none;font:700 14px Karla,sans-serif;background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);color:var(--ink)}
+.lx .op a b,.lx .op span b{font:700 15px "Space Mono",monospace;color:var(--c);margin-left:auto}
+.lx .op a:hover{background:var(--c);color:#0b0f14}.lx .op a:hover b{color:#0b0f14}
+.lx .op span{opacity:.7}
+.lx .op a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:980px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.labs{grid-template-columns:1fr}}
+.dlhead{padding:80px 0 0}
+.lettercta{margin:60px auto 70px;padding:28px 26px;border-radius:22px;background:linear-gradient(160deg,#1a1430,#0d1018);border:1.5px solid rgba(255,79,163,.55);display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;animation:lcta 5.5s ease-in-out infinite}
+@keyframes lcta{0%,100%{box-shadow:0 10px 30px -18px #ff4fa3}50%{box-shadow:0 0 30px -6px #ff4fa3,0 14px 40px -16px #ff4fa3}}
+.lettercta div{flex:1 1 320px}
+.lettercta h2{font-size:clamp(26px,4vw,36px)}
+.lettercta p{margin:6px 0 0;color:var(--mute)}
+.lettercta .cta{flex:1 1 260px}
+</style>
+<section class="sec" id="lab"><div class="wrap">
+  <p class="kicker">printed &amp; shipped to you</p>
+  <h2>Out of the lab</h2>
+  <p class="lede">Canvas you can hang, books you can hold, a deck you can shuffle. Each one is printed to order and shipped to your door.</p>
+  <div class="labs">
+<article class="lx" id="lab-canvas" style="--c:var(--calm)"><div class="face" style="background-image:url(studio/thumb/canvas-gulf.jpg)"><span class="n">07</span><span class="k">canvas</span><span class="s">Cg</span><span class="nm">Gulf Coast &amp; Nature Canvas</span></div><div class="bd"><p>Pick any of 15 photographs: Gulf sunsets, piers and palms, Rocky Mountain peaks. Gallery-wrapped and ready to hang. Free US shipping.</p><div class="op"><a href="https://www.etsy.com/listing/4644504692" target="_blank" rel="noopener">12x16 · 18x24 · 24x32 on Etsy →<b>$55.55+</b></a></div></div></article>
+<article class="lx" id="lab-canvas-travel" style="--c:var(--wander)"><div class="face" style="background-image:url(studio/thumb/canvas-travel.jpg)"><span class="n">08</span><span class="k">canvas</span><span class="s">Ct</span><span class="nm">Travel Canvas</span></div><div class="bd"><p>Pick any of 15 photographs: the Swiss Alps, Porto and Lisbon, the Canadian Rockies, Lake Atitlán, Central Park. Free US shipping.</p><div class="op"><a href="https://www.etsy.com/listing/4644516421" target="_blank" rel="noopener">12x16 · 18x24 · 24x32 on Etsy →<b>$55.55+</b></a></div></div></article>
+<article class="lx" id="lab-light" style="--c:var(--glow)"><div class="face" style="background-image:url(studio/thumb/fs-113.jpg)"><span class="n">09</span><span class="k">photo book</span><span class="s">Fl</span><span class="nm">Feral Light</span></div><div class="bd"><p>A hardcover coffee-table book of 82 photographs, printed on demand.</p><div class="op"><a href="https://www.etsy.com/listing/4643838959" target="_blank" rel="noopener">8x8 hardcover on Etsy →<b>$44.44</b></a><a href="https://www.etsy.com/listing/4643838959" target="_blank" rel="noopener">11x11 hardcover on Etsy →<b>$67.67</b></a></div></div></article>
+<article class="lx" id="lab-deck" style="--c:var(--night)"><div class="face" style="background-image:url(studio/thumb/fs-204.jpg)"><span class="n">10</span><span class="k">card deck</span><span class="s">Od</span><span class="nm">The Oracle Deck</span></div><div class="bd"><p>44 cards of original art and verse, plus a Guide card that opens the free online guidebook.</p><div class="op"><a href="https://feral-scripture.qpmarketnetwork.com" target="_blank" rel="noopener">44 cards + guide on QPMN →<b>$44.44</b></a></div></div></article>
+<article class="lx" id="lab-books" style="--c:var(--words)"><div class="face" style="background-image:url(studio/thumb/fs-054.jpg)"><span class="n">11</span><span class="k">book</span><span class="s">Pw</span><span class="nm">Poems &amp; Writings</span></div><div class="bd"><p>The poetry book, from first light to rebuilding.</p><div class="op"><a href="https://www.amazon.com/dp/B0HX4J74F3" target="_blank" rel="noopener">Paperback · black &amp; white · Amazon →<b>$13.33</b></a><a href="https://www.amazon.com/dp/B0HX7JTGRJ" target="_blank" rel="noopener">Paperback · full color · Amazon →<b>$16.66</b></a></div></div></article>
+<article class="lx" id="lab-sutra" style="--c:var(--bloom)"><div class="face" style="background-image:url(studio/thumb/fs-149.jpg)"><span class="n">12</span><span class="k">journal</span><span class="s">Ss</span><span class="nm">The Scharaldi Sutra</span></div><div class="bd"><p>Unfold. Unarm. Unmask. A guided practice journal of seven tenets and seven meditations.</p><div class="op"><a href="https://www.amazon.com/dp/B0HX4KDJCH" target="_blank" rel="noopener">Paperback · black &amp; white · Amazon →<b>$11.11</b></a><span>Paperback · full color · in review at Amazon<b>$12.22</b></span></div></div></article>
+  </div>
+</div></section>
+<section class="sec dlhead" id="downloads" style="--kc:var(--wander)"><div class="wrap">
+  <p class="kicker">instant download · print it yourself</p>
+  <h2>Download &amp; print</h2>
+  <p class="lede">Buy it, download it the moment you pay, and print it at home, at a local print shop or with any online photo lab. Nothing ships. Two shelves: sets sorted by mood on Etsy, and bigger studio sets straight from me.</p>
+</div></section>
+<style>
+.legend{padding:56px 20px 8px}
 .legend h2{font-size:clamp(32px,5vw,48px)}
 .legend p{color:var(--mute);max-width:42em}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
@@ -105,12 +196,11 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
 .chip[aria-pressed=true]{background:var(--c,#fff);color:#0b0f14}
 .chip[aria-pressed=true] i{background:#0b0f14}
 </style>
-<section class="legend wrap" id="table">
-  <h2>The periodic table of moods</h2>
-  <p>Thirteen specimens so far, each one a set you can print. The specimen card shows exactly what's in the set. Pick a mood to see what glows in it, or tap any element to open its specimen card.</p>
+<section class="legend wrap" id="table" style="padding-top:34px;scroll-margin-top:70px">
+  <h2 style="font-size:clamp(26px,4vw,36px)">Sets by mood <span style="font:700 14px 'Space Mono',monospace;color:var(--mute);vertical-align:middle">· on Etsy</span></h2>
+  <p>Thirteen sets, each one a group of photographs or poems you can print. The specimen card shows exactly what's in the set. Pick a mood to see what glows in it, or tap any element to open its specimen card.</p>
   <div class="chips" id="chips"></div>
 </section>
-
 <style>
 .table{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;padding:26px 0 70px}
 .el{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:0;padding:0;cursor:pointer;text-align:left;color:#fff;background:#111 center/cover;font:inherit;transition:transform .25s,opacity .25s,filter .25s}
@@ -129,7 +219,6 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
 .el.q .n{color:#fff}
 </style>
 <section class="wrap"><div class="table" id="grid"></div></section>
-
 <style>
 .direct{padding:70px 0 40px}
 .direct h2{font-size:clamp(32px,5vw,48px)}
@@ -138,7 +227,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
 .dg h3{font-size:26px;color:var(--c)}
 .dg .db{color:var(--mute);margin:6px 0 16px;max-width:40em}
 .dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.dp{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--c)}
+.dp{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
 .dp img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#f4efe6;display:block}
 .dp>div{padding:12px 16px 16px;display:flex;flex-direction:column;flex:1}
 .dp h4{font:700 19px "Playfair Display",serif;margin:0}
@@ -147,15 +236,34 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
 .dr span{font:700 20px "Space Mono",monospace;margin-right:auto}
 .dp .btn{background:var(--c);min-height:42px;padding:0 16px}
 </style>
-<section class="direct" id="direct"><div class="wrap">
-  <h2>Direct from the studio</h2>
+<section class="direct" id="direct" style="padding-top:20px"><div class="wrap">
+  <h2 style="font-size:clamp(26px,4vw,36px)">From the studio <span style="font:700 14px 'Space Mono',monospace;color:var(--mute);vertical-align:middle">· via Payhip</span></h2>
   <p>Bigger sets and gift prints, sold straight from me with secure checkout through Payhip. Pay by card or PayPal and your download link arrives instantly by email.</p>
   <div class="dg" style="--c:var(--wander)"><h3>Travel sets</h3><p class="db">Whole trips you can hang. Every set is one place, shot by me on the road.</p><div class="dl"><article class="dp"><img src="direct/collectors-bundle.jpg" alt="World Travel Bundle preview" loading="lazy" width="560" height="560"><div><h4>World Travel Bundle</h4><p>25 photographs · 8 countries</p><div class="dr"><span>$7.77</span><a class="btn payhip-buy-button" href="https://payhip.com/b/3I7Hm" data-theme="none" data-product="3I7Hm" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/swiss-alps.jpg" alt="Swiss Alps preview" loading="lazy" width="560" height="560"><div><h4>Swiss Alps</h4><p>10 photographs</p><div class="dr"><span>$5.55</span><a class="btn payhip-buy-button" href="https://payhip.com/b/vQEdN" data-theme="none" data-product="vQEdN" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/canadian-rockies.jpg" alt="Canadian Rockies preview" loading="lazy" width="560" height="560"><div><h4>Canadian Rockies</h4><p>10 photographs</p><div class="dr"><span>$5.55</span><a class="btn payhip-buy-button" href="https://payhip.com/b/FwE5O" data-theme="none" data-product="FwE5O" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/porto.jpg" alt="Porto, Portugal preview" loading="lazy" width="560" height="560"><div><h4>Porto, Portugal</h4><p>11 photographs</p><div class="dr"><span>$5.55</span><a class="btn payhip-buy-button" href="https://payhip.com/b/LVZ6n" data-theme="none" data-product="LVZ6n" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/gulf-coast-sunsets.jpg" alt="Gulf Coast Sunsets preview" loading="lazy" width="560" height="560"><div><h4>Gulf Coast Sunsets</h4><p>12 photographs</p><div class="dr"><span>$5.55</span><a class="btn payhip-buy-button" href="https://payhip.com/b/HYXPR" data-theme="none" data-product="HYXPR" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/lisbon.jpg" alt="Lisbon, Portugal preview" loading="lazy" width="560" height="560"><div><h4>Lisbon, Portugal</h4><p>8 photographs</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/QeX2b" data-theme="none" data-product="QeX2b" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/colorado.jpg" alt="Colorado preview" loading="lazy" width="560" height="560"><div><h4>Colorado</h4><p>7 photographs</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/TJc3h" data-theme="none" data-product="TJc3h" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/lake-atitlan.jpg" alt="Lake Atitlán, Guatemala preview" loading="lazy" width="560" height="560"><div><h4>Lake Atitlán, Guatemala</h4><p>6 photographs</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/5BNdO" data-theme="none" data-product="5BNdO" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/central-park.jpg" alt="Central Park, NYC preview" loading="lazy" width="560" height="560"><div><h4>Central Park, NYC</h4><p>5 photographs</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/HT97t" data-theme="none" data-product="HT97t" target="_blank" rel="noopener">Buy now</a></div></div></article></div></div>
   <div class="dg" style="--c:var(--bloom)"><h3>Poems for people</h3><p class="db">Poem prints written for the moments that need words: love, loss, parents, graduations.</p><div class="dl"><article class="dp"><img src="direct/gentle-reminders.jpg" alt="Gentle Reminders preview" loading="lazy" width="560" height="560"><div><h4>Gentle Reminders</h4><p>12 affirmation poem prints</p><div class="dr"><span>$5.55</span><a class="btn payhip-buy-button" href="https://payhip.com/b/OT5BE" data-theme="none" data-product="OT5BE" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/love-notes.jpg" alt="Love Notes preview" loading="lazy" width="560" height="560"><div><h4>Love Notes</h4><p>6 love poem prints</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/v0rla" data-theme="none" data-product="v0rla" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/hearts-in-the-wild.jpg" alt="Hearts in the Wild preview" loading="lazy" width="560" height="560"><div><h4>Hearts in the Wild</h4><p>6 heart photographs from nature</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/moeNg" data-theme="none" data-product="moeNg" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/in-loving-memory.jpg" alt="In Loving Memory preview" loading="lazy" width="560" height="560"><div><h4>In Loving Memory</h4><p>6 sympathy poem prints</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/6hTOu" data-theme="none" data-product="6hTOu" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/for-mom.jpg" alt="For Mom preview" loading="lazy" width="560" height="560"><div><h4>For Mom</h4><p>6 poem prints</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/TndCx" data-theme="none" data-product="TndCx" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/for-dad.jpg" alt="For Dad preview" loading="lazy" width="560" height="560"><div><h4>For Dad</h4><p>6 poem prints</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/WmhX9" data-theme="none" data-product="WmhX9" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/graduation.jpg" alt="For the Graduate preview" loading="lazy" width="560" height="560"><div><h4>For the Graduate</h4><p>6 poem prints</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/EpyO1" data-theme="none" data-product="EpyO1" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/wander-notes.jpg" alt="Wander Notes preview" loading="lazy" width="560" height="560"><div><h4>Wander Notes</h4><p>6 travel poem prints</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/dvImH" data-theme="none" data-product="dvImH" target="_blank" rel="noopener">Buy now</a></div></div></article></div></div>
   <div class="dg" style="--c:var(--calm)"><h3>Paper & screens</h3><p class="db">Things to print, fold, send or set as a background.</p><div class="dl"><article class="dp"><img src="direct/greeting-cards.jpg" alt="Greeting Card Bundle preview" loading="lazy" width="560" height="560"><div><h4>Greeting Card Bundle</h4><p>20 printable cards</p><div class="dr"><span>$5.55</span><a class="btn payhip-buy-button" href="https://payhip.com/b/psnMO" data-theme="none" data-product="psnMO" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/bookmarks.jpg" alt="Affirmation Bookmarks preview" loading="lazy" width="560" height="560"><div><h4>Affirmation Bookmarks</h4><p>12 printable bookmarks</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/NondU" data-theme="none" data-product="NondU" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/phone-wallpapers.jpg" alt="Phone Wallpapers preview" loading="lazy" width="560" height="560"><div><h4>Phone Wallpapers</h4><p>30 wallpapers</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/Cj1m0" data-theme="none" data-product="Cj1m0" target="_blank" rel="noopener">Buy now</a></div></div></article><article class="dp"><img src="direct/video-call-backgrounds.jpg" alt="Video Call Backgrounds preview" loading="lazy" width="560" height="560"><div><h4>Video Call Backgrounds</h4><p>15 backgrounds</p><div class="dr"><span>$3.33</span><a class="btn payhip-buy-button" href="https://payhip.com/b/R2K3X" data-theme="none" data-product="R2K3X" target="_blank" rel="noopener">Buy now</a></div></div></article></div></div>
 </div></section>
 <script src="https://payhip.com/payhip.js" defer></script>
+<style>
+.dp{position:relative}
+.dp .tag{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:var(--c);color:#0b0f14;overflow:hidden}
+.dp .tag .s{font:900 30px/1 "Playfair Display",serif}
+.dp .tag .n{margin-left:auto;font:700 12px "Space Mono",monospace}
+.dg h3{display:flex;align-items:center;gap:10px}
+.dg h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var used={},n=26;
+ document.querySelectorAll('#direct .dp').forEach(function(d){var t=d.querySelector('h4').textContent.replace(/[^A-Za-z ]/g,' ').trim().split(/\s+/).filter(function(w){return !/^(the|for|in|of|and)$/i.test(w)});
+  var sy=t.length>1?t[0][0].toUpperCase()+t[1][0].toLowerCase():t[0].slice(0,2);var k=1;while(used[sy]&&t[0][k+1]){sy=t[0][0].toUpperCase()+t[0][++k].toLowerCase()}used[sy]=1;
+  d.insertAdjacentHTML('afterbegin','<div class="tag" aria-hidden="true"><span class="s">'+sy+'</span><span class="n">'+(n++)+'</span></div>')});});
+</script>
 
+
+<section class="wrap"><div class="lettercta">
+  <div><p class="kicker" style="color:#ff4fa3;font:700 13px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin:0">✉ free · every Sunday</p><h2>The Sunday Letter</h2><p>One card, one poem, one question in your inbox, and the first word when something new comes out of the lab.</p></div>
+  <div class="cta"><a class="btn" href="./#letter">Get the Sunday Letter</a><a class="btn ghost" href="oracle.html">Pull a free card</a></div>
+</div></section>
 <style>
 .how{background:var(--bg2);border-block:1px solid var(--line)}
 .how .wrap{padding:60px 20px}
@@ -168,44 +276,14 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
 @media(max-width:420px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="how" id="how"><div class="wrap">
-  <h2>From specimen to wall in four steps</h2>
+  <h2>How it works</h2>
   <div class="steps">
-    <div style="--c:var(--bloom)"><b>Pick a set</b><span>Open a specimen card to see what's inside.</span></div>
-    <div style="--c:var(--glow)"><b>Check out</b><span>Secure checkout through Etsy or straight from the studio via Payhip.</span></div>
-    <div style="--c:var(--wander)"><b>Download</b><span>Your files are ready the moment you pay. Nothing ships.</span></div>
-    <div style="--c:var(--calm)"><b>Print anywhere</b><span>At home, at a local print shop, or with any online photo lab.</span></div>
+    <div style="--c:var(--bloom)"><b>Pick something</b><span>Tap any element to see what's inside and what it costs.</span></div>
+    <div style="--c:var(--glow)"><b>Check out securely</b><span>Through Etsy, Payhip, Amazon or QPMN, by card or PayPal.</span></div>
+    <div style="--c:var(--wander)"><b>Downloads arrive now</b><span>Instant files are ready the moment you pay. Print at home or anywhere.</span></div>
+    <div style="--c:var(--calm)"><b>Shipped things travel</b><span>Canvas, books and the deck are printed to order and shipped to your door.</span></div>
   </div>
 </div></section>
-
-<style>
-.lab{padding:70px 0}
-.lab h2{font-size:clamp(32px,5vw,48px)}
-.lab>.wrap>p{color:var(--mute);max-width:40em}
-.flasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0}
-.flask{border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
-.flask .img{aspect-ratio:4/3;background:center/cover;position:relative}
-.flask .img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--bg2))}
-.flask div.t{padding:4px 18px 20px}
-.flask h3{font-size:22px;margin-bottom:6px}
-.flask p{margin:0;color:var(--mute);font-size:15px}
-.flask .st{display:inline-block;margin-top:12px;font:700 12px "Space Mono",monospace;color:var(--c)}
-@media(max-width:900px){.flasks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.flasks{grid-template-columns:1fr}}
-</style>
-<section class="lab" id="lab"><div class="wrap">
-  <h2>Out of the lab</h2>
-  <p>Printed, bound, boxed and stretched things you can hold. Sign up for the Sunday Letter to hear first when something new comes out of the lab.</p>
-  <div class="flasks">
-    <div class="flask" style="--c:var(--glow)"><div class="img" style="background-image:url(studio/thumb/fs-054.jpg)"></div><div class="t"><h3>Feral Scripture: Poems &amp; Writings</h3><p>The poetry book, from first light to rebuilding. Paperback, in black &amp; white or full color.</p><span class="st"><a href="https://www.amazon.com/dp/B0HX4J74F3" target="_blank" rel="noopener">paperback · black &amp; white · $13.33 · Amazon →</a><br><a href="https://www.amazon.com/dp/B0HX7JTGRJ" target="_blank" rel="noopener">paperback · full color · $16.66 · Amazon →</a></span></div></div>
-    <div class="flask" style="--c:var(--calm)"><div class="img" style="background-image:url(studio/thumb/fs-113.jpg)"></div><div class="t"><h3>Feral Light</h3><p>A hardcover coffee-table book of 82 photographs, printed on demand in 8x8 or 11x11.</p><a class="st" href="https://www.etsy.com/listing/4643838959" target="_blank" rel="noopener">hardcover · 8x8 $44.44 · 11x11 $67.67 · Etsy →</a></div></div>
-    <div class="flask" style="--c:var(--night)"><div class="img" style="background-image:url(studio/thumb/fs-204.jpg)"></div><div class="t"><h3>The Oracle Deck</h3><p>44 cards of original art and verse, plus a Guide card that opens the free online guidebook.</p><a class="st" href="https://feral-scripture.qpmarketnetwork.com" target="_blank" rel="noopener">44-card deck + guide · $44.44 · QPMN →</a></div></div>
-    <div class="flask" style="--c:var(--wander)"><div class="img" style="background-image:url(studio/thumb/fs-149.jpg)"></div><div class="t"><h3>The Scharaldi Sutra</h3><p>Unfold. Unarm. Unmask. A guided practice journal of seven tenets and seven meditations. Black &amp; white is out now; the full-color edition is in review at Amazon.</p><span class="st"><a href="https://www.amazon.com/dp/B0HX4KDJCH" target="_blank" rel="noopener">paperback · black &amp; white · $11.11 · Amazon →</a><br>paperback · full color · $12.22 · in review at Amazon</span></div></div>
-    <div class="flask" style="--c:var(--glow)"><div class="img" style="background-image:url(studio/thumb/canvas-gulf.jpg)"></div><div class="t"><h3>Gulf Coast &amp; Nature Canvas</h3><p>Pick any of 15 photographs (Gulf sunsets, piers and palms, Rocky Mountain peaks) on gallery-wrapped canvas, ready to hang. Free US shipping.</p><a class="st" href="https://www.etsy.com/listing/4644504692" target="_blank" rel="noopener">canvas · 12x16 $55.55 · 18x24 $66.66 · 24x32 $88.88 · Etsy →</a></div></div>
-    <div class="flask" style="--c:var(--wander)"><div class="img" style="background-image:url(studio/thumb/canvas-travel.jpg)"></div><div class="t"><h3>Travel Canvas</h3><p>Pick any of 15 photographs (Swiss Alps, Porto and Lisbon, the Canadian Rockies, Lake Atitlán, Central Park) on gallery-wrapped canvas. Free US shipping.</p><a class="st" href="https://www.etsy.com/listing/4644516421" target="_blank" rel="noopener">canvas · 12x16 $55.55 · 18x24 $66.66 · 24x32 $88.88 · Etsy →</a></div></div>
-  </div>
-  <div class="cta"><a class="btn" href="https://substack.com/@feralscripture" target="_blank" rel="noopener">Get the Sunday Letter</a><a class="btn ghost" href="oracle.html">Pull a free card meanwhile</a></div>
-</div></section>
-
 <style>
 footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
@@ -246,26 +324,26 @@ dialog::backdrop{background:rgba(5,7,12,.75);backdrop-filter:blur(4px)}
 const E='https://www.etsy.com/listing/';
 const M={bloom:['Bloom','var(--bloom)'],glow:['Glow','var(--glow)'],wander:['Wander','var(--wander)'],calm:['Calm','var(--calm)'],night:['Night','var(--night)'],words:['Words','var(--words)']};
 const P=[
- {s:'Bl',n:'Bloom',m:'bloom',f:'063',p:'4.50',id:'4633773786',c:'669eff/9040322067/il_570xN.9040322067_8wr5',t:'Floral & Color Photography Set',d:'Six close-ups in pink, red and violet: plumeria, a water lily, hydrangea and more.',i:['6 printable photographs','Made to hang together as a gallery wall','Instant digital download']},
- {s:'Gn',n:'Forest Green',m:'bloom',f:'079',p:'4.50',id:'4633780008',c:'743bf3/9040383001/il_570xN.9040383001_9c91',t:'Forest Green Photography Set',d:'Six greens: tree canopies, a city-park pond, an alpine churchyard and a wild columbine.',i:['6 printable photographs','Forest and botanical prints','Instant digital download']},
- {s:'Su',n:'Orange Sunset',m:'glow',f:'180',p:'4.50',id:'4633775078',c:'9daee9/9040344373/il_570xN.9040344373_6dy2',t:'Orange Sunset Photography Set',d:'Six sunsets over water, from the bones of Brighton\'s West Pier to the Gulf of Mexico.',i:['6 printable photographs','Sunset wall art set','Instant digital download']},
- {s:'Au',n:'Golden',m:'glow',f:'166',p:'4.50',id:'4633779032',c:'898c44/8992567096/il_570xN.8992567096_94df',t:'Golden Landscape Photography Set',d:'Gold is Au on the real table. Six warm photographs: a golden prairie, ironwork, a sunflower, the Flatirons.',i:['6 printable photographs','Sunlit nature prints','Instant digital download']},
- {s:'Tr',n:'Travel & Color',m:'wander',f:'067',p:'4.50',id:'4633770145',c:'79e7aa/9040353795/il_570xN.9040353795_kq8d',t:'Travel & Color Photography Set',d:'Six bright details from the road: a Thai temple, a market stall, a gilded ballroom and a lion fountain.',i:['6 printable photographs','Travel gallery wall set','Instant digital download']},
- {s:'Ow',n:'Stone & Brass',m:'wander',f:'087',p:'4.50',id:'4633771753',c:'b09b1f/8992556814/il_570xN.8992556814_fhg3',t:'Stone & Brass Detail Photography Set',d:'Six close-ups of old stone, bronze and brass: carved doors, an iron gate, an antique post box.',i:['6 printable photographs','Old-world architecture prints','Instant digital download']},
- {s:'Oc',n:'Ocean Blue',m:'calm',f:'044',p:'4.50',id:'4633775111',c:'c6e802/8992586086/il_570xN.8992586086_ljkq',t:'Ocean Blue Photography Set',d:'Six blue waters: a breaking wave, mirror lakes and open sea under a high sun.',i:['6 printable photographs','Coastal and water wall art','Instant digital download']},
- {s:'Mt',n:'Blue Landscape',m:'calm',f:'197',p:'4.50',id:'4633777451',c:'f61467/9040408237/il_570xN.9040408237_jpqm',t:'Blue Landscape Photography Set',d:'Six cold blues: snowy peaks, a frozen creek, sunbeams through pines and a starry sky.',i:['6 printable photographs','Mountain landscape prints','Instant digital download']},
- {s:'Bt',n:'Blue Travel',m:'night',f:'092',p:'4.50',id:'4633782232',c:'c5e26a/8992592958/il_570xN.8992592958_qxl7',t:'Blue Travel & Detail Photography Set',d:'Six blues from the road: lion-head door knockers, a stone cairn, a ferris wheel at night, a harbor, ice and a river city.',i:['6 printable photographs','Blue travel wall art','Instant digital download']},
- {s:'Bw',n:'Black & White',m:'night',f:'015',g:1,p:'4.50',id:'4633778517',c:'152402/8992612502/il_570xN.8992612502_hicn',t:'Black and White Photography Set',d:'Six monochrome photographs: an iron bridge, snowy steps, a cathedral, mountains and a heart of stones.',i:['6 printable photographs','Monochrome gallery wall set','Instant digital download']},
- {s:'Po',n:'Poetry Prints',m:'words',f:'199',p:'7.99',id:'4633787198',c:'03b926/9040439043/il_570xN.9040439043_fqzk',t:'Poetry Art Print Set of 12',d:'Twelve poems set on my own photographs, for the walls that need words.',i:['12 poem and photograph prints','Printable at 5x7 and 8x10','Instant digital download']},
- {s:'Wp',n:'Writing Prompts',m:'words',f:'108',p:'4.99',id:'4633782197',c:'756320/9040448637/il_570xN.9040448637_cbf6',t:'52 Photo Writing Prompt Cards',d:'One photograph and one question for every week of the year. For writers, poets and classrooms.',i:['52 printable prompt cards','A creative writing deck','Instant digital download']},
- {s:'Ca',n:'Calendar 2027',m:'words',f:'201',p:'4.99',id:'4633779933',c:'28d6f3/8992622146/il_570xN.8992622146_j1i4',t:'2027 Printable Photo Calendar',d:'Twelve months, twelve photographs, one printable PDF.',i:['8.5x11 monthly pages','Nature and travel photography','Instant download PDF']}
+ {s:'Bl',n:'Bloom',m:'bloom',f:'063',p:'3.33',id:'4633773786',c:'669eff/9040322067/il_570xN.9040322067_8wr5',t:'Floral & Color Photography Set',d:'Six close-ups in pink, red and violet: plumeria, a water lily, hydrangea and more.',i:['6 printable photographs','Made to hang together as a gallery wall','Instant digital download']},
+ {s:'Gn',n:'Forest Green',m:'bloom',f:'079',p:'3.33',id:'4633780008',c:'743bf3/9040383001/il_570xN.9040383001_9c91',t:'Forest Green Photography Set',d:'Six greens: tree canopies, a city-park pond, an alpine churchyard and a wild columbine.',i:['6 printable photographs','Forest and botanical prints','Instant digital download']},
+ {s:'Su',n:'Orange Sunset',m:'glow',f:'180',p:'3.33',id:'4633775078',c:'9daee9/9040344373/il_570xN.9040344373_6dy2',t:'Orange Sunset Photography Set',d:'Six sunsets over water, from the bones of Brighton\'s West Pier to the Gulf of Mexico.',i:['6 printable photographs','Sunset wall art set','Instant digital download']},
+ {s:'Au',n:'Golden',m:'glow',f:'166',p:'3.33',id:'4633779032',c:'898c44/8992567096/il_570xN.8992567096_94df',t:'Golden Landscape Photography Set',d:'Gold is Au on the real table. Six warm photographs: a golden prairie, ironwork, a sunflower, the Flatirons.',i:['6 printable photographs','Sunlit nature prints','Instant digital download']},
+ {s:'Tr',n:'Travel & Color',m:'wander',f:'067',p:'3.33',id:'4633770145',c:'79e7aa/9040353795/il_570xN.9040353795_kq8d',t:'Travel & Color Photography Set',d:'Six bright details from the road: a Thai temple, a market stall, a gilded ballroom and a lion fountain.',i:['6 printable photographs','Travel gallery wall set','Instant digital download']},
+ {s:'Ow',n:'Stone & Brass',m:'wander',f:'087',p:'3.33',id:'4633771753',c:'b09b1f/8992556814/il_570xN.8992556814_fhg3',t:'Stone & Brass Detail Photography Set',d:'Six close-ups of old stone, bronze and brass: carved doors, an iron gate, an antique post box.',i:['6 printable photographs','Old-world architecture prints','Instant digital download']},
+ {s:'Oc',n:'Ocean Blue',m:'calm',f:'044',p:'3.33',id:'4633775111',c:'c6e802/8992586086/il_570xN.8992586086_ljkq',t:'Ocean Blue Photography Set',d:'Six blue waters: a breaking wave, mirror lakes and open sea under a high sun.',i:['6 printable photographs','Coastal and water wall art','Instant digital download']},
+ {s:'Mt',n:'Blue Landscape',m:'calm',f:'197',p:'3.33',id:'4633777451',c:'f61467/9040408237/il_570xN.9040408237_jpqm',t:'Blue Landscape Photography Set',d:'Six cold blues: snowy peaks, a frozen creek, sunbeams through pines and a starry sky.',i:['6 printable photographs','Mountain landscape prints','Instant digital download']},
+ {s:'Bt',n:'Blue Travel',m:'night',f:'092',p:'3.33',id:'4633782232',c:'c5e26a/8992592958/il_570xN.8992592958_qxl7',t:'Blue Travel & Detail Photography Set',d:'Six blues from the road: lion-head door knockers, a stone cairn, a ferris wheel at night, a harbor, ice and a river city.',i:['6 printable photographs','Blue travel wall art','Instant digital download']},
+ {s:'Bw',n:'Black & White',m:'night',f:'015',g:1,p:'3.33',id:'4633778517',c:'152402/8992612502/il_570xN.8992612502_hicn',t:'Black and White Photography Set',d:'Six monochrome photographs: an iron bridge, snowy steps, a cathedral, mountains and a heart of stones.',i:['6 printable photographs','Monochrome gallery wall set','Instant digital download']},
+ {s:'Po',n:'Poetry Prints',m:'words',f:'199',p:'5.55',id:'4633787198',c:'03b926/9040439043/il_570xN.9040439043_fqzk',t:'Poetry Art Print Set of 12',d:'Twelve poems set on my own photographs, for the walls that need words.',i:['12 poem and photograph prints','Printable at 5x7 and 8x10','Instant digital download']},
+ {s:'Wp',n:'Writing Prompts',m:'words',f:'108',p:'5.55',id:'4633782197',c:'756320/9040448637/il_570xN.9040448637_cbf6',t:'52 Photo Writing Prompt Cards',d:'One photograph and one question for every week of the year. For writers, poets and classrooms.',i:['52 printable prompt cards','A creative writing deck','Instant digital download']},
+ {s:'Ca',n:'Calendar 2027',m:'words',f:'201',p:'3.33',id:'4633779933',c:'28d6f3/8992622146/il_570xN.8992622146_j1i4',t:'2027 Printable Photo Calendar',d:'Twelve months, twelve photographs, one printable PDF.',i:['8.5x11 monthly pages','Nature and travel photography','Instant download PDF']}
 ];
 const L=['Trust. Believe. Receive. Rinse & repeat.','There is beauty in all things held with love.','Life is wild. In a good way.','You will always get to where you need to be.','What we name chance is the cosmos in costume.','Kind of like the universe.','Peace is never lost. Peace is found from within.','Atoms dance in cosmic infinity, feral and unashamed.','The only destination is destiny.','You\'re here. Right now. And that\'s pretty special.','Send love. Send it far. Send it swiftly.','Answers to questions never asked.'];
 const $=q=>document.querySelector(q);
 const img=(f,sz)=>'studio/'+(sz||'thumb')+'/fs-'+f+'.jpg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
-$('#grid').innerHTML=P.map((x,i)=>'<button class="el" type="button" data-i="'+i+'" data-m="'+x.m+'" style="--c:'+M[x.m][1]+';background-image:url('+img(x.f)+')'+(x.g?';filter:grayscale(1)':'')+'" aria-label="'+esc(x.n+', '+M[x.m][0]+', $'+x.p)+'"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="p">$'+x.p+'</span><span class="s">'+x.s+'</span><span class="nm">'+esc(x.n)+'<small>'+M[x.m][0].toLowerCase()+'</small></span></button>').join('')+'<button class="el q" type="button" id="q" aria-label="Unknown element: let the cosmos pick"><span class="n">??</span><span class="s">?</span><span class="nm">Unknown element<small>tap to let the cosmos pick</small></span></button>';
+$('#grid').innerHTML=P.map((x,i)=>'<button class="el" type="button" data-i="'+i+'" data-m="'+x.m+'" style="--c:'+M[x.m][1]+';background-image:url('+img(x.f)+')'+(x.g?';filter:grayscale(1)':'')+'" aria-label="'+esc(x.n+', '+M[x.m][0]+', $'+x.p)+'"><span class="n">'+String(i+13).padStart(2,'0')+'</span><span class="p">$'+x.p+'</span><span class="s">'+x.s+'</span><span class="nm">'+esc(x.n)+'<small>'+M[x.m][0].toLowerCase()+'</small></span></button>').join('')+'<button class="el q" type="button" id="q" aria-label="Unknown element: let the cosmos pick"><span class="n">??</span><span class="s">?</span><span class="nm">Unknown element<small>tap to let the cosmos pick</small></span></button>';
 
 $('#chips').innerHTML='<button class="chip" type="button" data-m="all" aria-pressed="true">All</button>'+Object.keys(M).map(k=>'<button class="chip" type="button" data-m="'+k+'" aria-pressed="false" style="--c:'+M[k][1]+'"><i></i>'+M[k][0]+'</button>').join('');
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
@@ -279,7 +357,7 @@ ring('#r1',r1);ring('#r2',r2);
 const dlg=$('#dlg');
 function open(i,chosen){const x=P[i],c=M[x.m][1];
  $('#card').style.setProperty('--c',c);
- $('#card').innerHTML='<div class="ph" style="background-image:url(https://i.etsystatic.com/36377453/r/il/'+x.c+'.jpg)"><b>'+x.s+'</b></div><div class="tx">'+(chosen?'<p class="chosen">The cosmos chose this one for you</p>':'')+'<div class="meta">Specimen '+String(i+1).padStart(2,'0')+' · mood: '+M[x.m][0]+'</div><h3 id="dt">'+esc(x.t)+'</h3><p class="ds">'+esc(x.d)+'</p><ul>'+x.i.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><q>'+esc(L[Math.floor(Math.random()*L.length)])+'</q><div class="row"><span class="pr">$'+x.p+'</span><a class="btn buy" href="'+E+x.id+'" target="_blank" rel="noopener">Get it on Etsy →</a></div></div>';
+ $('#card').innerHTML='<div class="ph" style="background-image:url(https://i.etsystatic.com/36377453/r/il/'+x.c+'.jpg)"><b>'+x.s+'</b></div><div class="tx">'+(chosen?'<p class="chosen">The cosmos chose this one for you</p>':'')+'<div class="meta">Specimen '+String(i+13).padStart(2,'0')+' · mood: '+M[x.m][0]+'</div><h3 id="dt">'+esc(x.t)+'</h3><p class="ds">'+esc(x.d)+'</p><ul>'+x.i.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><q>'+esc(L[Math.floor(Math.random()*L.length)])+'</q><div class="row"><span class="pr">$'+x.p+'</span><a class="btn buy" href="'+E+x.id+'" target="_blank" rel="noopener">Get it on Etsy →</a></div></div>';
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.el');if(!b)return;if(b.id==='q')open(Math.floor(Math.random()*P.length),true);else open(+b.dataset.i)});
 $('#pick').addEventListener('click',()=>open(Math.floor(Math.random()*P.length),true));

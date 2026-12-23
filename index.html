@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><!-- ============================================================
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- ============================================================
      FERAL SCRIPTURE — SEO PACKAGE
      Paste this entire block into your <head> in index.html
      replacing any existing <title>, <meta>, or <link> tags
@@ -1507,6 +1509,20 @@
   var lastSil     = 0, nextSilDelay   = 12000 + Math.random()*18000;
 
   var WORDS = ['saudade','hiraeth','vellichor','numinous','ephemeral','sehnsucht','ineffable','susurrus'];
+  /* tales: a comet writes one of Danny's lines behind it, word by word; each word holds, then crumbles to dust */
+  var TALES=["the body knows the bass", "before the mind names the feeling", "dirt was medicine", "rhythm was prayer", "a fire that doesn't burn out", "feral and on purpose", "this is the re-wilding", "let it find me like dawn", "soft, unarmed, ready to begin again", "peace is found from within", "give yourself grace", "a lifeboat of bone and breath", "hurtling through the unmeasured dark", "waves crash along the shore", "the only guarantee is perpetual change", "just. love. endlessly.", "each falling snowflake a memory", "I rise. I press on."];
+  var TALE_FONT='400 17px Kalam, cursive'; var taleWords=[];
+  function TaleWord(x,y,text,color){this.x=x;this.y=y;this.text=text;this.color=color;this.age=0;this.hold=150+Math.random()*60;this.fade=24;this.done=false;}
+  TaleWord.prototype.update=function(){this.age++;this.y+=0.04;
+    if(this.age>=this.fade+this.hold){ctx.font=TALE_FONT;var w=ctx.measureText(this.text).width,x0=this.x-w/2,acc=0;
+      for(var i=0;i<this.text.length;i++){var ch=this.text[i],cw=ctx.measureText(ch).width;
+        if(ch!==' '){var sd=new Stardust(x0+acc+cw/2,this.y,this.color,ch,0);sd.fs=17;sd.life=50+Math.random()*40;sd.vx=Math.random()*0.6-0.25;sd.vy=0.15+Math.random()*0.4;sd.baseA=0.55;stardust.push(sd);
+          for(var k=0;k<2;k++)stardust.push(new Stardust(x0+acc+cw/2+Math.random()*6-3,this.y+Math.random()*8-4,this.color,null,0.5+Math.random()*0.9));}
+        acc+=cw;}
+      this.done=true;}};
+  TaleWord.prototype.draw=function(){if(this.done)return;var a=this.age<this.fade?this.age/this.fade:1;ctx.save();ctx.globalAlpha=0.64*a;ctx.font=TALE_FONT;
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowBlur=8;ctx.shadowColor='rgba(0,0,0,.9)';ctx.fillStyle=this.color;ctx.fillText(this.text,this.x,this.y);ctx.restore();};
+
   var DISCO = [
     '#5eecd4','#b07fff','#88d9a8','#6ab8f7','#66e8a0',
     '#c4a0ff','#f0a0d0','#80f0f0','#a8e880','#f0d060',
@@ -1608,7 +1624,7 @@
     ctx.save(); ctx.globalAlpha=a;
     ctx.fillStyle=this.color; ctx.shadowBlur=7*(1-ph); ctx.shadowColor=this.color;
     if(this.letter){
-      ctx.font='700 8px "Space Mono",monospace';
+      ctx.font=this.fs?('400 '+this.fs+'px Kalam, cursive'):'700 10px "Space Mono",monospace';
       ctx.textAlign='center'; ctx.textBaseline='middle';
       ctx.fillText(this.letter,this.x,this.y);
     } else {
@@ -1642,6 +1658,10 @@
     this.lettersShed={}; this.letterSlots=[];
     for(var i=0;i<this.word.length;i++)
       this.letterSlots.push(Math.floor(8+(i/this.word.length)*(this.maxTrail*0.82)));
+    if(this.vx>0&&Math.random()<0.6){var ang=(14+Math.random()*14)*Math.PI/180,s2=1.05+Math.random()*0.4;this.vx=Math.cos(ang)*s2;this.vy=Math.sin(ang)*s2;
+      if(this.x>W*0.4){this.x=-20;this.y=H*(0.06+Math.random()*0.4);}
+      this.tale=pick(TALES).split(' ');this.ti=0;this.dist=0;ctx.font=TALE_FONT;this.need=ctx.measureText(this.tale[0]).width+20;
+      this.word='';this.letterSlots=[];this.burnout=false;this.life=99999;}
   };
   Comet.prototype.update=function(){
     if(this.burning){
@@ -1666,6 +1686,9 @@
       }
     }
     this.x+=this.vx; this.y+=this.vy; this.age++;
+    if(this.tale&&this.ti<this.tale.length){this.dist+=this.vx;if(this.dist>=this.need){var tw=this.tale[this.ti++];ctx.font=TALE_FONT;var ww=ctx.measureText(tw).width;
+      taleWords.push(new TaleWord(this.x-ww/2-8,this.y+18,tw,this.color));
+      if(this.ti<this.tale.length)this.need=this.dist+ctx.measureText(' ').width+6+ctx.measureText(this.tale[this.ti]).width;}}
     if(this.burnout&&this.age>=this.life){
       this.burning=true;
       for(var bi=0;bi<22;bi++) stardust.push(new Stardust(this.x+rand(-14,14),this.y+rand(-14,14),this.color,null,rand(1,3.8)));
@@ -1697,7 +1720,7 @@
     }
     ctx.globalAlpha=1;
     ctx.save();
-    ctx.font='700 8px "Space Mono",monospace';
+    ctx.font='700 10px "Space Mono",monospace';
     ctx.textAlign='center'; ctx.textBaseline='middle';
     for(var li=0;li<this.word.length;li++){
       var si=this.letterSlots[li]; if(si>=len) continue;
@@ -1705,7 +1728,7 @@
       var frac2=1-si/len;
       ctx.globalAlpha=frac2*0.78;
       ctx.fillStyle=this.color; ctx.shadowBlur=8; ctx.shadowColor=this.color;
-      var perp=(li%2===0?1:-1)*4;
+      var perp=(li%2===0?1:-1)*2;
       ctx.fillText(this.word[li],tp.x+perp,tp.y-perp);
     }
     ctx.restore();
@@ -1877,6 +1900,8 @@
     for(var k=0;k<comets.length;k++){ comets[k].update(); comets[k].draw(); }
     stardust=stardust.filter(function(s){ return !s.isDone(); });
     for(var j=0;j<stardust.length;j++){ stardust[j].update(); stardust[j].draw(); }
+    taleWords=taleWords.filter(function(t){return !t.done;});
+    for(var twi=0;twi<taleWords.length;twi++){taleWords[twi].update();taleWords[twi].draw();}
     if(!lastSil) lastSil=ts;
     if(ts-lastSil>nextSilDelay){ silhouettes.push(new Silhouette()); lastSil=ts; nextSilDelay=12000+Math.random()*18000; }
     silhouettes=silhouettes.filter(function(s){ return !s.done; });
@@ -2202,5 +2227,417 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:600px){.fs-orb{right:20px;top:14px}.fs-orb .pl{width:44px!important;height:44px!important}.fs-orb .tg{font-size:11px!important;padding:7px 11px!important}.fs-orb .tg small{display:none}}
 @media (prefers-reduced-motion:reduce){.section-label,.fs-orb .tg{animation:none!important;opacity:1}}
 </style>
+<style id="fsv-style">
+/* ===== Field Shop styling layer (shared by all homepage versions) ===== */
+:root{--fs-bg:#0b0f14;--fs-bg2:#121826;--fs-ink:#eef3f6;--fs-mute:#a7b4c0;--fs-line:rgba(255,255,255,.12);
+--bloom:#ff4fa3;--glowc:#ff9f1c;--wander:#3de0b0;--calm:#4cc9ff;--night:#a98bff;--words:#ffd23f}
+body{overflow-x:clip!important}
+.accordion-section[data-sec=words]{--c:var(--words)}
+.accordion-section[data-sec=sounds]{--c:var(--night)}
+.accordion-section[data-sec=blessings]{--c:var(--bloom)}
+.accordion-section[data-sec=visuals]{--c:var(--calm)}
+.accordion-section[data-sec=growth]{--c:var(--wander)}
+.accordion-section[data-sec=events]{--c:var(--glowc)}
+.accordion-section[data-sec=tools]{--c:#f2f2f2}
+
+/* top bar, same as the Field Shop's */
+.fsv-top{position:sticky;top:0;z-index:60;background:rgba(11,15,20,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--fs-line)}
+.fsv-top .in{max-width:1240px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:18px}
+.fsv-top .home{font:700 19px "Playfair Display",Georgia,serif;color:var(--fs-ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.fsv-top .home em{color:var(--words)}
+.fsv-top nav{display:flex;gap:18px;font:600 15px Karla,system-ui,sans-serif}
+.fsv-top nav a{color:var(--fs-mute);text-decoration:none}
+.fsv-top nav a:hover{color:var(--fs-ink)}
+.fsv-top .shop{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:var(--words);color:#0b0f14;font:700 14px Karla,system-ui,sans-serif;text-decoration:none;white-space:nowrap;animation:fsv-pill 3.6s ease-in-out infinite}
+@keyframes fsv-pill{0%,100%{box-shadow:0 0 8px rgba(255,210,63,.35)}50%{box-shadow:0 0 24px rgba(255,210,63,.85)}}
+.fsv-top .shop .long{margin-left:4px}
+@media(max-width:860px){.fsv-top nav{display:none}}
+@media(max-width:420px){.fsv-top .shop .long{display:none}.fsv-top .home{font-size:17px}}
+
+/* kicker line in Kalam, like "a field station at the edge of the cosmos" */
+.fsv-kick{font:400 clamp(17px,2.6vw,20px)/1.3 Kalam,cursive;color:var(--wander);margin:0 0 6px}
+.name-primary em{font-style:italic;color:var(--words)}
+
+/* buttons */
+.fsv-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fsv-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px Karla,system-ui,sans-serif;text-decoration:none;color:#0b0f14;background:var(--words)}
+.fsv-btn.ghost{background:transparent;color:var(--fs-ink);box-shadow:inset 0 0 0 1.5px var(--fs-line)}
+.fsv-btn:hover{filter:brightness(1.08)}
+.fsv-btn:focus-visible,.fsv-chip:focus-visible,.fsv-top a:focus-visible,.fsv-el:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* section titles: Playfair, sentence case, a colored dot, a gentle breathing glow */
+.section-label,.accordion-toggle .section-label{font:900 clamp(26px,5vw,34px)/1.1 "Playfair Display",Georgia,serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--fs-ink)!important;opacity:1!important;
+  animation:fsv-breathe 5s ease-in-out infinite!important;transform:none!important;display:flex!important;align-items:center;gap:12px}
+.section-label::after{height:1px!important;background:linear-gradient(90deg,var(--fs-line),transparent)!important;opacity:1!important}
+.accordion-section .section-label::before{content:"";flex:0 0 12px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+.section-label.centered{justify-content:center}
+@keyframes fsv-breathe{0%,100%{text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 8px rgba(255,255,255,.08)}50%{text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--c,#ffd23f) 60%,transparent)}}
+.accordion-chevron{font:700 13px "Space Mono",monospace!important;color:var(--c,#fff)!important;border:1.5px solid color-mix(in srgb,var(--c,#fff) 60%,transparent);border-radius:999px;min-width:40px;height:30px;display:inline-flex!important;align-items:center;justify-content:center;transform:none!important;text-shadow:none!important}
+.accordion-toggle.open .accordion-chevron{background:var(--c);color:#0b0f14!important}
+
+/* link cards become Field Shop cards */
+.link-card,.luma-card-link{border-radius:16px!important;background:rgba(18,24,38,.82)!important;border:1px solid var(--fs-line)!important;transition:transform .2s,border-color .2s,box-shadow .2s!important}
+.link-card{padding:14px 16px!important;gap:14px!important}
+.link-card::after,.link-card::before{display:none!important}
+.link-card:hover,.luma-card-link:hover{transform:translateY(-3px)!important;border-color:var(--c,#fff)!important;box-shadow:0 10px 30px -12px color-mix(in srgb,var(--c,#fff) 55%,transparent)}
+.link-icon{width:46px!important;height:46px!important;border-radius:12px!important;background:color-mix(in srgb,var(--c,#fff) 20%,transparent)!important;border:1px solid color-mix(in srgb,var(--c,#fff) 45%,transparent)!important}
+.link-title,.luma-card-title{font:700 16px/1.25 Karla,system-ui,sans-serif!important;letter-spacing:0!important;color:var(--fs-ink)!important}
+.link-desc,.luma-card-sub{font:400 14.5px/1.4 Karla,system-ui,sans-serif!important;font-style:normal!important;color:var(--fs-mute)!important}
+.link-arrow{color:var(--c,#fff)!important;opacity:.9!important;font-size:18px!important}
+.luma-card-img{border-radius:12px!important;width:64px!important;height:64px!important}
+.luma-card-rsvp{font:700 12px "Space Mono",monospace!important;color:var(--c,#ff9f1c)!important}
+.tool-note{font:400 15px Kalam,cursive;color:var(--fs-mute)}
+
+/* manifesto as a pull quote */
+.manifesto-body{font:italic 700 clamp(19px,3.4vw,24px)/1.55 "Playfair Display",Georgia,serif!important;color:var(--fs-ink)!important;letter-spacing:0!important;animation:none!important}
+
+/* support box */
+.venmo-inner{border-radius:20px!important;background:var(--fs-bg2)!important;border:1px solid var(--fs-line)!important;border-image:none!important;padding:24px 26px!important}
+.venmo-inner::before,.venmo-inner::after,.venmo-corner-tr,.venmo-corner-bl{display:none!important}
+.stripe-donate-btn{border-radius:999px!important}
+.give-hint,.venmo-label{font-family:Karla,system-ui,sans-serif!important}
+
+.footer{font:italic 400 17px/1.6 "Playfair Display",Georgia,serif!important;color:var(--fs-mute)!important}
+
+@media (prefers-reduced-motion:reduce){.section-label,.fsv-top .shop,.fsv-ring,.fsv-ring .ph{animation:none!important}}
+/* ===== B: Field station — Field Shop hero with an orbit, section pills, sections as panels ===== */
+html,html[data-theme]{--deep:#0b0f14}
+body,html[data-theme] body{background:#0b0f14!important}
+.theme-sky,.bg-rings{display:none!important}
+body::after{background:radial-gradient(60% 50% at 85% 18%,rgba(169,139,255,.26),transparent 70%),radial-gradient(50% 45% at 8% 70%,rgba(255,79,163,.14),transparent 70%),radial-gradient(45% 40% at 60% 100%,rgba(61,224,176,.12),transparent 70%)!important}
+#disco{opacity:.42!important}
+.wrapper{max-width:1180px!important;padding:24px 20px 80px!important;align-items:stretch!important}
+
+/* hero */
+.header{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:center;text-align:left!important;margin:0 0 20px!important;min-height:min(78vh,640px)}
+.sigil{display:none!important}
+.fsv-l{display:flex;flex-direction:column;align-items:flex-start}
+.name-primary{font:900 clamp(54px,8.4vw,104px)/.98 "Playfair Display",Georgia,serif!important;font-style:normal!important;letter-spacing:-.015em!important;margin:0 0 14px!important;text-align:left!important}
+.divider-glyph{justify-content:flex-start!important;margin:4px 0 6px!important;width:auto!important}
+.divider-glyph::before{display:none!important}
+.name-secondary{text-align:left!important;width:auto!important}
+.opening-phrase{text-align:left!important;margin:16px 0 0!important;font-size:clamp(18px,2.4vw,21px)!important;max-width:26em!important}
+.fsv-orbit{position:relative;aspect-ratio:1;width:min(100%,540px);justify-self:center}
+.fsv-orbit .portrait-wrap{position:absolute!important;inset:27%!important;width:auto!important;height:auto!important;margin:0!important;border-radius:50%;box-shadow:0 0 90px rgba(169,139,255,.5),0 0 0 10px rgba(255,255,255,.05)!important}
+.fsv-ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.12);animation:fsv-spin 80s linear infinite}
+.fsv-ring.r2{inset:19%;animation-duration:80s;animation-direction:normal}
+.fsv-ring .ph{position:absolute;left:50%;top:50%;width:var(--s,84px);height:var(--s,84px);margin:calc(var(--s,84px)/-2) 0 0 calc(var(--s,84px)/-2);border-radius:50%;background:#111 center/cover;border:3px solid var(--c);box-shadow:0 0 22px color-mix(in srgb,var(--c) 65%,transparent);transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1*var(--a)))}
+.fsv-ring .ph i{display:block;width:100%;height:100%;border-radius:50%;background:inherit;animation:fsv-spin 80s linear infinite reverse}
+.fsv-ring.r2 .ph i{animation-duration:80s;animation-direction:reverse}
+@keyframes fsv-spin{to{transform:rotate(360deg)}}
+
+/* the field, as pills */
+.fsv-legend{margin:30px 0 4px}
+.fsv-legend h2{font:900 clamp(32px,5vw,48px)/1.05 "Playfair Display",Georgia,serif;margin:0;color:var(--fs-ink)}
+.fsv-legend p{color:var(--fs-mute);font:400 17px/1.55 Karla,system-ui,sans-serif;max-width:40em;margin:10px 0 0}
+.fsv-chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.fsv-chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--fs-ink);font:700 15px Karla,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.fsv-chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.fsv-chip:hover{background:var(--c);color:#0b0f14}.fsv-chip:hover i{background:#0b0f14}
+
+/* sections as panels */
+.fsv-grid{columns:2;column-gap:18px;margin-top:22px}
+.fsv-grid .accordion-section{break-inside:avoid;margin:0 0 18px!important;display:inline-block;width:100%}
+.fsv-grid .accordion-section{background:rgba(18,24,38,.72);border:1px solid var(--fs-line);border-radius:22px;padding:4px 20px 20px;scroll-margin-top:80px}
+.fsv-grid .accordion-toggle .section-label,.fsv-grid .accordion-chevron{margin-top:16px!important}
+.fsv-grid .links-stack,.fsv-grid .luma-section{padding-top:14px;gap:10px!important}
+.fsv-grid .link-card,.fsv-grid .luma-card-link{background:rgba(11,15,20,.6)!important}
+@media(min-width:900px){
+  .fsv-grid .accordion-body{max-height:none!important;opacity:1!important;overflow:visible!important}
+  .fsv-grid .accordion-toggle{pointer-events:none;cursor:default}
+  .fsv-grid .accordion-chevron{background:var(--c);color:#0b0f14!important}
+}
+@media(max-width:899px){.fsv-grid .accordion-body.open,.fsv-grid .accordion-body.open-default{max-height:1400px!important}}
+
+/* closing rows */
+.manifesto{text-align:left!important;margin:60px 0 10px!important;padding:34px 34px 30px!important;border-radius:24px;background:linear-gradient(135deg,rgba(255,210,63,.10),rgba(169,139,255,.10));border:1px solid var(--fs-line)}
+.manifesto-body{max-width:none!important;margin:0!important}
+.manifesto-body::before{content:"\201C";display:block;font:900 90px/.6 "Playfair Display",serif;color:var(--words);margin-bottom:6px}
+.fsv-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px;align-items:start}
+.fsv-pair>div{background:rgba(18,24,38,.72);border:1px solid var(--fs-line);border-radius:22px;padding:22px}
+.fsv-pair .section-label{margin:0 0 16px!important;justify-content:flex-start!important}
+.fsv-pair .venmo-inner{background:transparent!important;border:0!important;padding:0!important}
+.wrapper>.fsl[data-fsl]:first-of-type{display:none}
+.fsv-hide-first{display:none!important}
+
+@media(max-width:899px){
+  .header{grid-template-columns:1fr;min-height:0;gap:18px}
+  .fsv-orbit{width:min(88%,380px);order:-1}
+  .fsv-grid{columns:1}.fsv-pair{grid-template-columns:1fr}
+  .manifesto{padding:26px 22px!important}
+}
+/* ===== C: Periodic home — your links as Field Shop elements ===== */
+/* the accordion sections stay in the page source but are shown as tiles */
+.fsv-grid{display:none!important}
+.fsv-table{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:24px 0 8px}
+.fsv-el{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;background:#111 center/cover;transition:transform .25s,opacity .25s,filter .25s;display:block}
+.fsv-el::before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 92%,transparent) 0 34%,rgba(11,15,20,.15) 62%,rgba(11,15,20,.88))}
+.fsv-el>*{position:relative}
+.fsv-el .n,.fsv-el .k{position:absolute;top:10px;font:700 13px "Space Mono",monospace;color:#0b0f14}
+.fsv-el .n{left:12px}.fsv-el .k{right:12px;text-transform:lowercase}
+.fsv-el .s{position:absolute;top:28px;left:12px;font:900 56px/1 "Playfair Display",Georgia,serif;color:#0b0f14}
+.fsv-el .nm{position:absolute;left:12px;right:12px;bottom:12px;font:700 16px/1.2 Karla,system-ui,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.fsv-el .nm small{display:block;font:400 12px/1.35 "Space Mono",monospace;color:#dfe7ee;margin-top:4px}
+.fsv-el:hover{transform:translateY(-4px) rotate(-1deg)}
+.fsv-el.dim{opacity:.18;filter:grayscale(1)}
+.fsv-el.tools{--c:#fff}
+.fsv-el.tools::before{background:conic-gradient(from 200deg at 30% 0%,rgba(255,79,163,.85),rgba(255,159,28,.85),rgba(255,210,63,.85),rgba(61,224,176,.85),rgba(76,201,255,.85),rgba(169,139,255,.85),rgba(255,79,163,.85));-webkit-mask:linear-gradient(#000 0 34%,transparent 64%);mask:linear-gradient(#000 0 34%,transparent 64%)}
+.fsv-el.tools::after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,transparent 40%,rgba(11,15,20,.88))}
+.fsv-el.tools .nm{z-index:1}
+.fsv-chip[aria-pressed=true]{background:var(--c);color:#0b0f14}.fsv-chip[aria-pressed=true] i{background:#0b0f14}
+.fsv-chip.all{--c:#fff}
+@media(max-width:1060px){.fsv-table{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.fsv-table{grid-template-columns:repeat(3,minmax(0,1fr))}.fsv-el .s{font-size:44px}}
+@media(max-width:520px){.fsv-table{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fsv-el .s{font-size:42px}.fsv-el .nm{font-size:15px}}
+/* ===== Final: C with rotating theme tints, take-home tiles ===== */
+/* each visit still lands on one of the five themes, now as a subtle color cast over a crisp dark field */
+html[data-theme] body,body{background:#0b0f14!important}
+html[data-theme="golden"] body{background:#110d08!important}
+html[data-theme="rose"] body{background:#120a10!important}
+html[data-theme="aurora"] body{background:#081210!important}
+html[data-theme="nebula"] body{background:#0c0a17!important}
+body::after{transition:none}
+html[data-theme="midnight"] body::after{background:radial-gradient(60% 50% at 85% 18%,rgba(169,139,255,.24),transparent 70%),radial-gradient(50% 45% at 8% 70%,rgba(61,224,176,.14),transparent 70%),radial-gradient(45% 40% at 60% 100%,rgba(76,201,255,.10),transparent 70%)!important}
+html[data-theme="golden"] body::after{background:radial-gradient(60% 50% at 85% 15%,rgba(255,180,70,.24),transparent 70%),radial-gradient(50% 45% at 10% 75%,rgba(255,120,60,.14),transparent 70%),radial-gradient(45% 40% at 60% 100%,rgba(255,210,63,.10),transparent 70%)!important}
+html[data-theme="rose"] body::after{background:radial-gradient(60% 50% at 85% 15%,rgba(255,105,170,.24),transparent 70%),radial-gradient(50% 45% at 10% 75%,rgba(190,80,220,.16),transparent 70%),radial-gradient(45% 40% at 60% 100%,rgba(255,150,120,.10),transparent 70%)!important}
+html[data-theme="aurora"] body::after{background:radial-gradient(70% 45% at 70% 10%,rgba(60,230,160,.22),transparent 70%),radial-gradient(50% 45% at 10% 70%,rgba(140,90,230,.16),transparent 70%),radial-gradient(45% 40% at 60% 100%,rgba(76,201,255,.10),transparent 70%)!important}
+html[data-theme="nebula"] body::after{background:radial-gradient(60% 50% at 80% 15%,rgba(150,90,255,.26),transparent 70%),radial-gradient(50% 45% at 12% 72%,rgba(60,120,255,.18),transparent 70%),radial-gradient(45% 40% at 60% 100%,rgba(255,110,200,.10),transparent 70%)!important}
+#disco{opacity:.62!important}
+
+/* take-home tiles: same element look, with a price tag */
+.fsv-el.home .k{right:auto;left:auto}
+.fsv-el.home .p{position:absolute;top:8px;right:10px;font:700 13px "Space Mono",monospace;color:#0b0f14;background:#fff;border-radius:999px;padding:3px 9px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.fsv-el.home .k{display:none}
+.fsv-el.home .nm small b{color:#fff;font-weight:700}
+.fsv-chip.home{--c:#ff7b5c}
+.fsv-legend .shopline{margin-top:14px;font:400 15px Karla,system-ui,sans-serif;color:var(--fs-mute)}
+.fsv-legend .shopline a{color:var(--fs-ink);font-weight:700}
+
+/* ===== three doors under the hero: the letter, the free card, the shop ===== */
+.fsv-doors{position:relative;z-index:2;max-width:1240px;margin:8px auto 10px;padding:0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fsv-door{--c:#ffd23f;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px;border-radius:20px;text-decoration:none;color:#eef3f6;
+  background:linear-gradient(160deg,rgba(20,26,42,.78),rgba(11,15,20,.6));border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  animation:fsv-door 5.5s ease-in-out infinite;transition:transform .25s}
+.fsv-door:nth-child(2){animation-delay:-1.8s}.fsv-door:nth-child(3){animation-delay:-3.6s}
+@keyframes fsv-door{0%,100%{box-shadow:0 0 0 rgba(0,0,0,0),0 10px 30px -18px var(--c)}50%{box-shadow:0 0 26px -6px var(--c),0 14px 40px -16px var(--c)}}
+.fsv-door:hover{transform:translateY(-3px)}
+.fsv-door:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fsv-door .ic{width:64px;height:64px;flex:none;position:relative;display:grid;place-items:center}
+.fsv-door .k{display:block;font:700 11px "Space Mono",monospace;letter-spacing:.06em;color:var(--c);text-transform:uppercase;margin-bottom:3px}
+.fsv-door b{display:block;font:900 21px/1.1 "Playfair Display",Georgia,serif}
+.fsv-door span.d{display:block;font:400 14.5px/1.4 Karla,system-ui,sans-serif;color:#a7b4c0;margin-top:4px}
+.fsv-door em{display:inline-block;margin-top:8px;font:700 14px Karla,system-ui,sans-serif;font-style:normal;color:var(--c)}
+/* the letter: a small wax seal, breathing */
+.fsv-door.letter{--c:#ff4fa3}
+.fsv-door.letter .ic i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#ffd23f;background:radial-gradient(circle at 35% 30%,#ff7ac0,#c2257a 45%,#6b1a74 80%);box-shadow:0 4px 0 #4a0f52,0 8px 22px rgba(255,79,163,.45),inset 0 -5px 10px rgba(0,0,0,.35);animation:fsv-seal 4.2s ease-in-out infinite}
+.fsv-door.letter .ic svg{width:60%;height:60%;animation:fsv-star 30s linear infinite}
+@keyframes fsv-seal{0%,100%{scale:1}50%{scale:1.08}}
+@keyframes fsv-star{to{rotate:360deg}}
+/* the free card: the deck's own card back, tilting */
+.fsv-door.oracle{--c:#a98bff}
+.fsv-door.oracle .ic i{width:40px;height:66px;border-radius:5px;background:center/cover url(oracle-cards/back.jpg);box-shadow:0 0 0 1.5px #ffd23f,0 6px 18px rgba(0,0,0,.5);rotate:-8deg;transition:rotate .4s}
+.fsv-door.oracle .ic i+i{position:absolute;rotate:7deg;translate:10px 2px;opacity:.7;z-index:-1}
+.fsv-door.oracle:hover .ic i{rotate:0deg}
+.fsv-door.oracle .free{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#3de0b0;color:#0b0f14;font:700 10px "Space Mono",monospace;vertical-align:2px}
+/* the shop: a little planet with the spinning ring, like the shop orb */
+.fsv-door.shop{--c:#ffd23f}
+.fsv-door.shop .ic i{position:absolute;inset:6px;border-radius:50%;background:center/cover url(studio/thumb/fs-204.jpg);box-shadow:0 0 0 2px #0b0f14,0 0 18px rgba(255,210,63,.6)}
+.fsv-door.shop .ic::before{content:"";position:absolute;inset:1px;border-radius:50%;background:conic-gradient(#ff4fa3,#ff9f1c,#ffd23f,#3de0b0,#4cc9ff,#a98bff,#ff4fa3);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:fsv-star 6s linear infinite}
+@media(max-width:900px){.fsv-doors{grid-template-columns:1fr;gap:12px}.fsv-door{padding:14px 16px}.fsv-door .ic{width:56px;height:56px}}
+
+/* ===== the floating Field Shop orb comes back: bottom-left, glowing, breathing ===== */
+.fs-orb{display:flex!important;left:16px!important;right:auto!important;top:auto!important;bottom:20px!important;flex-direction:row!important;z-index:55!important}
+.fs-orb .pl{width:64px!important;height:64px!important}
+.fs-orb .pl i{animation:fsv-orb 4.6s ease-in-out infinite}
+@keyframes fsv-orb{0%,100%{box-shadow:0 0 0 3px #0b0f14,0 0 16px rgba(255,210,63,.45)}50%{box-shadow:0 0 0 3px #0b0f14,0 0 34px rgba(255,210,63,.95)}}
+.fs-orb .tg{opacity:0!important;transform:translateX(-10px)!important;pointer-events:none}
+.fs-orb.show .tg,.fs-orb:hover .tg,.fs-orb:focus-visible .tg{opacity:1!important;transform:none!important}
+@media(max-width:600px){.fs-orb{left:12px!important;bottom:14px!important}.fs-orb .pl{width:50px!important;height:50px!important}.fs-orb .tg small{display:none}}
+@media (prefers-reduced-motion:reduce){.fsv-door,.fsv-door *,.fs-orb .pl i{animation:none!important}}
+@media(max-width:600px){.fsv-door span.d{display:none}.fsv-door em{margin-top:4px}}
+
+</style>
+<script>window.FSV="c";</script>
+<script id="fsv-js">
+(function(){
+var V=window.FSV||'a';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function el(tag,attrs,html){var e=document.createElement(tag);for(var k in (attrs||{}))e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* sections: tag, name, sentence-case titles */
+var SECS=['words','sounds','blessings','visuals','growth','events','tools'];
+var NAMES={words:'The words',sounds:'The sounds',blessings:'The blessings',visuals:'The visuals',growth:'The growth',events:'The events',tools:'Free rituals'};
+var COL={words:'#ffd23f',sounds:'#a98bff',blessings:'#ff4fa3',visuals:'#4cc9ff',growth:'#3de0b0',events:'#ff9f1c',tools:'#f2f2f2'};
+var sections=$$('.accordion-section');
+sections.forEach(function(s,i){var k=SECS[i];if(!k)return;s.setAttribute('data-sec',k);s.id='s-'+k;var l=$('.section-label',s);if(l)l.textContent=NAMES[k];});
+$$('.section-label.centered').forEach(function(l){var t=l.textContent;l.textContent=/thanks/i.test(t)?'Many thanks':/sunday/i.test(t)?'The Sunday Letter':t.replace(/[\[\]]/g,'').trim();});
+
+/* name, kicker, buttons */
+var h1=$('.name-primary');h1.innerHTML='Feral <em>Scripture</em>';
+var kick=el('p',{'class':'fsv-kick'},'poems, photographs &amp; sound from the Gulf Coast');
+h1.parentNode.insertBefore(kick,h1);
+var btns=el('div',{'class':'fsv-btns'},'<a class="fsv-btn" href="shop.html">✦ Enter the Field Shop</a><a class="fsv-btn ghost" href="https://substack.com/@feralscripture" target="_blank" rel="noopener">Read the words</a><a class="fsv-btn ghost" href="daily.html">Today’s Field Page</a>');
+var op=$('.opening-phrase');op.parentNode.insertBefore(btns,op.nextSibling);
+
+/* top bar */
+var top=el('header',{'class':'fsv-top'},'<div class="in"><a class="home" href="./">Feral <em>Scripture</em></a><nav aria-label="Sections"><a href="#s-words">Words</a><a href="#s-sounds">Sounds</a><a href="#s-visuals">Visuals</a><a href="#s-events">Events</a><a href="#s-tools">Rituals</a></nav><a class="shop" href="shop.html">✦ The Field Shop<span class="long"> →</span></a></div>');
+document.body.insertBefore(top,document.body.firstChild);
+
+function openSec(k){var s=document.getElementById('s-'+k);if(!s)return;var b=$('.accordion-toggle',s);var body=$('.accordion-body',s);
+  if(b&&body&&!body.classList.contains('open')&&!body.classList.contains('open-default')&&typeof toggleAccordion==='function')toggleAccordion(b);
+  s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+$$('.fsv-top nav a').forEach(function(a){a.addEventListener('click',function(e){var k=a.getAttribute('href').slice(3);if(V==='c'){e.preventDefault();var t=document.getElementById('fsv-table');filter(k);t&&t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return}e.preventDefault();openSec(k);});});
+
+if(V==='a')return;
+
+/* ===== B and C: hero with an orbit ===== */
+var header=$('.header');
+var left=el('div',{'class':'fsv-l'});
+[kick,h1,$('.divider-glyph'),$('.name-secondary'),op,btns].forEach(function(n){if(n)left.appendChild(n)});
+var orbit=el('div',{'class':'fsv-orbit','aria-hidden':'true'});
+var PH=[['054','#ff9f1c'],['113','#4cc9ff'],['184','#a98bff'],['063','#ff4fa3'],['186','#ffd23f'],['062','#3de0b0']];
+var PH2=[['198','#4cc9ff'],['108','#3de0b0'],['180','#ff9f1c']];
+function ring(list,cls,size){var r=el('div',{'class':'fsv-ring '+cls});list.forEach(function(p,i){var d=el('span',{'class':'ph',style:'--a:'+(i*360/list.length+(cls==='r2'?30:0))+'deg;--c:'+p[1]+';--s:'+size+'px;background-image:url(studio/thumb/fs-'+p[0]+'.jpg)'},'<i></i>');r.appendChild(d)});return r}
+var r1=ring(PH,'r1',86),r2=ring(PH2,'r2',62);
+orbit.appendChild(r1);orbit.appendChild(r2);
+var portrait=$('.portrait-wrap');orbit.appendChild(portrait);
+header.appendChild(left);header.appendChild(orbit);
+function size(){var w=orbit.clientWidth,s=w<420?60:86,s2=Math.round(s*.72);
+  $$('.ph',r1).forEach(function(p){p.style.setProperty('--s',s+'px');p.style.setProperty('--r',(w/2-s/2-3)+'px')});
+  var w2=r2.clientWidth;$$('.ph',r2).forEach(function(p){p.style.setProperty('--s',s2+'px');p.style.setProperty('--r',(w2/2)+'px')});}
+size();window.addEventListener('resize',size);
+
+/* the field, as pills */
+var legend=el('section',{'class':'fsv-legend',id:'field'},'<h2>Everything in one field</h2><p>'+(V==='c'?'Every corner of Feral Scripture is an element here. Pick a part of the field to see what glows in it, or tap any element to go there.':'Words, sound, photographs, the garden and the gatherings. Pick a part of the field to jump straight to it.')+'</p><div class="fsv-chips" role="group" aria-label="Parts of the field"></div>');
+var chips=$('.fsv-chips',legend);
+if(V==='c'){chips.appendChild(el('button',{'class':'fsv-chip all',type:'button','aria-pressed':'true','data-k':'all'},'<i></i>Everything'))}
+SECS.forEach(function(k){chips.appendChild(el('button',{'class':'fsv-chip',type:'button','data-k':k,style:'--c:'+COL[k],'aria-pressed':'false'},'<i></i>'+NAMES[k].replace(/^The /,'').replace(/^./,function(c){return c.toUpperCase()})))});
+
+/* sections into a panel grid */
+var grid=el('div',{'class':'fsv-grid'});
+sections[0].parentNode.insertBefore(legend,sections[0]);
+sections[0].parentNode.insertBefore(grid,sections[0]);
+sections.forEach(function(s){grid.appendChild(s)});
+
+/* hide the duplicate Sunday Letter card that sat under the header (the one at the bottom stays) */
+var fsls=$$('.wrapper > .fsl[data-fsl], .fsl[data-fsl]');if(fsls.length>1)fsls[0].classList.add('fsv-hide-first');
+
+/* manifesto, then thanks + letter side by side */
+var man=$('.manifesto');
+var labels=$$('.section-label.centered');var thanksL=labels[0],letterL=labels[1];
+var venmo=$('.venmo-block');var lastFsl=fsls[fsls.length-1];
+var pair=el('div',{'class':'fsv-pair'});var p1=el('div'),p2=el('div');
+if(thanksL&&venmo){p1.appendChild(thanksL);p1.appendChild(venmo)}
+if(letterL&&lastFsl){p2.appendChild(letterL);p2.appendChild(lastFsl)}
+pair.appendChild(p1);pair.appendChild(p2);
+man.parentNode.insertBefore(pair,man.nextSibling);
+
+if(V==='b'){
+  chips.addEventListener('click',function(e){var b=e.target.closest('.fsv-chip');if(b)openSec(b.getAttribute('data-k'))});
+  return;
+}
+
+/* ===== C: links as elements ===== */
+var MAP=[
+ [/substack\.com\/@/,'Sb','186','Feral Scripture on Substack'],
+ [/youtube/,'Dj','184','DJ Shhh on YouTube'],
+ [/buymeacoffee/,'Bm','063','Buy Me a Coffee'],
+ [/instagram/,'Ig','113','0rganicmechanic on Instagram'],
+ [/shop\.html/,'Fs','204','The Field Shop'],
+ [/etsy/,'Et','180','Feral Scripture on Etsy'],
+ [/farmish/,'Gr','062','Grow With Me'],
+ [/kafw4g5v/,'Mk','108','Feral Market'],
+ [/m8plhiy9/,'Gh','054','Golden Hour Poems'],
+ [/daily\.html/,'Fp','149','The Field Page'],
+ [/oracle\.html/,'Or','092','Pull a Card'],
+ [/studio\//,'St','043','Poem Post Studio'],
+ [/wheel\.html/,'Wh','024','Turn the Wheel']];
+var table=el('div',{'class':'fsv-table',id:'fsv-table'});
+var n=0;
+sections.forEach(function(s){var k=s.getAttribute('data-sec');
+  $$('a.link-card, a.luma-card-link',s).forEach(function(a){var href=a.getAttribute('href');var m=null;MAP.forEach(function(x){if(!m&&x[0].test(href))m=x});
+    var desc=($('.link-desc, .luma-card-sub',a)||{}).textContent||'';
+    var t=el('a',{'class':'fsv-el'+(k==='tools'?' tools':''),href:href,'data-k':k,style:'--c:'+COL[k]+';background-image:url(studio/thumb/fs-'+(m?m[2]:'204')+'.jpg)'});
+    if(a.getAttribute('target'))t.setAttribute('target',a.getAttribute('target')),t.setAttribute('rel','noopener');
+    n++;t.innerHTML='<span class="n">'+(n<10?'0':'')+n+'</span><span class="k">'+(k==='tools'?'rituals':k)+'</span><span class="s">'+(m?m[1]:'?')+'</span><span class="nm">'+(m?m[3]:($('.link-title',a)||{}).textContent)+'<small>'+desc.trim()+'</small></span>';
+    table.appendChild(t)})});
+[['#letter','Sl','012','The Sunday Letter','one card, one poem, one question, every Sunday','words'],
+ ['https://buy.stripe.com/5kQ6oG64r5yqeMtc0ods400','Sp','056','Support the work','every contribution tends the commons','blessings']].forEach(function(x){n++;
+  var at={'class':'fsv-el',href:x[0],'data-k':x[5],style:'--c:'+COL[x[5]]+';background-image:url(studio/thumb/fs-'+x[2]+'.jpg)'};if(x[0][0]!=='#'){at.target='_blank';at.rel='noopener'}var t=el('a',at);
+  t.innerHTML='<span class="n">'+n+'</span><span class="k">'+x[5]+'</span><span class="s">'+x[1]+'</span><span class="nm">'+x[3]+'<small>'+x[4]+'</small></span>';table.appendChild(t)});
+grid.parentNode.insertBefore(table,grid);
+function filter(k){$$('.fsv-chip',chips).forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-k')===k))});
+  $$('.fsv-el',table).forEach(function(t){t.classList.toggle('dim',k!=='all'&&t.getAttribute('data-k')!==k)})}
+chips.addEventListener('click',function(e){var b=e.target.closest('.fsv-chip');if(!b)return;var k=b.getAttribute('data-k');filter(b.getAttribute('aria-pressed')==='true'&&k!=='all'?'all':k)});
+})();
+
+</script>
+<script id="fsv-final">
+(function(){
+/* take-home elements: a few things to buy, shuffled in among the free ones, different on every visit */
+var table=document.getElementById('fsv-table'),chips=document.querySelector('.fsv-chips');if(!table||!chips)return;
+var P=[
+ ['Cg','Gulf Coast Canvas','15 photographs · ready to hang','$55.55+','https://www.etsy.com/listing/4644504692','studio/thumb/canvas-gulf.jpg','#4cc9ff'],
+ ['Ct','Travel Canvas','Alps, Porto, Lisbon, the Rockies','$55.55+','https://www.etsy.com/listing/4644516421','studio/thumb/canvas-travel.jpg','#4cc9ff'],
+ ['Fl','Feral Light','hardcover photo book · 82 photographs','$44.44+','https://www.etsy.com/listing/4643838959','studio/thumb/fs-197.jpg','#3de0b0'],
+ ['Od','The Oracle Deck','44 cards of art and verse + guide','$44.44','https://feral-scripture.qpmarketnetwork.com','studio/thumb/fs-204.jpg','#a98bff'],
+ ['Pw','Poems & Writings','the poetry book · paperback','$13.33','https://www.amazon.com/dp/B0HX4J74F3','studio/thumb/fs-148.jpg','#ffd23f'],
+ ['Ss','The Scharaldi Sutra','guided practice journal · paperback','$11.11','https://www.amazon.com/dp/B0HX4KDJCH','studio/thumb/fs-199.jpg','#ffd23f'],
+ ['Tb','World Travel Bundle','25 photographs · 8 countries · download','$7.77','https://payhip.com/b/3I7Hm','studio/thumb/fs-023.jpg','#ff9f1c'],
+ ['Gs','Gulf Coast Sunsets','12 photographs · download','$5.55','https://payhip.com/b/HYXPR','studio/thumb/fs-053.jpg','#ff9f1c'],
+ ['Sa','Swiss Alps','10 photographs · download','$5.55','https://payhip.com/b/vQEdN','studio/thumb/fs-114.jpg','#ff9f1c'],
+ ['Ar','Gentle Reminders','12 affirmation poem prints','$5.55','https://payhip.com/b/OT5BE','studio/thumb/fs-068.jpg','#ff4fa3'],
+ ['Pp','Poetry Prints','12 verses set with 12 photographs','$5.55','https://www.etsy.com/listing/4633787198','studio/thumb/fs-125.jpg','#ff4fa3'],
+ ['Wp','52 Writing Prompts','one photo, one question, every week','$5.55','https://www.etsy.com/listing/4633782197','studio/thumb/fs-032.jpg','#ff4fa3'],
+ ['Ca','2027 Calendar','12 months, 12 photographs · printable','$3.33','https://www.etsy.com/listing/4633779933','studio/thumb/fs-201.jpg','#3de0b0'],
+ ['Ph','Phone Wallpapers','30 lock screens · download','$3.33','https://payhip.com/b/Cj1m0','studio/thumb/fs-045.jpg','#3de0b0']];
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+/* one of each kind first (a big piece, a book or deck, a small download), then any two more, so no single thing is pushed */
+var big=sh(P.filter(function(x){return /^\$5{2}|\$44/.test(x[3])&&/canvas|book|deck/i.test(x[1]+x[2])})),
+    mid=sh(P.filter(function(x){return x[3]==='$13.33'||x[3]==='$11.11'})),
+    small=sh(P.filter(function(x){return parseFloat(x[3].slice(1))<8}));
+var chosen=[big[0],mid[0],small[0]];var rest=sh(P.filter(function(x){return chosen.indexOf(x)<0}));chosen=chosen.concat(rest.slice(0,2));
+var tiles=[].slice.call(table.children);
+chosen.forEach(function(x){
+  var a=document.createElement('a');a.className='fsv-el home';a.href=x[4];a.setAttribute('data-k','home');a.target='_blank';a.rel='noopener';
+  a.style.cssText='--c:'+x[6]+';background-image:url('+x[5]+')';
+  a.innerHTML='<span class="n">✦</span><span class="p">'+x[3]+'</span><span class="s">'+x[0]+'</span><span class="nm">'+x[1]+'<small>'+x[2]+'</small></span>';
+  var at=1+Math.floor(Math.random()*(table.children.length));
+  table.insertBefore(a,table.children[at]||null);});
+/* renumber so the table still reads 01, 02, 03 … */
+var n=0;[].slice.call(table.children).forEach(function(t){n++;var s=t.querySelector('.n');if(s)s.textContent=(n<10?'0':'')+n});
+var hc=document.createElement('button');hc.className='fsv-chip home';hc.type='button';hc.setAttribute('data-k','home');hc.setAttribute('aria-pressed','false');hc.innerHTML='<i></i>Take something home';
+chips.appendChild(hc);
+var lp=document.querySelector('.fsv-legend p');if(lp)lp.insertAdjacentHTML('afterend','<p class="shopline">Free things and things to take home sit side by side, and they reshuffle every visit. Everything else lives in <a href="shop.html">the Field Shop →</a></p>');
+})();
+(function(){
+/* three doors under the hero: the Sunday Letter, a free card, the Field Shop */
+var header=document.querySelector('.header');if(!header)return;
+var SEAL='<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="50" cy="50" r="40" stroke-dasharray="4 6"/><path d="M50 12 L55 45 L88 50 L55 55 L50 88 L45 55 L12 50 L45 45 Z" fill="currentColor" stroke="none"/><circle cx="50" cy="50" r="9" fill="#6b1a74" stroke="none"/></svg>';
+var d=document.createElement('nav');d.className='fsv-doors';d.setAttribute('aria-label','Start here');
+d.innerHTML=
+ '<a class="fsv-door letter" href="#letter"><span class="ic"><i>'+SEAL+'</i></span><span><span class="k">free · every Sunday</span><b>The Sunday Letter</b><span class="d">One card, one poem, one question in your inbox. Leave anytime.</span><em>Break the seal →</em></span></a>'+
+ '<a class="fsv-door oracle" href="oracle.html"><span class="ic"><i></i><i></i></span><span><span class="k">daily ritual <span class="free">free</span></span><b>Pull today’s card</b><span class="d">44 cards of art and verse. Your card, your question, saved for you.</span><em>Draw a card →</em></span></a>'+
+ '<a class="fsv-door shop" href="shop.html"><span class="ic"><i></i></span><span><span class="k">the field shop</span><b>Take something home</b><span class="d">Canvas prints · books · the oracle deck · instant downloads</span><em>Step inside →</em></span></a>';
+header.parentNode.insertBefore(d,header.nextSibling);
+/* the letter door opens the Sunday Letter at the bottom and breaks its seal */
+var fsls=[].slice.call(document.querySelectorAll('.fsl[data-fsl]'));var L=fsls[fsls.length-1];if(L)L.id='letter';
+d.querySelector('.letter').addEventListener('click',function(e){if(!L)return;e.preventDefault();
+  L.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  setTimeout(function(){var b=L.querySelector('.fsl-seal');if(b&&!L.classList.contains('open'))b.click();},700);});
+})();
+(function(){
+/* any link to #letter opens the Sunday Letter and breaks its seal; arriving at /#letter does the same */
+function openLetter(){var L=document.getElementById('letter');if(!L)return;
+  L.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  setTimeout(function(){var b=L.querySelector('.fsl-seal');if(b&&!L.classList.contains('open'))b.click();},700);}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#letter"]');if(!a||a.classList.contains('letter'))return;e.preventDefault();openLetter();});
+if(location.hash==='#letter')window.addEventListener('load',function(){setTimeout(openLetter,400)});
+/* past events say so, until new dates are posted */
+[].slice.call(document.querySelectorAll('.fsv-el[href*="luma.com"] .nm small')).forEach(function(s){s.insertAdjacentHTML('beforeend',' · <b>past date · new dates soon</b>')});
+})();
+
+</script>
 </body>
 </html>
