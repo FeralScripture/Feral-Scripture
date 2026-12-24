@@ -46,7 +46,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--moss);outlin
 </style>
 <main>
 <header>
- <div><h1>Draw a card</h1><p class="sub">Twenty-four photographs. Twenty-four fragments of verse. One question to carry with you.</p></div>
+ <div><h1>Draw a card</h1><p class="sub">Forty-four cards from the Feral Scripture Oracle. One question to carry with you. Flip any card to its photo-and-verse version.</p></div>
  <div class="modes" role="group" aria-label="Spread">
   <button data-mode="daily" aria-pressed="true">Card of the day</button>
   <button data-mode="one" aria-pressed="false">Single draw</button>
@@ -58,7 +58,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--moss);outlin
 .table{margin-top:28px;display:grid;gap:22px;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));justify-items:center}
 .slot{width:min(100%,380px);text-align:center}
 .slot .pos{font:italic 500 19px 'Cormorant Garamond',serif;color:var(--moss);min-height:26px;margin-bottom:8px}
-.card{perspective:1400px;width:100%;aspect-ratio:5/8;cursor:pointer;border:0;padding:0;background:none;display:block}
+.card{perspective:1400px;width:100%;aspect-ratio:3/5;cursor:pointer;border:0;padding:0;background:none;display:block}
 .inner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .card.up .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
@@ -70,6 +70,19 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--moss);outlin
 .front .verse p{margin:0}
 .front .src{font-size:11.5px;color:#6f675c;padding:0 14px 12px;letter-spacing:.02em}
 .hint{color:var(--mute);font-size:14px;margin-top:10px;min-height:22px}
+.front .deckart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.front .photoalt{position:absolute;inset:0;display:none;flex-direction:column;background:var(--paper)}
+.slot.alt .front .photoalt{display:flex}
+.cardmeta{margin-top:12px}
+.cardmeta .q{font:italic 500 20px/1.3 'Cormorant Garamond',serif;margin:0 0 4px}
+.cardmeta .r{color:var(--mute);font-size:13px;letter-spacing:.04em;margin:0 0 8px;text-transform:uppercase}
+.cardmeta .mrow{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;font-size:14px}
+.cardmeta a{color:var(--moss)}
+.alt-toggle{font:600 13px Karla,sans-serif;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer}
+.alt-toggle[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.meaning .m{margin:0 0 12px}.meaning .m span{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-left:6px}
+.meaning .m p{margin:4px 0 0;color:var(--ink)}
+.meaning .deckcta{font-size:14px;color:var(--mute);margin:0 0 14px}.meaning .deckcta a{color:var(--moss)}
 .three .front .verse{font-size:clamp(13px,1.6vw,16px)}
 @media(max-width:700px){.table.three{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -124,6 +137,7 @@ footer a{color:var(--moss)}
 
 <section class="reflect" id="reflect" hidden>
  <h2>Sit with it</h2>
+ <div id="meaning" class="meaning"></div>
  <p class="ask" id="ask"></p>
  <label for="journal" class="sub">Your reflection (kept only on this device)</label>
  <textarea id="journal" placeholder="Write for five minutes without stopping."></textarea>
@@ -140,41 +154,46 @@ footer a{color:var(--moss)}
 {
 const D=JSON.parse(document.getElementById('data').textContent);
 const C=D.cards;
+const DECK=[{"t": "The Feral One", "r": "Roots · Earth", "q": "Freedom isn't found; it's remembered.", "inn": "You are the wild that remembers. Untamed knowing lives in your bones.", "out": "Withdraw from performance. Reconnect with soil, skin, and silence."}, {"t": "The Pilgrim", "r": "Roots · Earth", "q": "The journey makes the path.", "inn": "Every step you counted as a prayer was heard.", "out": "Keep walking. The map draws itself behind you."}, {"t": "The Archivist", "r": "Roots · Earth", "q": "Keep what teaches; release the rest.", "inn": "Your memory is a library, not a prison.", "out": "Sort the shelves. Keep the lessons, free the weight."}, {"t": "Hollow Crown", "r": "Roots · Earth", "q": "Lead gently.", "inn": "Your power was never meant to weigh this much.", "out": "Lead by tending, not by taking. Let the vines grow through the gold."}, {"t": "The Architect", "r": "Roots · Earth", "q": "Structure creates freedom.", "inn": "You design your life. Build with intention.", "out": "Structure creates freedom. Lay one honest stone today."}, {"t": "The Altar", "r": "Roots · Earth", "q": "All is sacred. Even the ruins.", "inn": "All is sacred. Even the ruins.", "out": "Make ritual from the mundane."}, {"t": "The Wild Return", "r": "Roots · Earth", "q": "You will always find your way back.", "inn": "You will always find your way back.", "out": "Come home to the parts of you forgotten."}, {"t": "Sediment", "r": "Roots · Earth", "q": "Slow is still becoming.", "inn": "Every quiet day you thought was wasted was laying ground.", "out": "Be patient with the layers. Cliffs are built one thin evening at a time."}, {"t": "The Cartographer", "r": "Roots · Earth", "q": "You are the perpetual draft of becoming.", "inn": "You are allowed to redraw the map.", "out": "Mark where you have been. Choose where you are going."}, {"t": "The Gardener", "r": "Roots · Earth", "q": "What you tend, tends you back.", "inn": "You did not require a scripture. You are scripture.", "out": "Water something small today: a plant, a friendship, yourself."}, {"t": "Mycelium", "r": "Roots · Earth", "q": "Nothing grows alone.", "inn": "You are held by threads you cannot see.", "out": "Reach out. Share what you have. The network feeds those who feed it."}, {"t": "The Learner", "r": "Tides · Water", "q": "Curiosity waters the soul.", "inn": "Curiosity is sacred. Let it lead.", "out": "Seek out discomfort. That's where transformation begins."}, {"t": "Depths", "r": "Tides · Water", "q": "Descent is not loss; it is discovery.", "inn": "What you hide holds the most medicine.", "out": "Let shadow emerge without shame. Hold it to the light."}, {"t": "Love Wins", "r": "Tides · Water", "q": "Love is the only empire.", "inn": "Love isn't found. It's made.", "out": "Give it bravely. Receive it fully."}, {"t": "Unspoken Promises", "r": "Tides · Water", "q": "Silence can be a vow.", "inn": "Not all vows are spoken aloud. But they still echo.", "out": "Honor what was left unsaid."}, {"t": "The Seer", "r": "Tides · Water", "q": "Vision is responsibility.", "inn": "You already see more than you admit.", "out": "Speak what you see with care. Foresight is a form of service."}, {"t": "Storm Tender", "r": "Tides · Water", "q": "Chaos bows to those who listen.", "inn": "The storm in you can be held without being obeyed.", "out": "Do not fight the weather. Tend it. Listen until it calms."}, {"t": "The Mirror", "r": "Tides · Water", "q": "Begin inward.", "inn": "What you resist in others mirrors your own wounds.", "out": "Hold compassion. Begin inward."}, {"t": "The Vessel", "r": "Tides · Water", "q": "Rest. Receive. Refill.", "inn": "Rest. Receive. Refill.", "out": "You don't have to pour endlessly."}, {"t": "The Echo", "r": "Tides · Water", "q": "What you loved is still speaking.", "inn": "The ones you have lost are still in your soil.", "out": "Listen for them in ordinary things. Carry their voice forward."}, {"t": "The Tide", "r": "Tides · Water", "q": "What leaves will return in its season.", "inn": "You are allowed to ebb.", "out": "Do not force the flood. Rest at low tide; act when the water rises."}, {"t": "Untethered Blooms", "r": "Tides · Water", "q": "Let beauty be movement.", "inn": "You were never meant to stay in one place.", "out": "Let go. Grow wherever you land."}, {"t": "Arisen", "r": "Embers · Fire", "q": "Your rebirth will be louder than your burial.", "inn": "You have already survived. This is rebirth.", "out": "Walk unashamed. Your scars are sacred stories."}, {"t": "The Alchemist", "r": "Embers · Fire", "q": "Transform or be transformed.", "inn": "Nothing you have lived through is wasted material.", "out": "Take the heaviest thing you carry and work it into something useful."}, {"t": "Keeper of Ashes", "r": "Embers · Fire", "q": "Endings are fertile.", "inn": "What burned has become nourishment.", "out": "Do not rush to rebuild. Let the ash feed what comes next."}, {"t": "Lanternseed", "r": "Embers · Fire", "q": "Nurture your spark before it burns out.", "inn": "Something new is germinating in you.", "out": "Protect the small flame. Feed it daily. Do not show it off too soon."}, {"t": "The Flamekeeper", "r": "Embers · Fire", "q": "Not everyone should sit by your fire.", "inn": "Your light remains. Even through the storm.", "out": "Protect your spark. Not everyone should sit by your fire."}, {"t": "The Catalyst", "r": "Embers · Fire", "q": "Let what falls, fall.", "inn": "Change isn't punishment. It's invitation.", "out": "Let what falls, fall."}, {"t": "Born of Burning", "r": "Embers · Fire", "q": "Some seeds wait whole decades for the fire.", "inn": "The hardest season of your life may be the one that opens you.", "out": "Do not fear the heat. Let it release what you were holding shut."}, {"t": "The Comet", "r": "Embers · Fire", "q": "Leave brightly.", "inn": "Your leaving can be a light, not a wound.", "out": "Release the chase. Go with grace, even if it isn't graceful."}, {"t": "Dusk’s Embrace", "r": "Embers · Fire", "q": "Endings hold you tenderly.", "inn": "You are allowed to close the day with kindness.", "out": "Finish gently. Rest is the reward, not the punishment."}, {"t": "The Teacher", "r": "Embers · Fire", "q": "Light is a seed; plant it in minds.", "inn": "You hold wisdom earned through experience. Let it speak.", "out": "Offer freely, not to be followed, but to spark."}, {"t": "The Hearth", "r": "Embers · Fire", "q": "Home is a fire you tend together.", "inn": "You are allowed to belong somewhere.", "out": "Gather your people. Feed someone. Let the warmth be shared."}, {"t": "Serendipity", "r": "Stars · Sky and Spirit", "q": "Coincidence is just a shy truth.", "inn": "Alignment is not an accident.", "out": "Say yes to what feels like coincidence."}, {"t": "The Great Beyond", "r": "Stars · Sky and Spirit", "q": "There is more, always.", "inn": "You are more than form. There is more than now.", "out": "Trust the unseeable. Let mystery be a guide."}, {"t": "Veilwalker", "r": "Stars · Sky and Spirit", "q": "You belong in both worlds.", "inn": "You do not have to choose between the seen and the unseen.", "out": "Stand at the threshold. Carry gifts from one side to the other."}, {"t": "The Threshold", "r": "Stars · Sky and Spirit", "q": "You're not lost. You're inbetween.", "inn": "You're not lost. You're in-between.", "out": "Step through. Let go of what can't come with you."}, {"t": "The Weaver", "r": "Stars · Sky and Spirit", "q": "Every choice threads the tapestry.", "inn": "Every choice threads the tapestry.", "out": "Pause. Ask what you're weaving."}, {"t": "The Messenger", "r": "Stars · Sky and Spirit", "q": "Listen without needing proof.", "inn": "Your intuition is speaking.", "out": "Listen without needing proof."}, {"t": "The Prism", "r": "Stars · Sky and Spirit", "q": "You carry colors you have never seen.", "inn": "What passed through you left a spectrum behind.", "out": "Let your experiences refract into something beautiful."}, {"t": "Orbit", "r": "Stars · Sky and Spirit", "q": "Ordinary gravity is enough.", "inn": "You are meant to be held, not chased.", "out": "Find the people whose pull steadies you. Let the others drift."}, {"t": "The Scribe", "r": "Stars · Sky and Spirit", "q": "Write it down before it disappears.", "inn": "Your voice is part of the story the world needs.", "out": "Write, speak, or create today. Someone is waiting for your words."}, {"t": "The Hive", "r": "Stars · Sky and Spirit", "q": "Sweetness is made together.", "inn": "Your small work matters to the whole.", "out": "Do your part. Share the honey. Protect the hive."}, {"t": "Full Circle", "r": "Stars · Sky and Spirit", "q": "Everything was conspiring to bring you here.", "inn": "You are already whole. You were always becoming this.", "out": "Look back and see the pattern. Then begin again."}];
+const PH=i=>C[i%C.length];const pad2=i=>String(i+1).padStart(2,'0');const DIMG=i=>'oracle-cards/'+pad2(i)+'.jpg';const DHD=i=>'oracle-cards/hd/'+pad2(i)+'.jpg';
+const isAlt=i=>{const b=document.querySelector('.card[data-i="'+i+'"]');return !!(b&&b.closest('.slot').classList.contains('alt'))};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let mode='daily', drawn=[], dl=null;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function today(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
 function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-function bagNext(){let b=store.get('fs-oracle-bag',[]);if(!Array.isArray(b)||!b.length||b.some(i=>i>=C.length)){b=[...C.keys()];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}}const v=b.shift();store.set('fs-oracle-bag',b);return v} function pick(n){const out=[];let guard=0;while(out.length<n&&guard++<200){const v=bagNext();if(!out.includes(v))out.push(v)}return out}
+function bagNext(){let b=store.get('fs-oracle-bag2',[]);if(!Array.isArray(b)||!b.length||b.some(i=>i>=DECK.length)){b=[...DECK.keys()];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}}const v=b.shift();store.set('fs-oracle-bag2',b);return v} function pick(n){const out=[];let guard=0;while(out.length<n&&guard++<200){const v=bagNext();if(!out.includes(v))out.push(v)}return out}
 const backSVG='<svg viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#9fb08a" stroke-width=".8"><rect x="6" y="6" width="88" height="128" rx="6"/><rect x="10" y="10" width="80" height="120" rx="4" stroke-opacity=".5"/><path d="M50 26v88"/>'+Array.from({length:9},(_,i)=>{const y=34+i*9,l=16-i*1.3;return `<path d="M50 ${y}q${l*.6} -4 ${l} -9M50 ${y}q-${l*.6} -4 -${l} -9"/>`}).join('')+'<circle cx="50" cy="118" r="3.5" fill="#9fb08a"/></g><text x="50" y="132" fill="#9fb08a" font-size="5.2" text-anchor="middle" font-family="Cormorant Garamond" letter-spacing="1.2">FERAL SCRIPTURE</text></svg>';
-function cardHTML(i,label){const c=C[i];return `<div class="slot"><div class="pos">${esc(label||'')}</div><button class="card" data-i="${i}" aria-label="Turn over card"><div class="inner"><div class="face back">${backSVG}</div><div class="face front"><div class="ph" style="background-image:url('${IM(c.photo)}')"></div><div class="verse">${c.lines.map(l=>'<p>'+esc(l)+'</p>').join('')}</div><div class="src">from “${esc(c.title)}” — Feral Scripture</div></div></div></button></div>`}
+function cardHTML(i,label){const d=DECK[i],c=PH(i);return `<div class="slot"><div class="pos">${esc(label||'')}</div><button class="card" data-i="${i}" aria-label="Turn over card"><div class="inner"><div class="face back">${backSVG}</div><div class="face front"><img class="deckart" src="${DIMG(i)}" alt="${esc(d.t)}, ${esc(d.r)}: ${esc(d.q)}"><div class="photoalt"><div class="ph" style="background-image:url('${IM(c.photo)}')"></div><div class="verse">${c.lines.map(l=>'<p>'+esc(l)+'</p>').join('')}</div><div class="src">from “${esc(c.title)}” — Feral Scripture</div></div></div></div></button><div class="cardmeta" hidden><p class="q">“${esc(d.q)}”</p><p class="r">${esc(d.t)} · ${esc(d.r)}</p><div class="mrow"><a href="oracle-guide.html#c${i+1}">Read the full meaning →</a><button class="alt-toggle" type="button" aria-pressed="false">◐ Photo version</button></div></div></div>`}
 function layout(){
   const t=$('#table'); const labels=mode==='three'?['What was','What is','What wants to grow']:[mode==='daily'?'Card of the day, '+today():''];
   t.className='table'+(mode==='three'?' three':''); t.style.setProperty('--n',drawn.length);
   t.innerHTML=drawn.map((i,k)=>cardHTML(i,labels[k])).join('')+`<p class="hint" style="grid-column:1/-1">Tap ${drawn.length>1?'each card':'the card'} to turn it over.</p>`;
   $('#reflect').hidden=true; $('#save').hidden=true; $('#share').hidden=true; $('#sharebox').hidden=true; $('#sharePrev').innerHTML=''; $('#shareDl').hidden=true; $('#shot').style.display='none';
-  t.querySelectorAll('.card').forEach(b=>b.addEventListener('click',()=>{b.classList.add('up');reveal()}));
+  t.querySelectorAll('.card').forEach(b=>b.addEventListener('click',()=>{b.classList.add('up');b.parentNode.querySelector('.cardmeta').hidden=false;reveal()}));
+  t.querySelectorAll('.alt-toggle').forEach(x=>x.addEventListener('click',()=>{const sl=x.closest('.slot'),on=sl.classList.toggle('alt');x.setAttribute('aria-pressed',on);x.textContent=on?'◑ Deck card':'◐ Photo version'}));
 }
 function reveal(){
   const up=[...document.querySelectorAll('.card.up')].map(b=>+b.dataset.i); if(up.length<drawn.length) return;
-  $('#ask').innerHTML=drawn.map((i,k)=>(drawn.length>1?'<span style="color:var(--mute);font-style:normal;font-size:15px">'+['What was','What is','What wants to grow'][k]+':</span> ':'')+esc(C[i].ask)).join('<br>');
+  $('#ask').innerHTML=drawn.map((i,k)=>(drawn.length>1?'<span style="color:var(--mute);font-style:normal;font-size:15px">'+['What was','What is','What wants to grow'][k]+':</span> ':'')+esc(PH(i).ask)).join('<br>');
+  $('#meaning').innerHTML=drawn.map(i=>{const d=DECK[i];return `<div class="m"><strong>${esc(d.t)}</strong> <span>${esc(d.r)}</span><p>${esc(d.inn)} ${esc(d.out)}</p></div>`}).join('')+'<p class="deckcta">These cards come from the <a href="shop.html#lab-deck">Feral Scripture Oracle deck</a>, 44 printed cards + guide, $44.44.</p>';
   const key='j:'+today()+':'+drawn.join('-'); $('#journal').value=store.get(key,{t:''}).t||''; $('#journal').dataset.key=key;
   $('#saved').textContent=$('#journal').value?'Saved earlier today':'Not saved yet';
   $('#reflect').hidden=false; $('#save').hidden=false; $('#share').hidden=false;
 }
 function draw(){
-  if(mode==='daily'){let t=store.get('fs-oracle-today',null);if(!t||t.d!==today()||!(t.i<C.length)){t={d:today(),i:bagNext()};store.set('fs-oracle-today',t)}drawn=[t.i]} else drawn=pick(mode==='three'?3:1);
+  if(mode==='daily'){let t=store.get('fs-oracle-today2',null);if(!t||t.d!==today()||!(t.i<DECK.length)){t={d:today(),i:bagNext()};store.set('fs-oracle-today2',t)}drawn=[t.i]} else drawn=pick(mode==='three'?3:1);
   layout();
 }
 document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));mode=b.dataset.mode;$('#draw').textContent=mode==='daily'?'Show today’s card':'Shuffle and draw';draw()}));
 $('#draw').addEventListener('click',()=>{const t=$('#table');t.style.transition='opacity .25s';t.style.opacity=0;setTimeout(()=>{draw();t.style.opacity=1},250)});
-let jT=null;$('#journal').addEventListener('input',()=>{clearTimeout(jT);jT=setTimeout(()=>{if($('#journal').value.trim())$('#keep').click()},900)}); $('#keep').addEventListener('click',()=>{const k=$('#journal').dataset.key;store.set(k,{t:$('#journal').value});const h=store.get('hist',[]).filter(x=>x.k!==k);h.unshift({k,d:today(),i:drawn,t:$('#journal').value.slice(0,140)});store.set('hist',h.slice(0,60));$('#saved').textContent='Kept on this device';hist()});
-function hist(){const h=store.get('hist',[]);$('#noHist').hidden=h.length>0;$('#hist').innerHTML=h.map(x=>{const c=C[x.i[0]];return `<li><img src="${IM(c.photo)}" alt=""><div><strong>${esc(x.i.map(i=>C[i].title).join(' · '))}</strong><br><small>${esc(x.d)}${x.t?' — '+esc(x.t):''}</small></div></li>`}).join('')}
+let jT=null;$('#journal').addEventListener('input',()=>{clearTimeout(jT);jT=setTimeout(()=>{if($('#journal').value.trim())$('#keep').click()},900)}); $('#keep').addEventListener('click',()=>{const k=$('#journal').dataset.key;store.set(k,{t:$('#journal').value});const h=store.get('hist',[]).filter(x=>x.k!==k);h.unshift({k,v:2,d:today(),i:drawn,t:$('#journal').value.slice(0,140)});store.set('hist',h.slice(0,60));$('#saved').textContent='Kept on this device';hist()});
+function hist(){const h=store.get('hist',[]);$('#noHist').hidden=h.length>0;$('#hist').innerHTML=h.map(x=>{const v2=x.v===2,src=v2?DIMG(x.i[0]):IM((C[x.i[0]]||C[0]).photo),ttl=x.i.map(i=>v2?DECK[i].t:(C[i]||C[0]).title).join(' · ');return `<li><img src="${src}" alt=""><div><strong>${esc(ttl)}</strong><br><small>${esc(x.d)}${x.t?' — '+esc(x.t):''}</small></div></li>`}).join('')}
 // render card to image
 function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src})}
-async function render(i){
-  const c=C[i],W=1080,H=1728,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+async function renderPhoto(i){
+  const c=PH(i),W=1080,H=1728,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
   g.fillStyle='#f4efe4';g.fillRect(0,0,W,H);const im=await loadImg(IM(c.photo));
   const ph=H*0.54,r=Math.max(W/im.width,ph/im.height),sw=W/r,sh=ph/r;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,W,ph);
   await document.fonts.load('italic 400 52px "Cormorant Garamond"');
@@ -184,9 +203,10 @@ async function render(i){
   g.font='400 26px Karla, sans-serif';g.fillStyle='#6f675c';g.fillText(`from “${c.title}” — Feral Scripture`,W/2,H-54);
   return cv;
 }
+async function render(i){if(isAlt(i))return renderPhoto(i);const W=1080,H=1800,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');let im;try{im=await loadImg(DHD(i))}catch(e){im=await loadImg(DIMG(i))}g.drawImage(im,0,0,W,H);return cv}
 $('#save').addEventListener('click',async()=>{
   const cvs=[];for(const i of drawn)cvs.push(await render(i));
-  let cv=cvs[0];if(cvs.length>1){cv=document.createElement('canvas');cv.width=1080*3+80;cv.height=1728+40;const g=cv.getContext('2d');g.fillStyle='#0f1412';g.fillRect(0,0,cv.width,cv.height);cvs.forEach((x,k)=>g.drawImage(x,20+k*1100,20))}
+  let cv=cvs[0];if(cvs.length>1){cv=document.createElement('canvas');cv.width=1080*3+80;cv.height=Math.max(...cvs.map(x=>x.height))+40;const g=cv.getContext('2d');g.fillStyle='#0f1412';g.fillRect(0,0,cv.width,cv.height);cvs.forEach((x,k)=>g.drawImage(x,20+k*1100,20))}
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
   try{ if(dl){await dl.save({filename:'feral-scripture-card.png',data:blob});return} }catch(e){}
   $('#shot img').src=URL.createObjectURL(blob);$('#shot').style.display='block';$('#shot').scrollIntoView({behavior:'smooth',block:'center'});
@@ -199,7 +219,8 @@ function loadQR(){return new Promise(res=>{if(qrCanvas)return res(qrCanvas);cons
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function wrap(g,text,maxW){const words=text.split(' ');const out=[];let line='';for(const w of words){const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
 async function cardFace(i,w,h){ // returns a canvas with one card face
-  const c=C[i],cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');
+  if(!isAlt(i)){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');let im;try{im=await loadImg(DHD(i))}catch(e){im=await loadImg(DIMG(i))}rr(g,0,0,w,h,w*.045);g.save();g.clip();const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,w,h);g.restore();return cv}
+  const c=PH(i),cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');
   rr(g,0,0,w,h,w*.045);g.save();g.clip();g.fillStyle='#f4efe4';g.fillRect(0,0,w,h);
   let im;try{im=await loadImg('studio/full/'+c.photo+'.jpg')}catch(e){im=await loadImg(IM(c.photo))}const ph=h*.56,r=Math.max(w/im.width,ph/im.height),sw=w/r,sh=ph/r;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,w,ph);
   let fs=w*.07;const maxW=w*.84;g.textAlign='center';g.fillStyle='#1f1d1a';
@@ -217,10 +238,10 @@ async function storyImage(){
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');bgPaint(g,W,H,0);
   try{await document.fonts.load('italic 500 52px "Cormorant Garamond"')}catch(e){}
   g.textAlign='center';g.fillStyle='#9fb08a';g.font='700 30px Karla, sans-serif';g.fillText((drawn.length>1?'MY THREE CARDS':'MY CARD TODAY')+'  ·  FERAL SCRIPTURE ORACLE',W/2,150);
-  if(drawn.length===1){const f=await cardFace(drawn[0],760,1100);g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=60;g.shadowOffsetY=24;g.drawImage(f,(W-760)/2,210);g.restore()}
-  else{for(let k=0;k<drawn.length;k++){const f=await cardFace(drawn[k],330,480);g.save();g.translate(W/2+(k-1)*345,560);g.rotate((k-1)*.06);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=40;g.drawImage(f,-165,-240);g.restore()}
+  if(drawn.length===1){const fw=isAlt(drawn[0])?760:660,f=await cardFace(drawn[0],fw,1100);g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=60;g.shadowOffsetY=24;g.drawImage(f,(W-fw)/2,210);g.restore()}
+  else{for(let k=0;k<drawn.length;k++){const f=await cardFace(drawn[k],isAlt(drawn[k])?330:288,480);g.save();g.translate(W/2+(k-1)*345,560);g.rotate((k-1)*.06);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=40;g.drawImage(f,-f.width/2,-240);g.restore()}
     g.fillStyle='#a9a596';g.font='italic 500 34px "Cormorant Garamond", serif';['What was','What is','What wants to grow'].forEach((l,k)=>g.fillText(l,W/2+(k-1)*345,840))}
-  const ask=drawn.length===1?C[drawn[0]].ask:C[drawn[1]].ask;g.fillStyle='#efe8da';g.font='italic 500 46px "Cormorant Garamond", serif';
+  const ask=drawn.length===1?PH(drawn[0]).ask:PH(drawn[1]).ask;g.fillStyle='#efe8da';g.font='italic 500 46px "Cormorant Garamond", serif';
   let y=drawn.length===1?1395:960;for(const l of wrap(g,'“'+ask+'”',880)){g.fillText(l,W/2,y);y+=58}
   const q=await loadQR(),qs=230,qy=H-qs-110;if(q){g.fillStyle='#fff';rr(g,120,qy-20,qs+40,qs+40,22);g.fill();g.drawImage(q,140,qy,qs,qs)}
   g.textAlign='left';g.fillStyle='#efe8da';g.font='700 58px Karla, sans-serif';g.fillText('Pull yours free',430,qy+80);
@@ -229,7 +250,7 @@ async function storyImage(){
 async function storyVideo(onProgress){
   const W=720,H=1280,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
   const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];const type=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!type)throw new Error('no recorder');
-  const i=drawn[drawn.length===3?1:0],c=C[i],cw=480,ch=694,front=await cardFace(i,cw,ch),back=backFace(cw,ch),q=await loadQR();
+  const i=drawn[drawn.length===3?1:0],c=PH(i),alt=isAlt(i),lines=alt?c.lines:['“'+DECK[i].q+'”'],cw=alt?480:416,ch=694,front=await cardFace(i,cw,ch),back=backFace(cw,ch),q=await loadQR();
   try{await document.fonts.load('italic 500 40px "Cormorant Garamond"')}catch(e){}
   const stream=cv.captureStream(30),rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5e6}),chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   const done=new Promise(r=>rec.onstop=r);rec.start(200);const T=8.5,t0=performance.now();
@@ -237,13 +258,13 @@ async function storyVideo(onProgress){
     g.globalAlpha=Math.min(1,t/.6);g.fillStyle='#9fb08a';g.font='700 22px Karla, sans-serif';g.fillText('MY CARD TODAY  ·  FERAL SCRIPTURE',W/2,90);g.globalAlpha=1;
     const fl=Math.min(1,Math.max(0,(t-1)/0.9)),sx=Math.abs(Math.cos(fl*Math.PI)),face=fl<.5?back:front,up=t>5.2?Math.min(1,(t-5.2)/.8):0;
     const y=140-up*40,sc=1-up*.12;g.save();g.translate(W/2,y+ch*sc/2);g.scale(sx*sc,sc);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=40;g.drawImage(face,-cw/2,-ch/2);g.restore();
-    if(fl>=1&&t<5.2){const L=c.lines;g.fillStyle='#efe8da';g.font='italic 500 34px "Cormorant Garamond", serif';L.forEach((l,k)=>{const a=Math.min(1,Math.max(0,(t-2.1-k*.7)/.5));g.globalAlpha=a;g.fillText(l,W/2,890+k*46)});g.globalAlpha=1}
+    if(fl>=1&&t<5.2){const L=lines;g.fillStyle='#efe8da';g.font='italic 500 34px "Cormorant Garamond", serif';L.forEach((l,k)=>{const a=Math.min(1,Math.max(0,(t-2.1-k*.7)/.5));g.globalAlpha=a;g.fillText(l,W/2,890+k*46)});g.globalAlpha=1}
     if(up>0){g.globalAlpha=up;g.fillStyle='#efe8da';g.font='italic 500 32px "Cormorant Garamond", serif';let yy=800;for(const l of wrap(g,'“'+c.ask+'”',600)){g.fillText(l,W/2,yy);yy+=42}
       const qs=150,qx=W/2-qs/2,qy=H-qs-150;if(q){g.fillStyle='#fff';rr(g,qx-14,qy-14,qs+28,qs+28,16);g.fill();g.drawImage(q,qx,qy,qs,qs)}
       g.fillStyle='#efe8da';g.font='700 34px Karla, sans-serif';g.fillText('Pull yours free',W/2,H-90);g.fillStyle='#a9a596';g.font='500 22px Karla, sans-serif';g.fillText('feralscripture.github.io',W/2,H-56);g.globalAlpha=1}
     onProgress&&onProgress(Math.min(1,t/T));if(t<T)requestAnimationFrame(frame);else res()}requestAnimationFrame(frame)});
   rec.stop();await done;return new Blob(chunks,{type:type.split(';')[0]})}
-const shareText=()=>`I pulled “${C[drawn[0]].title}” from the Feral Scripture Oracle. Pull yours free:`;
+const shareText=()=>`I pulled “${DECK[drawn[0]].t}” from the Feral Scripture Oracle. Pull yours free:`;
 function shareFile(blob,name){const f=new File([blob],name,{type:blob.type});return navigator.canShare&&navigator.canShare({files:[f]})?f:null}
 async function nativeShare(blob,name){const f=shareFile(blob,name);if(f){try{await navigator.share({files:[f],text:shareText()+' '+SHARE_URL});return true}catch(e){if(e.name==='AbortError')return true}}return false}
 function showPreview(blob,isVideo){const box=$('#sharePrev');box.innerHTML='';const u=URL.createObjectURL(blob);const el=document.createElement(isVideo?'video':'img');el.src=u;if(isVideo){el.controls=true;el.loop=true;el.muted=true;el.playsInline=true;el.autoplay=true}else el.alt='Your card, ready to share';box.appendChild(el);
