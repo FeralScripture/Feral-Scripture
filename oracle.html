@@ -92,13 +92,35 @@ textarea{width:100%;min-height:140px;border-radius:12px;border:1px solid color-m
 footer{margin-top:40px;text-align:center;color:var(--mute);font-size:13px}
 footer a{color:var(--moss)}
 #shot{display:none;margin:18px auto 0;max-width:360px}
+.btn.share{border-color:#ffd23f;color:#ffd23f;animation:shb 3.2s ease-in-out infinite}
+@keyframes shb{0%,100%{box-shadow:0 0 0 rgba(255,210,63,0)}50%{box-shadow:0 0 18px rgba(255,210,63,.45)}}
+.sharebox{margin:28px auto 0;max-width:720px;border:1.5px solid rgba(255,210,63,.55);border-radius:16px;padding:22px;background:color-mix(in srgb,var(--bg2) 88%,transparent);text-align:center}
+.sharebox h2{font:500 26px/1.15 'Cormorant Garamond',serif;margin:0 0 4px}
+.sharebox .srow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.sharebox .srow.small .btn{font-size:14px;min-height:40px;padding:8px 14px}
+.sharebox .note{color:var(--moss);min-height:1.4em;margin:10px 0 0}
+#sharePrev img,#sharePrev video{display:block;margin:12px auto;max-width:min(300px,80%);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#shareDl{display:inline-flex;align-items:center;text-decoration:none;margin-top:4px}
+#shareDl[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.btn.share{animation:none}}
 #shot img{width:100%;border-radius:12px}
 </style>
 <div class="actions">
  <button class="btn primary" id="draw">Shuffle and draw</button>
  <button class="btn" id="save" hidden>Save as an image</button>
+ <button class="btn share" id="share" hidden>Share my card ↗</button>
 </div>
 <div id="shot"><p class="sub" style="text-align:center">Press and hold the image to save it.</p><img alt="Your card"></div>
+
+<section class="sharebox" id="sharebox" hidden aria-label="Share your card">
+ <h2>Share your card</h2>
+ <p class="sub">Make a story-sized image or a short video of today's card, then post it anywhere. It carries a code so your friends can pull their own.</p>
+ <div class="srow"><button class="btn primary" id="shareImg">Share as an image</button><button class="btn" id="shareVid">Make an 8-second video</button></div>
+ <p class="note" id="shareNote" aria-live="polite"></p>
+ <div id="sharePrev"></div>
+ <a class="btn" id="shareDl" hidden>Download</a>
+ <div class="srow small"><button class="btn" id="shPin">Pinterest</button><button class="btn" id="shFb">Facebook</button><button class="btn" id="shX">X</button><button class="btn" id="shSms">Text a friend</button><button class="btn" id="shCopy">Copy link</button><button class="btn" id="shSite">Share the whole site</button></div>
+</section>
 
 <section class="reflect" id="reflect" hidden>
  <h2>Sit with it</h2>
@@ -131,7 +153,7 @@ function layout(){
   const t=$('#table'); const labels=mode==='three'?['What was','What is','What wants to grow']:[mode==='daily'?'Card of the day, '+today():''];
   t.className='table'+(mode==='three'?' three':''); t.style.setProperty('--n',drawn.length);
   t.innerHTML=drawn.map((i,k)=>cardHTML(i,labels[k])).join('')+`<p class="hint" style="grid-column:1/-1">Tap ${drawn.length>1?'each card':'the card'} to turn it over.</p>`;
-  $('#reflect').hidden=true; $('#save').hidden=true; $('#shot').style.display='none';
+  $('#reflect').hidden=true; $('#save').hidden=true; $('#share').hidden=true; $('#sharebox').hidden=true; $('#sharePrev').innerHTML=''; $('#shareDl').hidden=true; $('#shot').style.display='none';
   t.querySelectorAll('.card').forEach(b=>b.addEventListener('click',()=>{b.classList.add('up');reveal()}));
 }
 function reveal(){
@@ -139,7 +161,7 @@ function reveal(){
   $('#ask').innerHTML=drawn.map((i,k)=>(drawn.length>1?'<span style="color:var(--mute);font-style:normal;font-size:15px">'+['What was','What is','What wants to grow'][k]+':</span> ':'')+esc(C[i].ask)).join('<br>');
   const key='j:'+today()+':'+drawn.join('-'); $('#journal').value=store.get(key,{t:''}).t||''; $('#journal').dataset.key=key;
   $('#saved').textContent=$('#journal').value?'Saved earlier today':'Not saved yet';
-  $('#reflect').hidden=false; $('#save').hidden=false;
+  $('#reflect').hidden=false; $('#save').hidden=false; $('#share').hidden=false;
 }
 function draw(){
   if(mode==='daily'){let t=store.get('fs-oracle-today',null);if(!t||t.d!==today()||!(t.i<C.length)){t={d:today(),i:bagNext()};store.set('fs-oracle-today',t)}drawn=[t.i]} else drawn=pick(mode==='three'?3:1);
@@ -169,6 +191,73 @@ $('#save').addEventListener('click',async()=>{
   try{ if(dl){await dl.save({filename:'feral-scripture-card.png',data:blob});return} }catch(e){}
   $('#shot img').src=URL.createObjectURL(blob);$('#shot').style.display='block';$('#shot').scrollIntoView({behavior:'smooth',block:'center'});
 });
+// ---- share your card: story image, 8-second video, links ----
+const SHARE_URL='https://feralscripture.github.io/Feral-Scripture/oracle.html?ref=share';
+let qrCanvas=null;
+function loadQR(){return new Promise(res=>{if(qrCanvas)return res(qrCanvas);const go=()=>{try{const d=document.createElement('div');d.style.cssText='position:absolute;left:-9999px';document.body.appendChild(d);new QRCode(d,{text:SHARE_URL,width:300,height:300,colorDark:'#0f1412',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});setTimeout(()=>{qrCanvas=d.querySelector('canvas');res(qrCanvas)},60)}catch(e){res(null)}};
+  if(window.QRCode)return go();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=go;s.onerror=()=>res(null);document.head.appendChild(s)})}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function wrap(g,text,maxW){const words=text.split(' ');const out=[];let line='';for(const w of words){const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+async function cardFace(i,w,h){ // returns a canvas with one card face
+  const c=C[i],cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');
+  rr(g,0,0,w,h,w*.045);g.save();g.clip();g.fillStyle='#f4efe4';g.fillRect(0,0,w,h);
+  let im;try{im=await loadImg('studio/full/'+c.photo+'.jpg')}catch(e){im=await loadImg(IM(c.photo))}const ph=h*.56,r=Math.max(w/im.width,ph/im.height),sw=w/r,sh=ph/r;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,w,ph);
+  let fs=w*.07;const maxW=w*.84;g.textAlign='center';g.fillStyle='#1f1d1a';
+  while(fs>w*.035){g.font=`italic 500 ${fs}px "Cormorant Garamond", Georgia, serif`;if(c.lines.every(l=>g.measureText(l).width<=maxW)&&c.lines.length*fs*1.3<h*.3)break;fs-=1}
+  const lh=fs*1.3;let y=ph+(h-ph-h*.07-c.lines.length*lh)/2+fs;for(const l of c.lines){g.fillText(l,w/2,y);y+=lh}
+  g.font=`600 ${w*.028}px Karla, sans-serif`;g.fillStyle='#6f675c';g.fillText(('from “'+c.title+'”').toUpperCase(),w/2,h-h*.035);g.restore();
+  g.strokeStyle='rgba(159,176,138,.9)';g.lineWidth=w*.008;rr(g,w*.004,w*.004,w-w*.008,h-w*.008,w*.045);g.stroke();return cv}
+function backFace(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');rr(g,0,0,w,h,w*.045);g.fillStyle='#161d1a';g.fill();
+  g.strokeStyle='#9fb08a';g.lineWidth=w*.006;rr(g,w*.05,w*.05,w*.9,h-w*.1,w*.03);g.stroke();g.beginPath();g.moveTo(w/2,h*.18);g.lineTo(w/2,h*.8);g.stroke();
+  for(let k=0;k<9;k++){const y=h*.24+k*h*.06,l=w*(.16-k*.013);g.beginPath();g.moveTo(w/2,y);g.quadraticCurveTo(w/2+l*.6,y-h*.03,w/2+l,y-h*.06);g.moveTo(w/2,y);g.quadraticCurveTo(w/2-l*.6,y-h*.03,w/2-l,y-h*.06);g.stroke()}
+  g.fillStyle='#9fb08a';g.font=`600 ${w*.05}px "Cormorant Garamond", serif`;g.textAlign='center';g.fillText('FERAL SCRIPTURE',w/2,h*.9);return cv}
+function bgPaint(g,W,H,t){const gr=g.createRadialGradient(W/2,H*.38,W*.1,W/2,H*.45,H*.75);gr.addColorStop(0,'#1d2a24');gr.addColorStop(1,'#0b0f0d');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  for(let k=0;k<90;k++){const x=(k*997%W),y=((k*613+t*18*(1+k%3))%H),a=.25+.35*Math.abs(Math.sin(k+t*.8));g.globalAlpha=a;g.fillStyle='#efe8da';g.beginPath();g.arc(x,y,1+(k%3)*.7,0,7);g.fill()}g.globalAlpha=1}
+async function storyImage(){
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');bgPaint(g,W,H,0);
+  try{await document.fonts.load('italic 500 52px "Cormorant Garamond"')}catch(e){}
+  g.textAlign='center';g.fillStyle='#9fb08a';g.font='700 30px Karla, sans-serif';g.fillText((drawn.length>1?'MY THREE CARDS':'MY CARD TODAY')+'  ·  FERAL SCRIPTURE ORACLE',W/2,150);
+  if(drawn.length===1){const f=await cardFace(drawn[0],760,1100);g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=60;g.shadowOffsetY=24;g.drawImage(f,(W-760)/2,210);g.restore()}
+  else{for(let k=0;k<drawn.length;k++){const f=await cardFace(drawn[k],330,480);g.save();g.translate(W/2+(k-1)*345,560);g.rotate((k-1)*.06);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=40;g.drawImage(f,-165,-240);g.restore()}
+    g.fillStyle='#a9a596';g.font='italic 500 34px "Cormorant Garamond", serif';['What was','What is','What wants to grow'].forEach((l,k)=>g.fillText(l,W/2+(k-1)*345,840))}
+  const ask=drawn.length===1?C[drawn[0]].ask:C[drawn[1]].ask;g.fillStyle='#efe8da';g.font='italic 500 46px "Cormorant Garamond", serif';
+  let y=drawn.length===1?1395:960;for(const l of wrap(g,'“'+ask+'”',880)){g.fillText(l,W/2,y);y+=58}
+  const q=await loadQR(),qs=230,qy=H-qs-110;if(q){g.fillStyle='#fff';rr(g,120,qy-20,qs+40,qs+40,22);g.fill();g.drawImage(q,140,qy,qs,qs)}
+  g.textAlign='left';g.fillStyle='#efe8da';g.font='700 58px Karla, sans-serif';g.fillText('Pull yours free',430,qy+80);
+  g.fillStyle='#9fb08a';g.font='500 34px Karla, sans-serif';g.fillText('no sign-up · a new card every day',430,qy+135);
+  g.fillStyle='#a9a596';g.font='500 30px Karla, sans-serif';g.fillText('feralscripture.github.io',430,qy+190);return cv}
+async function storyVideo(onProgress){
+  const W=720,H=1280,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];const type=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!type)throw new Error('no recorder');
+  const i=drawn[drawn.length===3?1:0],c=C[i],cw=480,ch=694,front=await cardFace(i,cw,ch),back=backFace(cw,ch),q=await loadQR();
+  try{await document.fonts.load('italic 500 40px "Cormorant Garamond"')}catch(e){}
+  const stream=cv.captureStream(30),rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5e6}),chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  const done=new Promise(r=>rec.onstop=r);rec.start(200);const T=8.5,t0=performance.now();
+  await new Promise(res=>{function frame(){const t=(performance.now()-t0)/1000;bgPaint(g,W,H,t);g.textAlign='center';
+    g.globalAlpha=Math.min(1,t/.6);g.fillStyle='#9fb08a';g.font='700 22px Karla, sans-serif';g.fillText('MY CARD TODAY  ·  FERAL SCRIPTURE',W/2,90);g.globalAlpha=1;
+    const fl=Math.min(1,Math.max(0,(t-1)/0.9)),sx=Math.abs(Math.cos(fl*Math.PI)),face=fl<.5?back:front,up=t>5.2?Math.min(1,(t-5.2)/.8):0;
+    const y=140-up*40,sc=1-up*.12;g.save();g.translate(W/2,y+ch*sc/2);g.scale(sx*sc,sc);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=40;g.drawImage(face,-cw/2,-ch/2);g.restore();
+    if(fl>=1&&t<5.2){const L=c.lines;g.fillStyle='#efe8da';g.font='italic 500 34px "Cormorant Garamond", serif';L.forEach((l,k)=>{const a=Math.min(1,Math.max(0,(t-2.1-k*.7)/.5));g.globalAlpha=a;g.fillText(l,W/2,890+k*46)});g.globalAlpha=1}
+    if(up>0){g.globalAlpha=up;g.fillStyle='#efe8da';g.font='italic 500 32px "Cormorant Garamond", serif';let yy=800;for(const l of wrap(g,'“'+c.ask+'”',600)){g.fillText(l,W/2,yy);yy+=42}
+      const qs=150,qx=W/2-qs/2,qy=H-qs-150;if(q){g.fillStyle='#fff';rr(g,qx-14,qy-14,qs+28,qs+28,16);g.fill();g.drawImage(q,qx,qy,qs,qs)}
+      g.fillStyle='#efe8da';g.font='700 34px Karla, sans-serif';g.fillText('Pull yours free',W/2,H-90);g.fillStyle='#a9a596';g.font='500 22px Karla, sans-serif';g.fillText('feralscripture.github.io',W/2,H-56);g.globalAlpha=1}
+    onProgress&&onProgress(Math.min(1,t/T));if(t<T)requestAnimationFrame(frame);else res()}requestAnimationFrame(frame)});
+  rec.stop();await done;return new Blob(chunks,{type:type.split(';')[0]})}
+const shareText=()=>`I pulled “${C[drawn[0]].title}” from the Feral Scripture Oracle. Pull yours free:`;
+function shareFile(blob,name){const f=new File([blob],name,{type:blob.type});return navigator.canShare&&navigator.canShare({files:[f]})?f:null}
+async function nativeShare(blob,name){const f=shareFile(blob,name);if(f){try{await navigator.share({files:[f],text:shareText()+' '+SHARE_URL});return true}catch(e){if(e.name==='AbortError')return true}}return false}
+function showPreview(blob,isVideo){const box=$('#sharePrev');box.innerHTML='';const u=URL.createObjectURL(blob);const el=document.createElement(isVideo?'video':'img');el.src=u;if(isVideo){el.controls=true;el.loop=true;el.muted=true;el.playsInline=true;el.autoplay=true}else el.alt='Your card, ready to share';box.appendChild(el);
+  const a=$('#shareDl');a.href=u;a.download=isVideo?('feral-scripture-card.'+(blob.type.includes('mp4')?'mp4':'webm')):'feral-scripture-card.png';a.hidden=false;a.textContent=isVideo?'Download the video':'Download the image'}
+$('#share').addEventListener('click',()=>{$('#sharebox').hidden=false;$('#sharebox').scrollIntoView({behavior:'smooth',block:'center'})});
+$('#shareImg').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Making your image…';try{const cv=await storyImage();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));showPreview(blob,false);if(!(await nativeShare(blob,'feral-scripture-card.png')))$('#shareNote').textContent='Saved below. Post it to your story, or use the buttons.'}catch(err){$('#shareNote').textContent='Could not make the image on this browser.'}b.disabled=false;b.textContent='Share as an image'});
+$('#shareVid').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{const blob=await storyVideo(p=>b.textContent='Recording… '+Math.round(p*100)+'%');showPreview(blob,true);if(!(await nativeShare(blob,$('#shareDl').download)))$('#shareNote').textContent='Your video is ready below. Download it and post it to TikTok, Reels or Stories.'}catch(err){$('#shareNote').textContent='This browser cannot record video. Try “Share as an image”.'}b.disabled=false;b.textContent='Make an 8-second video'});
+const enc=encodeURIComponent;
+$('#shPin').addEventListener('click',()=>open('https://www.pinterest.com/pin/create/button/?url='+enc(SHARE_URL)+'&description='+enc(shareText()),'_blank','noopener'));
+$('#shFb').addEventListener('click',()=>open('https://www.facebook.com/sharer/sharer.php?u='+enc(SHARE_URL),'_blank','noopener'));
+$('#shX').addEventListener('click',()=>open('https://twitter.com/intent/tweet?text='+enc(shareText())+'&url='+enc(SHARE_URL),'_blank','noopener'));
+$('#shSms').addEventListener('click',()=>{location.href='sms:?&body='+enc(shareText()+' '+SHARE_URL)});
+$('#shCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(shareText()+' '+SHARE_URL);e.currentTarget.textContent='Copied ✓'}catch(err){prompt('Copy this link:',SHARE_URL)}});
+$('#shSite').addEventListener('click',async()=>{const u='https://feralscripture.github.io/Feral-Scripture/?ref=share',t='Poems, photographs, a free oracle and sound from the Gulf Coast: Feral Scripture';if(navigator.share){try{await navigator.share({title:'Feral Scripture',text:t,url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(u);$('#shareNote').textContent='Site link copied.'}catch(e){prompt('Copy this link:',u)}}});
 // stars
 const sky=$('#sky'),sg=sky.getContext('2d');let stars=[];
 function size(){sky.width=innerWidth*devicePixelRatio;sky.height=innerHeight*devicePixelRatio;stars=Array.from({length:140},()=>({x:Math.random()*sky.width,y:Math.random()*sky.height,r:Math.random()*1.4*devicePixelRatio+.2,p:Math.random()*6}))}
