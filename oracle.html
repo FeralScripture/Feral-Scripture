@@ -64,6 +64,11 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--moss);outlin
 .face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .back{background:radial-gradient(circle at 50% 42%,#2a3a31 0,#18211d 55%,#0d1210 100%);border:1px solid #3c4a42;display:grid;place-items:center}
 .back svg{width:62%;opacity:.9}
+.shufstage{position:fixed;z-index:40;pointer-events:none}
+.shufstage .sc{position:absolute;border-radius:14px;background:radial-gradient(circle at 50% 42%,#2a3a31 0,#18211d 55%,#0d1210 100%);border:1px solid #3c4a42;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.45);will-change:transform}
+.shufstage .sc svg{width:62%;opacity:.9}
+#draw:disabled{opacity:.6;cursor:wait}
+
 .front{transform:rotateY(180deg);background:var(--paper);color:#1f1d1a;display:flex;flex-direction:column}
 .front .ph{flex:0 0 52%;background:#222 center/cover no-repeat}
 .front .verse{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 18px 6px;font:italic 400 clamp(15px,2.2vw,20px)/1.35 'Cormorant Garamond',serif}
@@ -102,6 +107,64 @@ textarea{width:100%;min-height:140px;border-radius:12px;border:1px solid color-m
 .hist img{width:54px;height:54px;object-fit:cover;border-radius:8px}
 .hist small{color:var(--mute)}
 .empty{color:var(--mute);font-size:14px}
+/* ===== The Reliquary: past draws, sealed and locked away (site palette: night, gold, lavender, wax-seal magenta) ===== */
+.vault{--vg:#ffd23f;--vl:#a98bff;--vt:#3de0b0;margin:40px auto 0;max-width:760px;text-align:center}
+.vault-head h3{font:900 28px 'Playfair Display','Cormorant Garamond',serif;margin:0;color:var(--vg);text-shadow:0 0 20px rgba(255,210,63,.35)}
+.vault-head p{margin:2px 0 14px;color:#a9b4c2;font:italic 400 18px 'Cormorant Garamond',serif}
+.chest{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;padding:56px 30px 10px;cursor:pointer;color:inherit;font:inherit}
+.chest:focus-visible{outline:2px solid var(--vg);outline-offset:6px;border-radius:16px}
+.box{position:relative;display:block;width:230px;height:140px;perspective:700px}
+.box .body{position:absolute;left:0;right:0;bottom:0;height:104px;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,#1d2638,#0e131c);border:2px solid rgba(255,210,63,.75);box-shadow:inset 0 0 30px rgba(169,139,255,.25),0 16px 40px rgba(0,0,0,.55),0 0 34px rgba(169,139,255,.18)}
+.box .body::before{content:"";position:absolute;inset:12px 14px;border:1px dashed rgba(255,210,63,.3);border-radius:4px 4px 10px 10px}
+.box .lid{position:absolute;left:-6px;right:-6px;top:0;height:40px;border-radius:22px 22px 4px 4px;background:linear-gradient(180deg,#2a2148,#141a2a);border:2px solid rgba(255,210,63,.85);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.5,-0.2,.3,1.3);z-index:3;box-shadow:0 -6px 22px rgba(169,139,255,.25)}
+.box .lid::after{content:"";position:absolute;left:50%;top:7px;width:60%;height:3px;margin-left:-30%;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,210,63,.7),transparent)}
+.box .lock{position:absolute;left:50%;top:22px;width:50px;height:50px;margin-left:-25px;border-radius:50%;display:grid;place-items:center;color:#ffd23f;z-index:4;background:radial-gradient(circle at 35% 30%,#ff7ac0,#c2257a 45%,#6b1a74 80%);box-shadow:0 3px 0 #4a0f52,0 8px 20px rgba(255,79,163,.5),inset 0 -4px 8px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .35s}
+.box .lock svg{width:60%;height:60%;animation:vstar 30s linear infinite}
+@keyframes vstar{to{transform:rotate(360deg)}}
+.peek{position:absolute;left:50%;top:18px;width:0;height:0;z-index:1}
+.peek img{position:absolute;width:62px;aspect-ratio:3/5;object-fit:cover;border-radius:6px;border:1px solid rgba(255,210,63,.5);left:-31px;top:0;transform:translateX(var(--x)) rotate(var(--r));box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.chest:hover .peek img{transform:translateX(var(--x)) translateY(-14px) rotate(var(--r))}
+.clabel b{display:block;font:700 14px 'Space Mono',monospace;letter-spacing:.06em;color:var(--vg)}
+.clabel em{display:block;font:italic 400 16px 'Cormorant Garamond',serif;color:#a9b4c2}
+.chest{animation:vbreathe 5s ease-in-out infinite}
+@keyframes vbreathe{0%,100%{filter:drop-shadow(0 0 0 rgba(169,139,255,0))}50%{filter:drop-shadow(0 0 14px rgba(169,139,255,.45))}}
+.chest.open .lid{transform:rotateX(64deg) translateY(-6px)}
+.chest.open .body{box-shadow:inset 0 18px 40px rgba(255,210,63,.35),inset 0 0 30px rgba(169,139,255,.3),0 16px 40px rgba(0,0,0,.55),0 -10px 50px rgba(255,210,63,.35)}
+.chest.open .lock{transform:translateY(-26px) scale(.2);opacity:0}
+.chest.open .peek img{transform:translateX(calc(var(--x)*2.4)) translateY(-70px) rotate(calc(var(--r)*2));opacity:0;transition:transform .7s ease,opacity .7s .3s}
+.chest.pulse{animation:vpulse 1.2s ease 2}
+@keyframes vpulse{50%{filter:drop-shadow(0 0 26px rgba(255,210,63,.9))}}
+.vault-open{margin-top:10px;text-align:left}
+.vault-open ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ve{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(29,38,56,.92),rgba(14,19,28,.92));border:1px solid rgba(255,210,63,.28);box-shadow:inset 0 0 22px rgba(169,139,255,.08);opacity:0;transform:translateY(-30px) scale(.94);animation:veIn .6s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:var(--d)}
+@keyframes veIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ve{opacity:1;transform:none}}
+.vfan{position:relative;height:100px}
+.vfan img{position:absolute;left:50%;top:0;width:58px;aspect-ratio:3/5;object-fit:cover;border-radius:6px;border:1px solid rgba(255,210,63,.45);margin-left:-29px;transform:translateX(var(--x)) rotate(var(--r));box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.vtx strong{display:block;font:600 20px/1.2 'Cormorant Garamond',serif;color:#eef3f6}
+.vtx small{display:block;font:700 12px 'Space Mono',monospace;letter-spacing:.06em;color:var(--vt);margin-top:3px}
+.vtx p{margin:6px 0 0;font:italic 400 16px/1.4 'Cormorant Garamond',serif;color:#cfc6e8}
+.vclose{margin:16px auto 0;display:block;font:700 13px 'Space Mono',monospace;border-radius:999px;padding:10px 18px;border:1.5px solid rgba(255,210,63,.7);background:transparent;color:#ffd23f;cursor:pointer}
+/* keep ceremony */
+.keep-ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,8,12,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .45s;cursor:pointer}
+.keep-ov[hidden]{display:none}
+.keep-ov.on{opacity:1}
+.keep-stage{position:relative;width:min(92vw,560px);height:min(86vh,560px)}
+.kfan{position:absolute;left:50%;top:6%;width:0;height:0}
+.kfan .kc{position:absolute;width:min(150px,27vw);aspect-ratio:3/5;left:calc(min(150px,27vw) / -2);top:0;border-radius:10px;overflow:hidden;border:1.5px solid rgba(255,210,63,.75);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 30px rgba(255,210,63,.25)}
+.kfan .kc img{width:100%;height:100%;object-fit:cover;display:block}
+.chest.mini{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);padding:0;animation:none;cursor:default}
+.chest.mini .lid{transform:rotateX(64deg) translateY(-6px)}
+.chest.mini:not(.shut) .body{box-shadow:inset 0 18px 40px rgba(255,210,63,.35),0 -10px 50px rgba(255,210,63,.35)}
+.chest.mini .lock{opacity:0;transform:translateY(-120px) scale(2.2) rotate(-30deg)}
+.chest.mini.shut .lid{transform:none}
+.chest.mini.locked .lock{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.chest.mini.thud{animation:kthud .35s ease}
+@keyframes kthud{0%,100%{transform:translateX(-50%)}35%{transform:translateX(-50%) translateY(5px)}65%{transform:translateX(-50%) translateY(-2px)}}
+.kmsg{position:absolute;left:0;right:0;bottom:0;text-align:center;margin:0;font:700 13px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f;opacity:0;transition:opacity .6s}
+.kmsg small{display:block;margin-top:6px;font:italic 400 17px 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:#a9b4c2}
+.kmsg.on{opacity:1}
+
 footer{margin-top:40px;text-align:center;color:var(--mute);font-size:13px}
 footer a{color:var(--moss)}
 #shot{display:none;margin:18px auto 0;max-width:360px}
@@ -144,7 +207,17 @@ footer a{color:var(--moss)}
  <div class="row"><span id="saved">Not saved yet</span><button class="btn" id="keep">Keep this entry</button></div>
 </section>
 
-<section class="hist"><h3>Your past draws</h3><ol id="hist"></ol><p class="empty" id="noHist">Cards you keep will appear here.</p></section>
+<section class="vault" id="vault" aria-labelledby="vaultH">
+ <div class="vault-head"><h3 id="vaultH">The Reliquary</h3><p>your past draws, locked away on this device</p></div>
+ <button class="chest" id="chest" type="button" aria-expanded="false" aria-controls="vaultOpen">
+  <span class="peek" id="peek" aria-hidden="true"></span>
+  <span class="box" aria-hidden="true"><span class="lid"></span><span class="body"></span><span class="lock"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 6"/><path d="M50 12 L55 45 L88 50 L55 55 L50 88 L45 55 L12 50 L45 45 Z"/><circle cx="50" cy="50" r="9" fill="#6b1a74"/></svg></span></span>
+  <span class="clabel"><b id="vCount">Nothing kept yet</b><em id="vHint">Keep an entry and it locks away here</em></span>
+ </button>
+ <div class="vault-open" id="vaultOpen" hidden><ol id="hist"></ol><button class="vclose" id="vClose" type="button">✦ Close the Reliquary</button></div>
+ <p class="empty" id="noHist" hidden>Cards you keep will appear here.</p>
+</section>
+<div class="keep-ov" id="keepOv" hidden role="status" aria-live="polite"><div class="keep-stage" id="keepStage"><div class="kfan" id="kfan"></div><div class="chest mini" id="kChest" aria-hidden="true"><span class="box"><span class="lid"></span><span class="body"></span><span class="lock"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 6"/><path d="M50 12 L55 45 L88 50 L55 55 L50 88 L45 55 L12 50 L45 45 Z"/><circle cx="50" cy="50" r="9" fill="#6b1a74"/></svg></span></span></div><p class="kmsg" id="kMsg">Locked away in your Reliquary<small id="kSub"></small></p></div></div>
 
 <footer>Poems and photographs © Feral Scripture. The printed deck and the full poetry collection are available in the Feral Scripture shop.</footer>
 </main>
@@ -186,10 +259,115 @@ function draw(){
   if(mode==='daily'){let t=store.get('fs-oracle-today2',null);if(!t||t.d!==today()||!(t.i<DECK.length)){t={d:today(),i:bagNext()};store.set('fs-oracle-today2',t)}drawn=[t.i]} else drawn=pick(mode==='three'?3:1);
   layout();
 }
-document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));mode=b.dataset.mode;$('#draw').textContent=mode==='daily'?'Show today’s card':'Shuffle and draw';draw()}));
-$('#draw').addEventListener('click',()=>{const t=$('#table');t.style.transition='opacity .25s';t.style.opacity=0;setTimeout(()=>{draw();t.style.opacity=1},250)});
-let jT=null;$('#journal').addEventListener('input',()=>{clearTimeout(jT);jT=setTimeout(()=>{if($('#journal').value.trim())$('#keep').click()},900)}); $('#keep').addEventListener('click',()=>{const k=$('#journal').dataset.key;store.set(k,{t:$('#journal').value});const h=store.get('hist',[]).filter(x=>x.k!==k);h.unshift({k,v:2,d:today(),i:drawn,t:$('#journal').value.slice(0,140)});store.set('hist',h.slice(0,60));$('#saved').textContent='Kept on this device';hist()});
-function hist(){const h=store.get('hist',[]);$('#noHist').hidden=h.length>0;$('#hist').innerHTML=h.map(x=>{const v2=x.v===2,src=v2?DIMG(x.i[0]):IM((C[x.i[0]]||C[0]).photo),ttl=x.i.map(i=>v2?DECK[i].t:(C[i]||C[0]).title).join(' · ');return `<li><img src="${src}" alt=""><div><strong>${esc(ttl)}</strong><br><small>${esc(x.d)}${x.t?' — '+esc(x.t):''}</small></div></li>`}).join('')}
+document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>{if(shuffling)return;document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));mode=b.dataset.mode;$('#draw').textContent=mode==='daily'?'Show today’s card':'Shuffle and draw';shuffleAndDeal(mode!=='daily')}));
+
+/* ===== a real shuffle: the whole deck is re-randomized (crypto-grade Fisher–Yates), and you watch it happen ===== */
+function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+function freshShuffle(){const b=[...DECK.keys()];for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]]}store.set('fs-oracle-bag2',b)}
+let shuffling=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function shuffleAndDeal(reshuffle){
+  if(shuffling)return;shuffling=true;const btn=$('#draw');btn.disabled=true;
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t0=$('#table').getBoundingClientRect();if(!RM&&(t0.top<0||t0.top>innerHeight*0.55)){window.scrollBy({top:t0.top-90,behavior:'smooth'});await sleep(450)}
+  const t=$('#table'),tr=t.getBoundingClientRect();
+  if(reshuffle)freshShuffle();
+  if(RM){t.style.transition='opacity .25s';t.style.opacity=0;await sleep(250);draw();t.style.opacity=1;btn.disabled=false;shuffling=false;return}
+  const old=t.querySelector('.card');const ow=old?old.getBoundingClientRect().width:0;
+  const w=Math.max(120,Math.min(ow||220,220,tr.width*.42)),h=w*5/3;
+  const stage=document.createElement('div');stage.className='shufstage';
+  const top=Math.max(tr.top,8);stage.style.cssText=`left:${tr.left}px;top:${top}px;width:${tr.width}px;height:${h+80}px`;
+  document.body.appendChild(stage);
+  const cx=(tr.width-w)/2,cy=30,N=16,cards=[];
+  for(let i=0;i<N;i++){const c=document.createElement('div');c.className='sc';c.style.cssText=`width:${w}px;height:${h}px;left:${cx}px;top:${cy}px;z-index:${i}`;c.innerHTML=backSVG;stage.appendChild(c);cards.push(c)}
+  // old spread fades away while the deck gathers
+  t.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'});
+  const pos=new Map(cards.map((c,i)=>[c,{x:0,y:-i*0.6,r:0}]));
+  const tf=p=>`translate(${p.x}px,${p.y}px) rotate(${p.r}deg)`;
+  await Promise.all(cards.map((c,i)=>c.animate([{opacity:0,transform:`translate(${(i%2?1:-1)*w*0.9}px,${-40-i*3}px) rotate(${(i%2?14:-14)}deg)`},{opacity:1,transform:tf(pos.get(c))}],{duration:420,delay:i*22,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).finished));
+  let order=cards.slice();
+  const setZ=()=>order.forEach((c,i)=>{c.style.zIndex=i;const p=pos.get(c);p.x=(rnd(5)-2)*0.8;p.y=-i*0.6;p.r=(rnd(7)-3)*0.6});
+  for(let pass=0;pass<3;pass++){
+    // split into two halves
+    const cut=Math.floor(N/2)+rnd(5)-2,A=order.slice(0,cut),B=order.slice(cut);
+    await Promise.all(order.map((c,i)=>{const L=i<cut,p=pos.get(c),k=L?i:i-cut;const to={x:(L?-1:1)*w*0.62,y:-k*0.7,r:L?-9:9};const a=c.animate([{transform:tf(p)},{transform:tf(to)}],{duration:260,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'});pos.set(c,to);return a.finished}));
+    // riffle: interleave the halves in a random-length cascade, bridging back to the middle
+    const merged=[];let a=0,b=0;while(a<A.length||b<B.length){const takeA=b>=B.length||(a<A.length&&rnd(2)===0);const run=1+rnd(2);for(let r=0;r<run;r++){if(takeA&&a<A.length)merged.push(A[a++]);else if(!takeA&&b<B.length)merged.push(B[b++])}}
+    order=merged;setZ();
+    await Promise.all(order.map((c,i)=>{const from=c.getAnimations().length?getComputedStyle(c).transform:'none';const p=pos.get(c);const an=c.animate([{transform:from},{transform:`translate(${p.x*0.5}px,${-26}px) rotate(0deg)`,offset:.55},{transform:tf(p)}],{duration:380,delay:i*24,easing:'ease-in-out',fill:'forwards'});return an.finished}));
+    // a quick cut on the middle pass
+    if(pass===1){const k=4+rnd(N-8),topPart=order.slice(k),bottom=order.slice(0,k);
+      await Promise.all(topPart.map(c=>{const p=pos.get(c),up={x:w*0.15,y:p.y-h*0.32,r:4};const an=c.animate([{transform:tf(p)},{transform:tf(up)}],{duration:200,fill:'forwards',easing:'ease-out'});pos.set(c,up);return an.finished}));
+      order=topPart.concat(bottom);setZ();
+      await Promise.all(order.map(c=>c.animate([{transform:getComputedStyle(c).transform},{transform:tf(pos.get(c))}],{duration:240,fill:'forwards',easing:'ease-in'}).finished));
+    }
+    await sleep(70);
+  }
+  // deal: lay the real spread out invisibly, then fly the top cards onto it
+  draw();t.getAnimations().forEach(a=>a.cancel());t.style.opacity=1;
+  const targets=[...t.querySelectorAll('.card')];
+  targets.forEach(el=>el.style.opacity=0);
+  const sr=stage.getBoundingClientRect();
+  const flights=targets.map((el,k)=>{const c=order[order.length-1-k];c.style.zIndex=100+k;const r=el.getBoundingClientRect();
+    const dx=r.left-sr.left-cx,dy=r.top-sr.top-cy,s=r.width/w;
+    const an=c.animate([{transform:getComputedStyle(c).transform,transformOrigin:'0 0'},{transform:`translate(${dx}px,${dy-30}px) rotate(${(k-1)*4}deg) scale(${s})`,transformOrigin:'0 0',offset:.6},{transform:`translate(${dx}px,${dy}px) scale(${s})`,transformOrigin:'0 0'}],{duration:620,delay:k*200,easing:'cubic-bezier(.25,.8,.25,1)',fill:'forwards'});
+    return an.finished.then(()=>{el.style.opacity=1;c.remove()})});
+  const rest=order.slice(0,order.length-targets.length);
+  rest.forEach((c,i)=>c.animate([{opacity:1},{opacity:0,transform:getComputedStyle(c).transform+' translateY(18px)'}],{duration:400,delay:targets.length*200+300,fill:'forwards'}));
+  await Promise.all(flights);await sleep(targets.length*0+450);
+  stage.remove();btn.disabled=false;shuffling=false;
+}
+$('#draw').addEventListener('click',()=>shuffleAndDeal(mode!=='daily'));
+let jT=null;$('#journal').addEventListener('input',()=>{clearTimeout(jT);jT=setTimeout(()=>{if($('#journal').value.trim())$('#keep').click()},900)}); $('#keep').addEventListener('click',e=>{const k=$('#journal').dataset.key;store.set(k,{t:$('#journal').value});const h=store.get('hist',[]).filter(x=>x.k!==k);h.unshift({k,v:2,d:today(),i:drawn,t:$('#journal').value.slice(0,140)});store.set('hist',h.slice(0,60));$('#saved').textContent='Kept on this device';hist();if(e.isTrusted)keepCeremony(drawn.slice())});
+function hsrc(x,i){return x.v===2?DIMG(i):IM((C[i]||C[0]).photo)}
+function fanHTML(x,spread){const n=Math.min(3,x.i.length);return x.i.slice(0,3).map((i,j)=>`<img src="${hsrc(x,i)}" alt="" style="--x:${(j-(n-1)/2)*spread}px;--r:${(j-(n-1)/2)*9}deg">`).join('')}
+function hist(){const h=store.get('hist',[]);
+  $('#vCount').textContent=h.length?`${h.length} draw${h.length>1?'s':''} kept`:'Nothing kept yet';
+  $('#vHint').textContent=h.length?($('#chest').classList.contains('open')?'Tap to close':'Tap to open your past draws'):'Keep an entry and it locks away here';
+  const top=h.slice(0,3).map(x=>x.i[0]);$('#peek').innerHTML=h.length?top.map((i,j)=>{const x=h[j];const n=top.length;return `<img src="${hsrc(x,i)}" alt="" style="--x:${(j-(n-1)/2)*30}px;--r:${(j-(n-1)/2)*10}deg">`}).join(''):'';
+  $('#hist').innerHTML=h.map((x,k)=>{const ttl=x.i.map(i=>x.v===2?DECK[i].t:(C[i]||C[0]).title).join(' · ');const dd=new Date(x.d+'T12:00:00');const ds=isNaN(dd)?x.d:dd.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+    return `<li class="ve" style="--d:${Math.min(k,12)*70}ms"><div class="vfan">${fanHTML(x,18)}</div><div class="vtx"><strong>${esc(ttl)}</strong><small>${esc(ds)}${x.i.length>1?' · '+x.i.length+' cards':''}</small>${x.t?`<p>“${esc(x.t)}${x.t.length>=140?'…':''}”</p>`:''}</div></li>`}).join('')}
+function toggleVault(force){const c=$('#chest'),o=$('#vaultOpen');const h=store.get('hist',[]);if(!h.length&&force!==false)return;
+  const open=force===undefined?!c.classList.contains('open'):force;
+  c.classList.toggle('open',open);c.setAttribute('aria-expanded',open);
+  if(open){hist();setTimeout(()=>{o.hidden=false},350)}else{o.hidden=true}
+  $('#vHint').textContent=h.length?(open?'Tap to close':'Tap to open your past draws'):'Keep an entry and it locks away here'}
+$('#chest').addEventListener('click',()=>toggleVault());
+$('#vClose').addEventListener('click',()=>{toggleVault(false);$('#vault').scrollIntoView({behavior:'smooth',block:'center'})});
+/* the keeping ceremony: your cards fan out, gather, drop into the Reliquary, the lid closes and the wax seal locks it */
+let keeping=false,keepSkip=null;
+function keepCeremony(ids){
+  if(keeping)return;keeping=true;
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ov=$('#keepOv'),fan=$('#kfan'),ch=$('#kChest'),msg=$('#kMsg');
+  const n=ids.length;fan.innerHTML=ids.map(i=>`<div class="kc"><img src="${DIMG(i)}" alt=""></div>`).join('');
+  $('#kSub').textContent=ids.map(i=>DECK[i].t).join(' · ')+' · '+new Date().toLocaleDateString(undefined,{month:'long',day:'numeric'});
+  ch.classList.remove('shut','locked','thud');msg.classList.remove('on');
+  ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'));
+  const cs=[...fan.children],T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
+  const stage=$('#keepStage').getBoundingClientRect(),cr=ch.getBoundingClientRect(),fr=fan.getBoundingClientRect();
+  const drop=cr.top+cr.height*0.45-fr.top-60;
+  const anims=[];
+  const gap=(cs[0]?cs[0].offsetWidth:150)*1.08;
+  if(!RM){cs.forEach((c,k)=>{const off=(k-(n-1)/2);
+    anims.push(c.animate([
+      {transform:'translateY(40px) scale(.7) rotate(0deg)',opacity:0,offset:0,easing:'cubic-bezier(.3,.8,.3,1)'},
+      {transform:`translateX(${off*gap}px) rotate(${off*8}deg)`,opacity:1,offset:.2,easing:'cubic-bezier(.3,.8,.3,1)'},
+      {transform:`translateX(${off*gap}px) rotate(${off*8}deg)`,opacity:1,offset:.46,easing:'cubic-bezier(.3,.8,.3,1)'},
+      {transform:`translateX(${off*6}px) rotate(${off*3}deg)`,opacity:1,offset:.6,easing:'cubic-bezier(.3,.8,.3,1)'},
+      {transform:`translateX(0) translateY(${drop}px) scale(.42) rotate(0deg)`,opacity:1,offset:.86,easing:'cubic-bezier(.3,.8,.3,1)'},
+      {transform:`translateX(0) translateY(${drop+30}px) scale(.38)`,opacity:0,offset:1}],
+      {duration:3800,delay:k*90,easing:'linear',fill:'forwards'}))})}
+  const tShut=RM?400:3600;
+  at(tShut,()=>ch.classList.add('shut'));
+  at(tShut+650,()=>{ch.classList.add('locked');at(260,()=>ch.classList.add('thud'))});
+  at(tShut+1100,()=>msg.classList.add('on'));
+  const finish=()=>{T.forEach(clearTimeout);anims.forEach(a=>a.cancel());ov.classList.remove('on');
+    setTimeout(()=>{ov.hidden=true;keeping=false;const v=$('#chest');toggleVault(false);v.classList.remove('pulse');void v.offsetWidth;v.classList.add('pulse');$('#vault').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},500)};
+  at(tShut+3200,finish);keepSkip=()=>{if(keeping)finish()};
+}
+$('#keepOv').addEventListener('click',()=>keepSkip&&keepSkip());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&keeping&&keepSkip)keepSkip()});
 // render card to image
 function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src})}
 async function renderPhoto(i){
