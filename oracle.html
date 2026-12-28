@@ -108,62 +108,72 @@ textarea{width:100%;min-height:140px;border-radius:12px;border:1px solid color-m
 .hist small{color:var(--mute)}
 .empty{color:var(--mute);font-size:14px}
 /* ===== The Reliquary: past draws, sealed and locked away (site palette: night, gold, lavender, wax-seal magenta) ===== */
-.vault{--vg:#ffd23f;--vl:#a98bff;--vt:#3de0b0;margin:40px auto 0;max-width:760px;text-align:center}
+.vault{--vg:#ffd23f;--vl:#a98bff;--vt:#3de0b0;--ease:cubic-bezier(.22,.7,.2,1);margin:40px auto 0;max-width:760px;text-align:center}
 .vault-head h3{font:900 28px 'Playfair Display','Cormorant Garamond',serif;margin:0;color:var(--vg);text-shadow:0 0 20px rgba(255,210,63,.35)}
 .vault-head p{margin:2px 0 14px;color:#a9b4c2;font:italic 400 18px 'Cormorant Garamond',serif}
-.chest{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;padding:56px 30px 10px;cursor:pointer;color:inherit;font:inherit}
+.chest{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:14px;background:none;border:0;padding:44px 30px 10px;cursor:pointer;color:inherit;font:inherit}
 .chest:focus-visible{outline:2px solid var(--vg);outline-offset:6px;border-radius:16px}
-.box{position:relative;display:block;width:230px;height:140px;perspective:700px}
-.box .body{position:absolute;left:0;right:0;bottom:0;height:104px;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,#1d2638,#0e131c);border:2px solid rgba(255,210,63,.75);box-shadow:inset 0 0 30px rgba(169,139,255,.25),0 16px 40px rgba(0,0,0,.55),0 0 34px rgba(169,139,255,.18)}
+.box{position:relative;display:block;width:230px;height:140px;perspective:800px}
+.box .body{position:absolute;left:0;right:0;bottom:0;height:104px;z-index:2;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,#1d2638,#0e131c);border:2px solid rgba(255,210,63,.75);box-shadow:inset 0 0 30px rgba(169,139,255,.22),0 16px 40px rgba(0,0,0,.55),0 0 30px rgba(169,139,255,.16);transition:box-shadow .5s var(--ease)}
 .box .body::before{content:"";position:absolute;inset:12px 14px;border:1px dashed rgba(255,210,63,.3);border-radius:4px 4px 10px 10px}
-.box .lid{position:absolute;left:-6px;right:-6px;top:0;height:40px;border-radius:22px 22px 4px 4px;background:linear-gradient(180deg,#2a2148,#141a2a);border:2px solid rgba(255,210,63,.85);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.5,-0.2,.3,1.3);z-index:3;box-shadow:0 -6px 22px rgba(169,139,255,.25)}
+.box .lid{position:absolute;left:-6px;right:-6px;top:0;height:40px;z-index:3;border-radius:22px 22px 4px 4px;background:linear-gradient(180deg,#2a2148,#141a2a);border:2px solid rgba(255,210,63,.85);transform-origin:50% 100%;transition:transform .5s var(--ease);box-shadow:0 -6px 22px rgba(169,139,255,.22)}
 .box .lid::after{content:"";position:absolute;left:50%;top:7px;width:60%;height:3px;margin-left:-30%;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,210,63,.7),transparent)}
-.box .lock{position:absolute;left:50%;top:22px;width:50px;height:50px;margin-left:-25px;border-radius:50%;display:grid;place-items:center;color:#ffd23f;z-index:4;background:radial-gradient(circle at 35% 30%,#ff7ac0,#c2257a 45%,#6b1a74 80%);box-shadow:0 3px 0 #4a0f52,0 8px 20px rgba(255,79,163,.5),inset 0 -4px 8px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .35s}
-.box .lock svg{width:60%;height:60%;animation:vstar 30s linear infinite}
-@keyframes vstar{to{transform:rotate(360deg)}}
-.peek{position:absolute;left:50%;top:18px;width:0;height:0;z-index:1}
-.peek img{position:absolute;width:62px;aspect-ratio:3/5;object-fit:cover;border-radius:6px;border:1px solid rgba(255,210,63,.5);left:-31px;top:0;transform:translateX(var(--x)) rotate(var(--r));box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.chest:hover .peek img{transform:translateX(var(--x)) translateY(-14px) rotate(var(--r))}
+.box .lock{position:absolute;left:50%;top:22px;width:50px;height:50px;margin-left:-25px;z-index:4;border-radius:50%;display:grid;place-items:center;color:#ffd23f;background:radial-gradient(circle at 35% 30%,#ff7ac0,#c2257a 45%,#6b1a74 80%);box-shadow:0 3px 0 #4a0f52,0 8px 20px rgba(255,79,163,.45),inset 0 -4px 8px rgba(0,0,0,.35);transition:transform .35s var(--ease),opacity .3s}
+.box .lock svg{width:60%;height:60%}
+/* stored cards: tucked upright inside the chest, only their top edges showing above the lid */
+.peek{position:absolute;left:50%;top:-22px;width:0;height:0;z-index:1}
+.peek img{position:absolute;width:56px;aspect-ratio:3/5;object-fit:cover;border-radius:5px;border:1px solid rgba(255,210,63,.55);left:-28px;top:0;transform:translateX(var(--x)) rotate(var(--r));box-shadow:0 -2px 10px rgba(0,0,0,.4);transition:transform .45s var(--ease),opacity .35s}
+.chest:hover .peek img{transform:translateX(var(--x)) translateY(-5px) rotate(var(--r))}
 .clabel b{display:block;font:700 14px 'Space Mono',monospace;letter-spacing:.06em;color:var(--vg)}
 .clabel em{display:block;font:italic 400 16px 'Cormorant Garamond',serif;color:#a9b4c2}
-.chest{animation:vbreathe 5s ease-in-out infinite}
-@keyframes vbreathe{0%,100%{filter:drop-shadow(0 0 0 rgba(169,139,255,0))}50%{filter:drop-shadow(0 0 14px rgba(169,139,255,.45))}}
 .chest.open .lid{transform:rotateX(64deg) translateY(-6px)}
-.chest.open .body{box-shadow:inset 0 18px 40px rgba(255,210,63,.35),inset 0 0 30px rgba(169,139,255,.3),0 16px 40px rgba(0,0,0,.55),0 -10px 50px rgba(255,210,63,.35)}
-.chest.open .lock{transform:translateY(-26px) scale(.2);opacity:0}
-.chest.open .peek img{transform:translateX(calc(var(--x)*2.4)) translateY(-70px) rotate(calc(var(--r)*2));opacity:0;transition:transform .7s ease,opacity .7s .3s}
-.chest.pulse{animation:vpulse 1.2s ease 2}
-@keyframes vpulse{50%{filter:drop-shadow(0 0 26px rgba(255,210,63,.9))}}
-.vault-open{margin-top:10px;text-align:left}
-.vault-open ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.ve{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(29,38,56,.92),rgba(14,19,28,.92));border:1px solid rgba(255,210,63,.28);box-shadow:inset 0 0 22px rgba(169,139,255,.08);opacity:0;transform:translateY(-30px) scale(.94);animation:veIn .6s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:var(--d)}
-@keyframes veIn{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.ve{opacity:1;transform:none}}
+.chest.open .lock{transform:translateY(-14px) scale(.6);opacity:0}
+.chest.open .body{box-shadow:inset 0 18px 40px rgba(255,210,63,.32),inset 0 0 30px rgba(169,139,255,.28),0 16px 40px rgba(0,0,0,.55),0 -10px 46px rgba(255,210,63,.3)}
+.chest.open .peek img{opacity:0;transition:opacity .2s}
+.chest.glow .body{box-shadow:inset 0 0 30px rgba(169,139,255,.22),0 16px 40px rgba(0,0,0,.55),0 0 40px rgba(255,210,63,.65)}
+/* the opened list unfolds smoothly out of the chest */
+.vault-open{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease);text-align:left}
+.vault-open.on{grid-template-rows:1fr}
+.vault-open[hidden]{display:none}
+.vo-in{overflow:hidden;min-height:0}
+.vault-open ol{list-style:none;padding:12px 0 0;margin:0;display:grid;gap:12px}
+.ve{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(29,38,56,.92),rgba(14,19,28,.92));border:1px solid rgba(255,210,63,.28);box-shadow:inset 0 0 22px rgba(169,139,255,.08);opacity:0;transform:translateY(-8px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:var(--d)}
+.vault-open.on .ve{opacity:1;transform:none}
 .vfan{position:relative;height:100px}
 .vfan img{position:absolute;left:50%;top:0;width:58px;aspect-ratio:3/5;object-fit:cover;border-radius:6px;border:1px solid rgba(255,210,63,.45);margin-left:-29px;transform:translateX(var(--x)) rotate(var(--r));box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.vfan img.landing{visibility:hidden}
 .vtx strong{display:block;font:600 20px/1.2 'Cormorant Garamond',serif;color:#eef3f6}
 .vtx small{display:block;font:700 12px 'Space Mono',monospace;letter-spacing:.06em;color:var(--vt);margin-top:3px}
 .vtx p{margin:6px 0 0;font:italic 400 16px/1.4 'Cormorant Garamond',serif;color:#cfc6e8}
-.vclose{margin:16px auto 0;display:block;font:700 13px 'Space Mono',monospace;border-radius:999px;padding:10px 18px;border:1.5px solid rgba(255,210,63,.7);background:transparent;color:#ffd23f;cursor:pointer}
-/* keep ceremony */
-.keep-ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,8,12,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .45s;cursor:pointer}
+.vclose{margin:16px auto 4px;display:block;font:700 13px 'Space Mono',monospace;border-radius:999px;padding:10px 18px;border:1.5px solid rgba(255,210,63,.7);background:transparent;color:#ffd23f;cursor:pointer}
+.flyer{position:fixed;z-index:30;object-fit:cover;border-radius:6px;border:1px solid rgba(255,210,63,.55);box-shadow:0 8px 20px rgba(0,0,0,.5);pointer-events:none;transform-origin:0 0}
+/* ===== keep ceremony: cards fan, stack, and file down into the chest behind its front panel ===== */
+.keep-ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,8,12,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .45s;cursor:pointer}
 .keep-ov[hidden]{display:none}
 .keep-ov.on{opacity:1}
-.keep-stage{position:relative;width:min(92vw,560px);height:min(86vh,560px)}
-.kfan{position:absolute;left:50%;top:6%;width:0;height:0}
-.kfan .kc{position:absolute;width:min(150px,27vw);aspect-ratio:3/5;left:calc(min(150px,27vw) / -2);top:0;border-radius:10px;overflow:hidden;border:1.5px solid rgba(255,210,63,.75);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 30px rgba(255,210,63,.25)}
+.keep-stage{--cw:300px;position:relative;width:min(92vw,560px);height:min(88vh,600px)}
+.kbody,.klid,.klock{position:absolute;left:50%}
+.kbody{width:var(--cw);height:150px;margin-left:calc(var(--cw)/-2);bottom:70px;z-index:3;border-radius:8px 8px 20px 20px;background:linear-gradient(180deg,#1d2638,#0e131c);border:2px solid rgba(255,210,63,.8);box-shadow:inset 0 18px 40px rgba(255,210,63,.3),inset 0 0 30px rgba(169,139,255,.25),0 18px 44px rgba(0,0,0,.6),0 -12px 50px rgba(255,210,63,.3);transition:box-shadow .5s}
+.kbody::before{content:"";position:absolute;inset:14px 18px;border:1px dashed rgba(255,210,63,.3);border-radius:5px 5px 12px 12px}
+.kbody.shut{box-shadow:inset 0 0 30px rgba(169,139,255,.25),0 18px 44px rgba(0,0,0,.6),0 0 40px rgba(169,139,255,.25)}
+.klid{width:calc(var(--cw) + 14px);height:52px;margin-left:calc((var(--cw) + 14px)/-2);bottom:218px;z-index:1;border-radius:28px 28px 5px 5px;background:linear-gradient(180deg,#2a2148,#141a2a);border:2px solid rgba(255,210,63,.9);transform-origin:50% 100%;transform:rotateX(64deg) translateY(-6px);transition:transform .5s cubic-bezier(.5,0,.3,1)}
+.keep-stage{perspective:900px}
+.klid::after{content:"";position:absolute;left:50%;top:9px;width:60%;height:3px;margin-left:-30%;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,210,63,.75),transparent)}
+.klid.shut{transform:none;z-index:4}
+.klock{width:64px;height:64px;margin-left:-32px;bottom:186px;z-index:6;border-radius:50%;display:grid;place-items:center;color:#ffd23f;background:radial-gradient(circle at 35% 30%,#ff7ac0,#c2257a 45%,#6b1a74 80%);box-shadow:0 4px 0 #4a0f52,0 10px 26px rgba(255,79,163,.5),inset 0 -5px 10px rgba(0,0,0,.35);opacity:0;transform:scale(1.8)}
+.klock svg{width:60%;height:60%}
+.klock.on{animation:kstamp .42s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes kstamp{0%{opacity:0;transform:scale(1.8)}70%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+.keep-stage.thud .kbody,.keep-stage.thud .klid{animation:kthud .3s ease}
+@keyframes kthud{40%{translate:0 4px}}
+.kfan{position:absolute;inset:0;z-index:2;pointer-events:none}
+.kfan .kc{position:absolute;left:50%;top:5%;width:min(150px,27vw);aspect-ratio:3/5;margin-left:calc(min(150px,27vw)/-2);border-radius:10px;overflow:hidden;border:1.5px solid rgba(255,210,63,.75);box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 26px rgba(255,210,63,.22);transform-origin:50% 0;will-change:transform}
 .kfan .kc img{width:100%;height:100%;object-fit:cover;display:block}
-.chest.mini{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);padding:0;animation:none;cursor:default}
-.chest.mini .lid{transform:rotateX(64deg) translateY(-6px)}
-.chest.mini:not(.shut) .body{box-shadow:inset 0 18px 40px rgba(255,210,63,.35),0 -10px 50px rgba(255,210,63,.35)}
-.chest.mini .lock{opacity:0;transform:translateY(-120px) scale(2.2) rotate(-30deg)}
-.chest.mini.shut .lid{transform:none}
-.chest.mini.locked .lock{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}
-.chest.mini.thud{animation:kthud .35s ease}
-@keyframes kthud{0%,100%{transform:translateX(-50%)}35%{transform:translateX(-50%) translateY(5px)}65%{transform:translateX(-50%) translateY(-2px)}}
 .kmsg{position:absolute;left:0;right:0;bottom:0;text-align:center;margin:0;font:700 13px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f;opacity:0;transition:opacity .6s}
 .kmsg small{display:block;margin-top:6px;font:italic 400 17px 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:#a9b4c2}
 .kmsg.on{opacity:1}
+@media (max-width:420px){.keep-stage{--cw:250px}}
+@media (prefers-reduced-motion:reduce){.ve{opacity:1;transform:none}.vault-open{transition:none}}
 
 footer{margin-top:40px;text-align:center;color:var(--mute);font-size:13px}
 footer a{color:var(--moss)}
@@ -210,14 +220,13 @@ footer a{color:var(--moss)}
 <section class="vault" id="vault" aria-labelledby="vaultH">
  <div class="vault-head"><h3 id="vaultH">The Reliquary</h3><p>your past draws, locked away on this device</p></div>
  <button class="chest" id="chest" type="button" aria-expanded="false" aria-controls="vaultOpen">
-  <span class="peek" id="peek" aria-hidden="true"></span>
-  <span class="box" aria-hidden="true"><span class="lid"></span><span class="body"></span><span class="lock"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 6"/><path d="M50 12 L55 45 L88 50 L55 55 L50 88 L45 55 L12 50 L45 45 Z"/><circle cx="50" cy="50" r="9" fill="#6b1a74"/></svg></span></span>
+  <span class="box" aria-hidden="true"><span class="peek" id="peek"></span><span class="body"></span><span class="lid"></span><span class="lock"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 6"/><path d="M50 12 L55 45 L88 50 L55 55 L50 88 L45 55 L12 50 L45 45 Z"/><circle cx="50" cy="50" r="9" fill="#6b1a74"/></svg></span></span>
   <span class="clabel"><b id="vCount">Nothing kept yet</b><em id="vHint">Keep an entry and it locks away here</em></span>
  </button>
- <div class="vault-open" id="vaultOpen" hidden><ol id="hist"></ol><button class="vclose" id="vClose" type="button">✦ Close the Reliquary</button></div>
+ <div class="vault-open" id="vaultOpen" hidden><div class="vo-in"><ol id="hist"></ol><button class="vclose" id="vClose" type="button">✦ Close the Reliquary</button></div></div>
  <p class="empty" id="noHist" hidden>Cards you keep will appear here.</p>
 </section>
-<div class="keep-ov" id="keepOv" hidden role="status" aria-live="polite"><div class="keep-stage" id="keepStage"><div class="kfan" id="kfan"></div><div class="chest mini" id="kChest" aria-hidden="true"><span class="box"><span class="lid"></span><span class="body"></span><span class="lock"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 6"/><path d="M50 12 L55 45 L88 50 L55 55 L50 88 L45 55 L12 50 L45 45 Z"/><circle cx="50" cy="50" r="9" fill="#6b1a74"/></svg></span></span></div><p class="kmsg" id="kMsg">Locked away in your Reliquary<small id="kSub"></small></p></div></div>
+<div class="keep-ov" id="keepOv" hidden role="status" aria-live="polite"><div class="keep-stage" id="keepStage"><div class="klid" id="kLid"></div><div class="kfan" id="kfan"></div><div class="kbody" id="kBody"></div><div class="klock" id="kLock"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 6"/><path d="M50 12 L55 45 L88 50 L55 55 L50 88 L45 55 L12 50 L45 45 Z"/><circle cx="50" cy="50" r="9" fill="#6b1a74"/></svg></div><p class="kmsg" id="kMsg">Locked away in your Reliquary<small id="kSub"></small></p></div></div>
 
 <footer>Poems and photographs © Feral Scripture. The printed deck and the full poetry collection are available in the Feral Scripture shop.</footer>
 </main>
@@ -320,51 +329,88 @@ async function shuffleAndDeal(reshuffle){
 $('#draw').addEventListener('click',()=>shuffleAndDeal(mode!=='daily'));
 let jT=null;$('#journal').addEventListener('input',()=>{clearTimeout(jT);jT=setTimeout(()=>{if($('#journal').value.trim())$('#keep').click()},900)}); $('#keep').addEventListener('click',e=>{const k=$('#journal').dataset.key;store.set(k,{t:$('#journal').value});const h=store.get('hist',[]).filter(x=>x.k!==k);h.unshift({k,v:2,d:today(),i:drawn,t:$('#journal').value.slice(0,140)});store.set('hist',h.slice(0,60));$('#saved').textContent='Kept on this device';hist();if(e.isTrusted)keepCeremony(drawn.slice())});
 function hsrc(x,i){return x.v===2?DIMG(i):IM((C[i]||C[0]).photo)}
-function fanHTML(x,spread){const n=Math.min(3,x.i.length);return x.i.slice(0,3).map((i,j)=>`<img src="${hsrc(x,i)}" alt="" style="--x:${(j-(n-1)/2)*spread}px;--r:${(j-(n-1)/2)*9}deg">`).join('')}
-function hist(){const h=store.get('hist',[]);
+function fanHTML(x,spread){const n=Math.min(3,x.i.length);return x.i.slice(0,3).map((i,j)=>`<img src="${hsrc(x,i)}" alt="" style="--x:${(j-(n-1)/2)*spread}px;--r:${(j-(n-1)/2)*7}deg">`).join('')}
+const VRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vsleep=ms=>new Promise(r=>setTimeout(r,ms));
+function hist(){const h=store.get('hist',[]);const isOpen=$('#chest').classList.contains('open');
   $('#vCount').textContent=h.length?`${h.length} draw${h.length>1?'s':''} kept`:'Nothing kept yet';
-  $('#vHint').textContent=h.length?($('#chest').classList.contains('open')?'Tap to close':'Tap to open your past draws'):'Keep an entry and it locks away here';
-  const top=h.slice(0,3).map(x=>x.i[0]);$('#peek').innerHTML=h.length?top.map((i,j)=>{const x=h[j];const n=top.length;return `<img src="${hsrc(x,i)}" alt="" style="--x:${(j-(n-1)/2)*30}px;--r:${(j-(n-1)/2)*10}deg">`}).join(''):'';
+  $('#vHint').textContent=h.length?(isOpen?'Tap to close':'Tap to open your past draws'):'Keep an entry and it locks away here';
+  const n=Math.min(3,h.length);$('#peek').innerHTML=h.slice(0,3).map((x,j)=>`<img src="${hsrc(x,x.i[0])}" alt="" data-k="${j}" style="--x:${(j-(n-1)/2)*24}px;--r:${(j-(n-1)/2)*4}deg">`).join('');
   $('#hist').innerHTML=h.map((x,k)=>{const ttl=x.i.map(i=>x.v===2?DECK[i].t:(C[i]||C[0]).title).join(' · ');const dd=new Date(x.d+'T12:00:00');const ds=isNaN(dd)?x.d:dd.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
-    return `<li class="ve" style="--d:${Math.min(k,12)*70}ms"><div class="vfan">${fanHTML(x,18)}</div><div class="vtx"><strong>${esc(ttl)}</strong><small>${esc(ds)}${x.i.length>1?' · '+x.i.length+' cards':''}</small>${x.t?`<p>“${esc(x.t)}${x.t.length>=140?'…':''}”</p>`:''}</div></li>`}).join('')}
-function toggleVault(force){const c=$('#chest'),o=$('#vaultOpen');const h=store.get('hist',[]);if(!h.length&&force!==false)return;
+    return `<li class="ve" style="--d:${120+Math.min(k,10)*45}ms"><div class="vfan">${fanHTML(x,18)}</div><div class="vtx"><strong>${esc(ttl)}</strong><small>${esc(ds)}${x.i.length>1?' · '+x.i.length+' cards':''}</small>${x.t?`<p>“${esc(x.t)}${x.t.length>=140?'…':''}”</p>`:''}</div></li>`}).join('')}
+/* open: seal lifts, lid swings back, and the stored cards travel out of the chest into their own rows as the list unfolds */
+let vbusy=false;
+async function toggleVault(force){
+  const c=$('#chest'),o=$('#vaultOpen'),h=store.get('hist',[]);
   const open=force===undefined?!c.classList.contains('open'):force;
-  c.classList.toggle('open',open);c.setAttribute('aria-expanded',open);
-  if(open){hist();setTimeout(()=>{o.hidden=false},350)}else{o.hidden=true}
-  $('#vHint').textContent=h.length?(open?'Tap to close':'Tap to open your past draws'):'Keep an entry and it locks away here'}
+  if(vbusy||(open&&!h.length)||open===c.classList.contains('open'))return;
+  vbusy=true;const RM=VRM();
+  if(open){
+    hist();
+    const peeks=[...$('#peek').querySelectorAll('img')].map(im=>({k:+im.dataset.k,r:im.getBoundingClientRect(),w:im.offsetWidth,h:im.offsetHeight,rot:parseFloat(getComputedStyle(im).getPropertyValue('--r'))||0,src:im.src}));
+    c.classList.add('open');c.setAttribute('aria-expanded','true');$('#vHint').textContent='Tap to close';
+    o.hidden=false;
+    const targets=peeks.map(p=>{const li=$('#hist').children[p.k];const im=li&&li.querySelector('.vfan img');if(im)im.classList.add('landing');return im});
+    void o.offsetWidth;o.classList.add('on');
+    if(!RM){
+      await vsleep(260);
+      const fl=peeks.map((p,i)=>{const t=targets[i];if(!t)return null;const tr=t.getBoundingClientRect();
+        if(tr.top>innerHeight-20){t.classList.remove('landing');return null}          // off-screen rows simply fade in with the list
+        const f=document.createElement('img');f.className='flyer';f.src=p.src;
+        const pcx=p.r.left+p.r.width/2,pcy=p.r.top+p.r.height/2;
+        f.style.cssText=`left:${pcx-p.w/2}px;top:${pcy-p.h/2}px;width:${p.w}px;height:${p.h}px;transform-origin:50% 50%;transform:rotate(${p.rot}deg)`;
+        document.body.appendChild(f);return {f,t,p,pcx,pcy}}).filter(Boolean);
+      await Promise.all(fl.map(({f,t,p,pcx,pcy},i)=>{
+        const tr=t.getBoundingClientRect(),tw=t.offsetWidth,trot=parseFloat(getComputedStyle(t).getPropertyValue('--r'))||0;
+        const dx=tr.left+tr.width/2-pcx,dy=tr.top+tr.height/2-pcy,s=tw/p.w;
+        const a=f.animate([{transform:`translate(0,0) scale(1) rotate(${p.rot}deg)`},{transform:`translate(${dx*0.45}px,${dy*0.45-28}px) scale(${(1+s)/2}) rotate(${(p.rot+trot)/2}deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(${s}) rotate(${trot}deg)`}],{duration:640,delay:i*80,easing:'cubic-bezier(.3,.7,.25,1)',fill:'forwards'});
+        return a.finished.then(()=>{t.classList.remove('landing');f.remove()})}));
+    }
+    targets.forEach(t=>t&&t.classList.remove('landing'));
+  }else{
+    o.classList.remove('on');
+    await vsleep(RM?0:420);
+    o.hidden=true;c.classList.remove('open');c.setAttribute('aria-expanded','false');
+    $('#vHint').textContent=h.length?'Tap to open your past draws':'Keep an entry and it locks away here';
+  }
+  vbusy=false;
+}
 $('#chest').addEventListener('click',()=>toggleVault());
-$('#vClose').addEventListener('click',()=>{toggleVault(false);$('#vault').scrollIntoView({behavior:'smooth',block:'center'})});
-/* the keeping ceremony: your cards fan out, gather, drop into the Reliquary, the lid closes and the wax seal locks it */
+$('#vClose').addEventListener('click',async()=>{await toggleVault(false);$('#vault').scrollIntoView({behavior:VRM()?'auto':'smooth',block:'center'})});
+/* the keeping ceremony: cards fan out, square into a neat stack, and file straight down into the open chest; the lid closes and the wax seal locks it */
 let keeping=false,keepSkip=null;
 function keepCeremony(ids){
   if(keeping)return;keeping=true;
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ov=$('#keepOv'),fan=$('#kfan'),ch=$('#kChest'),msg=$('#kMsg');
+  const RM=VRM(),ov=$('#keepOv'),st=$('#keepStage'),fan=$('#kfan'),lid=$('#kLid'),body=$('#kBody'),lock=$('#kLock'),msg=$('#kMsg');
   const n=ids.length;fan.innerHTML=ids.map(i=>`<div class="kc"><img src="${DIMG(i)}" alt=""></div>`).join('');
   $('#kSub').textContent=ids.map(i=>DECK[i].t).join(' · ')+' · '+new Date().toLocaleDateString(undefined,{month:'long',day:'numeric'});
-  ch.classList.remove('shut','locked','thud');msg.classList.remove('on');
+  lid.classList.remove('shut');body.classList.remove('shut');lock.classList.remove('on');msg.classList.remove('on');st.classList.remove('thud');
   ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('on'));
-  const cs=[...fan.children],T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
-  const stage=$('#keepStage').getBoundingClientRect(),cr=ch.getBoundingClientRect(),fr=fan.getBoundingClientRect();
-  const drop=cr.top+cr.height*0.45-fr.top-60;
-  const anims=[];
-  const gap=(cs[0]?cs[0].offsetWidth:150)*1.08;
-  if(!RM){cs.forEach((c,k)=>{const off=(k-(n-1)/2);
-    anims.push(c.animate([
-      {transform:'translateY(40px) scale(.7) rotate(0deg)',opacity:0,offset:0,easing:'cubic-bezier(.3,.8,.3,1)'},
-      {transform:`translateX(${off*gap}px) rotate(${off*8}deg)`,opacity:1,offset:.2,easing:'cubic-bezier(.3,.8,.3,1)'},
-      {transform:`translateX(${off*gap}px) rotate(${off*8}deg)`,opacity:1,offset:.46,easing:'cubic-bezier(.3,.8,.3,1)'},
-      {transform:`translateX(${off*6}px) rotate(${off*3}deg)`,opacity:1,offset:.6,easing:'cubic-bezier(.3,.8,.3,1)'},
-      {transform:`translateX(0) translateY(${drop}px) scale(.42) rotate(0deg)`,opacity:1,offset:.86,easing:'cubic-bezier(.3,.8,.3,1)'},
-      {transform:`translateX(0) translateY(${drop+30}px) scale(.38)`,opacity:0,offset:1}],
-      {duration:3800,delay:k*90,easing:'linear',fill:'forwards'}))})}
-  const tShut=RM?400:3600;
-  at(tShut,()=>ch.classList.add('shut'));
-  at(tShut+650,()=>{ch.classList.add('locked');at(260,()=>ch.classList.add('thud'))});
-  at(tShut+1100,()=>msg.classList.add('on'));
-  const finish=()=>{T.forEach(clearTimeout);anims.forEach(a=>a.cancel());ov.classList.remove('on');
-    setTimeout(()=>{ov.hidden=true;keeping=false;const v=$('#chest');toggleVault(false);v.classList.remove('pulse');void v.offsetWidth;v.classList.add('pulse');$('#vault').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},500)};
-  at(tShut+3200,finish);keepSkip=()=>{if(keeping)finish()};
+  const T=[],at=(ms,f)=>T.push(setTimeout(f,ms)),anims=[];
+  const cs=[...fan.children];
+  if(!RM&&cs.length){
+    const fr=st.getBoundingClientRect(),c0=cs[0].getBoundingClientRect(),br=body.getBoundingClientRect();
+    const cw=c0.width,ch=c0.height,gap=cw*1.08;
+    const s=Math.min((br.height-22)/ch,(br.width*.6)/cw);            // small enough to sit fully inside the chest
+    const stackY=(br.top-fr.top)-ch*s-26-(c0.top-fr.top);             // hover just above the opening
+    const inY=(br.bottom-fr.top)-ch*s-10-(c0.top-fr.top);             // resting inside, hidden behind the front panel
+    cs.forEach((c,k)=>{const off=k-(n-1)/2;
+      anims.push(c.animate([
+        {transform:'translate(0,60px) scale(.85) rotate(0)',opacity:0,easing:'cubic-bezier(.2,.8,.25,1)'},
+        {transform:`translate(${off*gap}px,0) scale(1) rotate(${off*7}deg)`,opacity:1,offset:.17},
+        {transform:`translate(${off*gap}px,0) scale(1) rotate(${off*7}deg)`,opacity:1,offset:.40,easing:'cubic-bezier(.45,0,.25,1)'},
+        {transform:`translate(0,${stackY - k*3}px) scale(${s}) rotate(0deg)`,opacity:1,offset:.60,easing:'cubic-bezier(.55,0,.75,.2)'},
+        {transform:`translate(0,${inY - k*3}px) scale(${s}) rotate(0deg)`,opacity:1,offset:.78},
+        {transform:`translate(0,${inY - k*3}px) scale(${s}) rotate(0deg)`,opacity:1}],
+        {duration:4000,delay:k*60,easing:'linear',fill:'forwards'}))});
+  }
+  const tShut=RM?300:3250;
+  at(tShut,()=>{lid.classList.add('shut');body.classList.add('shut')});
+  at(tShut+480,()=>{lock.classList.add('on');at(260,()=>st.classList.add('thud'))});
+  at(tShut+900,()=>msg.classList.add('on'));
+  const finish=()=>{T.forEach(clearTimeout);ov.classList.remove('on');
+    setTimeout(()=>{anims.forEach(a=>a.cancel());ov.hidden=true;keeping=false;toggleVault(false);hist();const v=$('#chest');v.classList.add('glow');setTimeout(()=>v.classList.remove('glow'),1600);$('#vault').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},480)};
+  at(tShut+2900,finish);keepSkip=()=>{if(keeping)finish()};
 }
 $('#keepOv').addEventListener('click',()=>keepSkip&&keepSkip());
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&keeping&&keepSkip)keepSkip()});
