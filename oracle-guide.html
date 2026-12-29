@@ -1,17 +1,18 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Feral Scripture Oracle · Guidebook</title><meta name="description" content="The free online guidebook for the 44-card Feral Scripture Oracle deck: every card's inner and outer message, shadow, gift, and three spreads.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&family=Karla:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0d14;--ink:#efe8da;--mute:#a9a596;--gold:#d8b46a;--line:#2a2c38}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,'Times New Roman',serif}
+:root{--bg:#0b0f14;--ink:#eef3f6;--mute:#a9b4c2;--gold:#ffd23f;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(60% 40% at 80% 0%,rgba(169,139,255,.14),transparent 70%),var(--bg);color:var(--ink);font:17px/1.65 Karla,system-ui,sans-serif}
 main{max-width:760px;margin:0 auto;padding:28px 18px 80px}
 header{text-align:center;padding:30px 0 10px}header img{width:120px;height:200px;border-radius:8px;box-shadow:0 6px 30px #0008}
-h1{font-weight:400;letter-spacing:.18em;margin:18px 0 4px;font-size:1.7em}.sub{color:var(--mute);font-style:italic;margin:0}
-h2{font-weight:400;letter-spacing:.14em;color:var(--gold);border-top:1px solid var(--line);padding-top:26px;margin-top:40px}
+h1{font:900 clamp(30px,5vw,44px)/1.1 'Playfair Display',Georgia,serif;letter-spacing:.02em;margin:18px 0 6px;color:var(--gold);text-shadow:0 0 22px rgba(255,210,63,.3)}.sub{color:var(--mute);font:italic 400 20px 'Cormorant Garamond',serif;margin:0}
+h2{font:700 30px/1.15 'Playfair Display',Georgia,serif;color:var(--gold);border-top:1px solid var(--line);padding-top:26px;margin-top:40px}
 .rd{color:var(--mute)}nav.idx{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85em;margin:20px 0}nav.idx a{color:var(--mute);text-decoration:none}nav.idx a:hover{color:var(--gold)}
 .card{display:grid;grid-template-columns:180px 1fr;gap:22px;padding:26px 0;border-bottom:1px solid var(--line)}
-.card img{width:180px;height:300px;border-radius:8px}.num{color:var(--gold);font-size:.8em;letter-spacing:.12em;margin:0}
-h3{font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin:4px 0 6px}.quote{font-style:italic;font-size:1.1em;margin:0 0 12px}
-.msgs p{margin:6px 0}.msgs b,dt{display:block;font:600 .72em/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.card img{width:180px;height:300px;border-radius:8px}.num{color:#3de0b0;font:700 12px 'Space Mono',monospace;letter-spacing:.08em;margin:0}
+h3{font:700 24px/1.2 'Playfair Display',Georgia,serif;margin:4px 0 6px}.quote{font:italic 500 1.3em/1.35 'Cormorant Garamond',serif;color:#f6ecd2;margin:0 0 12px}
+.msgs p{margin:6px 0}.msgs b,dt{display:block;font:700 .7em/1.4 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#a98bff}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.92em}dt{padding-top:4px}dd{margin:0}
 .sym b{color:var(--gold);font-weight:400}
 @media (max-width:560px){.card{grid-template-columns:1fr}.card img{margin:0 auto}}
@@ -24,8 +25,45 @@ footer{color:var(--mute);font-size:.85em;text-align:center;margin-top:50px}a{col
   gtag('js', new Date());
   gtag('config', 'G-XF3P44VN7E');
 </script>
-</head><body><main>
-<header><img src="oracle-cards/back.jpg" alt="Feral Scripture Oracle card back"><h1>FERAL SCRIPTURE ORACLE</h1><p class="sub">A Mystic Deck for the Perpetually Rewilding · 44 cards · Guidebook</p></header>
+
+<style id="fsg-css">
+/* shared across pages: top bar, footer, button fonts */
+button{font-family:inherit}
+.fsg-bar{position:sticky;top:0;z-index:35;background:rgba(11,15,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);text-align:left}
+.fsg-bar .fsg-in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.fsg-home{font:700 19px/1.2 "Playfair Display",Georgia,serif;color:#eef3f6;text-decoration:none;margin-right:auto;white-space:nowrap;letter-spacing:0}
+.fsg-home em{color:#ffd23f;font-style:italic}
+.fsg-nav{display:flex;gap:8px;align-items:center;margin:0;padding:0}
+.fsg-nav a{--c:#a98bff;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;white-space:nowrap;text-decoration:none;font:700 14.5px/1 Karla,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:2px solid color-mix(in srgb,var(--c) 70%,#000);box-shadow:inset 0 0 10px color-mix(in srgb,var(--c) 30%,transparent),0 0 10px color-mix(in srgb,var(--c) 30%,transparent);animation:fsgb 4.2s ease-in-out infinite;animation-delay:var(--d,0s);transition:background .2s}
+.fsg-nav a:hover{background:color-mix(in srgb,var(--c) 26%,transparent)}
+.fsg-nav a[aria-current=page]{background:var(--c);border-color:var(--c);color:#0b0f14;animation:none;box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.fsg-nav a:focus-visible,.fsg-home:focus-visible,.fsg-foot a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes fsgb{50%{box-shadow:inset 0 0 14px color-mix(in srgb,var(--c) 45%,transparent),0 0 24px color-mix(in srgb,var(--c) 70%,transparent);border-color:var(--c)}}
+@media(max-width:720px){.fsg-bar{position:relative}.fsg-bar .fsg-in{padding:10px 14px}.fsg-nav{width:100%;gap:7px;justify-content:space-between}.fsg-nav a{min-height:36px;padding:0 11px;font-size:13.5px;flex:none}.fsg-nav .fsg-long{display:none}}
+@media(max-width:360px){.fsg-nav a{padding:0 8px;font-size:12.5px}}
+.fsg-foot{position:relative;z-index:1;clear:both;margin-top:56px;border-top:1px solid rgba(255,255,255,.12);background:rgba(11,15,20,.6);color:#a9b4c2;font:15px/1.55 Karla,system-ui,sans-serif;text-align:left}
+.fsg-foot .fsg-in{max-width:1100px;margin:0 auto;padding:34px 20px 40px;display:grid;gap:22px}
+.fsg-letter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 20px;padding:20px 22px;border-radius:18px;text-decoration:none;color:#eef3f6;background:linear-gradient(135deg,rgba(255,79,163,.16),rgba(169,139,255,.1));border:1.5px solid rgba(255,79,163,.6);animation:fsgl 5s ease-in-out infinite}
+@keyframes fsgl{50%{box-shadow:0 0 30px -4px rgba(255,79,163,.6)}}
+.fsg-letter .k{grid-column:1;font:700 11px "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#ff4fa3}
+.fsg-letter .k b{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:999px;background:#3de0b0;color:#0b0f14}
+.fsg-letter .t{grid-column:1;font:900 clamp(22px,3vw,28px)/1.1 "Playfair Display",Georgia,serif;color:#eef3f6}
+.fsg-letter .d{grid-column:1;color:#a9b4c2}
+.fsg-letter .go{grid-column:2;grid-row:1/span 3;padding:12px 20px;border-radius:999px;background:#ff4fa3;color:#0b0f14;font:700 15px Karla,sans-serif;white-space:nowrap}
+.fsg-letter:hover .go{background:#ff7ac0}
+@media(max-width:600px){.fsg-letter{grid-template-columns:minmax(0,1fr)}.fsg-letter .go{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}}
+.fsg-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.fsg-row span{width:100%;font:700 11px "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#7f8a99}
+.fsg-row a{color:#eef3f6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:1px;font-weight:600}
+.fsg-row a:hover{border-color:#ffd23f;color:#ffd23f}
+.fsg-note{margin:0;font-size:14px;max-width:60em}
+.fsg-c{margin:0;font:700 11px "Space Mono",monospace;letter-spacing:.06em;color:#7f8a99}
+@media (prefers-reduced-motion:reduce){.fsg-nav a,.fsg-letter{animation:none!important}}
+</style>
+</head><body>
+<!--fsg-bar--><div class="fsg-bar" role="banner"><div class="fsg-in"><a class="fsg-home" href="./" aria-label="Feral Scripture home">Feral <em>Scripture</em></a><nav class="fsg-nav" aria-label="Feral Scripture"><a href="daily.html" style="--c:#a98bff;--d:0s">Field Page</a><a href="oracle.html" style="--c:#3de0b0;--d:-1s">Pull a card</a><a href="shop.html" style="--c:#ffd23f;--d:-2s">Field Shop</a><a href="https://feralscripture.substack.com/subscribe" style="--c:#ff4fa3;--d:-3s" target="_blank" rel="noopener"><span class="fsg-long">Sunday&nbsp;</span>Letter</a></nav></div></div><!--/fsg-bar-->
+<main>
+<header><img src="oracle-cards/back.jpg" alt="Feral Scripture Oracle card back"><h1>Feral Scripture Oracle</h1><p class="sub">A Mystic Deck for the Perpetually Rewilding · 44 cards · Guidebook</p></header>
 <h2>Before You Pull</h2>
 <p>This deck was made for seekers, writers, wanderers, and the perpetually rewilding. It will not tell you your future. It will remind you of something you already know and have been too busy, too hurt, or too brave to hear.</p>
 <p>Every card is a mirror and a sherpa. Some will comfort you. Some will poke the bruise. All of them are conspiring, the way the universe always has been, to walk you toward the fullest version of yourself.</p>
@@ -173,5 +211,5 @@ footer{color:var(--mute);font-size:.85em;text-align:center;margin-top:50px}a{col
 <h2>About the Deck</h2>
 <p>Feral Scripture is the pen name of a poet, teacher, gardener, and wanderer who started writing because his father told him to. Many of these cards carry lines from his poems. Designed as a companion for seekers, writers, wanderers, and the perpetually rewilding.</p>
 <p><a href="https://feralscripture.github.io/Feral-Scripture/">feralscripture.github.io/Feral-Scripture</a></p>
-<footer>© 2026 Feral Scripture. All rights reserved. This deck is for reflection and inspiration, not a substitute for professional advice.</footer>
+<!--fsg-foot--><div class="fsg-foot" role="contentinfo"><div class="fsg-in"><a class="fsg-letter" href="https://feralscripture.substack.com/subscribe" target="_blank" rel="noopener"><span class="k"><b>free</b>every Sunday</span><span class="t">✉ The Sunday Letter</span><span class="d">One card, one poem, one question, in your inbox Sunday morning.</span><span class="go">Subscribe →</span></a><nav class="fsg-row" aria-label="Explore"><span>explore the field</span><a href="./">Home</a><a href="daily.html">The Field Page</a><a href="oracle.html">Pull a card</a><a href="shop.html">The Field Shop</a><a href="wheel.html">Turn the wheel</a><a href="oracle-guide.html">Oracle guidebook</a></nav><nav class="fsg-row" aria-label="Follow"><span>follow along</span><a href="https://instagram.com/0rganicmechanic" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@0rganicmechanic" target="_blank" rel="noopener">TikTok</a><a href="https://feralscripture.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://youtube.com/playlist?list=PL4pnJsLs32lmbtdQSGFqY7EcpRJ9SkHZi" target="_blank" rel="noopener">YouTube</a><a href="https://www.pinterest.com/feralscripture/" target="_blank" rel="noopener">Pinterest</a><a href="https://gist.com/@FeralScripture" target="_blank" rel="noopener">Gist</a><a href="https://feralscripture.etsy.com" target="_blank" rel="noopener">Etsy</a><a href="https://www.amazon.com/author/feralscripture" target="_blank" rel="noopener">Books on Amazon</a><a href="https://buymeacoffee.com/feralscripture" target="_blank" rel="noopener">Buy Me a Coffee</a></nav><p class="fsg-note">This deck is for reflection and inspiration, not a substitute for professional advice. All rights reserved. <a href="oracle.html" style="color:#3de0b0">Pull a card free</a> any day.</p><p class="fsg-c">© 2026 Feral Scripture · Daniel Scharaldi · poems, photographs &amp; sound from the Gulf Coast</p></div></div><!--/fsg-foot-->
 </main></body></html>

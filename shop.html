@@ -35,13 +35,49 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
   gtag('js', new Date());
   gtag('config', 'G-XF3P44VN7E');
 </script>
+
+<style id="fsg-css">
+/* shared across pages: top bar, footer, button fonts */
+button{font-family:inherit}
+.fsg-bar{position:sticky;top:0;z-index:35;background:rgba(11,15,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);text-align:left}
+.fsg-bar .fsg-in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.fsg-home{font:700 19px/1.2 "Playfair Display",Georgia,serif;color:#eef3f6;text-decoration:none;margin-right:auto;white-space:nowrap;letter-spacing:0}
+.fsg-home em{color:#ffd23f;font-style:italic}
+.fsg-nav{display:flex;gap:8px;align-items:center;margin:0;padding:0}
+.fsg-nav a{--c:#a98bff;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;white-space:nowrap;text-decoration:none;font:700 14.5px/1 Karla,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:2px solid color-mix(in srgb,var(--c) 70%,#000);box-shadow:inset 0 0 10px color-mix(in srgb,var(--c) 30%,transparent),0 0 10px color-mix(in srgb,var(--c) 30%,transparent);animation:fsgb 4.2s ease-in-out infinite;animation-delay:var(--d,0s);transition:background .2s}
+.fsg-nav a:hover{background:color-mix(in srgb,var(--c) 26%,transparent)}
+.fsg-nav a[aria-current=page]{background:var(--c);border-color:var(--c);color:#0b0f14;animation:none;box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.fsg-nav a:focus-visible,.fsg-home:focus-visible,.fsg-foot a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes fsgb{50%{box-shadow:inset 0 0 14px color-mix(in srgb,var(--c) 45%,transparent),0 0 24px color-mix(in srgb,var(--c) 70%,transparent);border-color:var(--c)}}
+@media(max-width:720px){.fsg-bar{position:relative}.fsg-bar .fsg-in{padding:10px 14px}.fsg-nav{width:100%;gap:7px;justify-content:space-between}.fsg-nav a{min-height:36px;padding:0 11px;font-size:13.5px;flex:none}.fsg-nav .fsg-long{display:none}}
+@media(max-width:360px){.fsg-nav a{padding:0 8px;font-size:12.5px}}
+.fsg-foot{position:relative;z-index:1;clear:both;margin-top:56px;border-top:1px solid rgba(255,255,255,.12);background:rgba(11,15,20,.6);color:#a9b4c2;font:15px/1.55 Karla,system-ui,sans-serif;text-align:left}
+.fsg-foot .fsg-in{max-width:1100px;margin:0 auto;padding:34px 20px 40px;display:grid;gap:22px}
+.fsg-letter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 20px;padding:20px 22px;border-radius:18px;text-decoration:none;color:#eef3f6;background:linear-gradient(135deg,rgba(255,79,163,.16),rgba(169,139,255,.1));border:1.5px solid rgba(255,79,163,.6);animation:fsgl 5s ease-in-out infinite}
+@keyframes fsgl{50%{box-shadow:0 0 30px -4px rgba(255,79,163,.6)}}
+.fsg-letter .k{grid-column:1;font:700 11px "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#ff4fa3}
+.fsg-letter .k b{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:999px;background:#3de0b0;color:#0b0f14}
+.fsg-letter .t{grid-column:1;font:900 clamp(22px,3vw,28px)/1.1 "Playfair Display",Georgia,serif;color:#eef3f6}
+.fsg-letter .d{grid-column:1;color:#a9b4c2}
+.fsg-letter .go{grid-column:2;grid-row:1/span 3;padding:12px 20px;border-radius:999px;background:#ff4fa3;color:#0b0f14;font:700 15px Karla,sans-serif;white-space:nowrap}
+.fsg-letter:hover .go{background:#ff7ac0}
+@media(max-width:600px){.fsg-letter{grid-template-columns:minmax(0,1fr)}.fsg-letter .go{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}}
+.fsg-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.fsg-row span{width:100%;font:700 11px "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#7f8a99}
+.fsg-row a{color:#eef3f6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:1px;font-weight:600}
+.fsg-row a:hover{border-color:#ffd23f;color:#ffd23f}
+.fsg-note{margin:0;font-size:14px;max-width:60em}
+.fsg-c{margin:0;font:700 11px "Space Mono",monospace;letter-spacing:.06em;color:#7f8a99}
+@media (prefers-reduced-motion:reduce){.fsg-nav a,.fsg-letter{animation:none!important}}
+</style>
 </head>
 <body>
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:18px;height:60px}
-.top .home{font:700 18px "Playfair Display",serif;text-decoration:none;margin-right:auto}
+.top .home{font:700 19px "Playfair Display",serif;text-decoration:none;margin-right:auto;color:var(--ink)}
+.top .home em{color:#ffd23f;font-style:italic}.top .ha{display:none}
 .top nav{display:flex;gap:10px;font-size:15px;align-items:center}
 .top nav a{text-decoration:none;color:var(--mute)}
 .top nav a.pill{--c:#a98bff;color:var(--c);font-weight:700;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);border:2px solid color-mix(in srgb,var(--c) 70%,#000);box-shadow:inset 0 0 10px color-mix(in srgb,var(--c) 30%,transparent),0 0 10px color-mix(in srgb,var(--c) 30%,transparent);animation:pillb 4.2s ease-in-out infinite;animation-delay:var(--d,0s);transition:background .2s}
@@ -52,10 +88,10 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
 .top nav a:not(.pill):hover{color:var(--ink)}
 .top nav a,.top .home{white-space:nowrap}
 @media(max-width:560px){.top nav a.hide,.top nav .long{display:none}.top nav{gap:7px}.top nav a.pill{padding:6px 11px;font-size:14px}.top .home{font-size:16px}}
-@media(max-width:440px){.top .hn{display:none}.top .wrap{gap:10px}.top nav a.pill{padding:5px 10px;font-size:13.5px}}
+@media(max-width:440px){.top .hn{display:none}.top .ha{display:inline}.top .wrap{gap:10px}.top nav a.pill{padding:5px 10px;font-size:13.5px}}
 </style>
 <header class="top"><div class="wrap">
-  <a class="home" href="./" aria-label="Back to Feral Scripture home">←<span class="hn"> Feral Scripture</span></a>
+  <a class="home" href="./" aria-label="Feral Scripture home"><span class="hn">Feral <em>Scripture</em></span><span class="ha">←</span></a>
   <nav><a class="pill" style="--c:#ff4fa3" href="#lab">Shipped<span class="long"> to you</span></a><a class="pill" style="--c:#3de0b0;--d:-1.4s" href="#downloads">Downloads</a><a class="pill" style="--c:#ffd23f;--d:-2.8s" href="#classroom">Teachers</a><a class="hide" href="#how">How it works</a></nav>
 </div></header>
 
@@ -341,10 +377,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
 footer p{margin:0 auto 0 0;max-width:38em}
 footer a{color:var(--ink)}
 </style>
-<footer><div class="wrap">
-  <p>Every photograph and poem here is original work by Daniel Scharaldi. Checkout runs through the Feral Scripture shop on Etsy, directly through Payhip, on Amazon for the books, or through QPMN for the oracle deck.</p>
-  <a href="./">Home</a><a href="https://instagram.com/0rganicmechanic" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@0rganicmechanic" target="_blank" rel="noopener">TikTok</a><a href="https://gist.com/@FeralScripture" target="_blank" rel="noopener">Gist</a><a href="https://www.pinterest.com/feralscripture/" target="_blank" rel="noopener">Pinterest</a><a href="https://feralscripture.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://buymeacoffee.com/feralscripture" target="_blank" rel="noopener">Buy me a coffee</a>
-</div></footer>
+<!--fsg-foot--><div class="fsg-foot" role="contentinfo"><div class="fsg-in"><nav class="fsg-row" aria-label="Explore"><span>explore the field</span><a href="./">Home</a><a href="daily.html">The Field Page</a><a href="oracle.html">Pull a card</a><a href="shop.html">The Field Shop</a><a href="wheel.html">Turn the wheel</a><a href="oracle-guide.html">Oracle guidebook</a></nav><nav class="fsg-row" aria-label="Follow"><span>follow along</span><a href="https://instagram.com/0rganicmechanic" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@0rganicmechanic" target="_blank" rel="noopener">TikTok</a><a href="https://feralscripture.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://youtube.com/playlist?list=PL4pnJsLs32lmbtdQSGFqY7EcpRJ9SkHZi" target="_blank" rel="noopener">YouTube</a><a href="https://www.pinterest.com/feralscripture/" target="_blank" rel="noopener">Pinterest</a><a href="https://gist.com/@FeralScripture" target="_blank" rel="noopener">Gist</a><a href="https://feralscripture.etsy.com" target="_blank" rel="noopener">Etsy</a><a href="https://www.amazon.com/author/feralscripture" target="_blank" rel="noopener">Books on Amazon</a><a href="https://buymeacoffee.com/feralscripture" target="_blank" rel="noopener">Buy Me a Coffee</a></nav><p class="fsg-note">Every photograph and poem here is original work by Daniel Scharaldi. Checkout runs through the Feral Scripture shop on Etsy, directly through Payhip, on Amazon for the books, or through QPMN for the oracle deck.</p><p class="fsg-c">© 2026 Feral Scripture · Daniel Scharaldi · poems, photographs &amp; sound from the Gulf Coast</p></div></div><!--/fsg-foot-->
 
 <style>
 dialog{border:0;padding:0;border-radius:24px;max-width:min(880px,94vw);width:100%;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6)}

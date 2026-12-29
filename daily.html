@@ -97,10 +97,47 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 
 @media (prefers-reduced-motion:reduce){.word{animation:none}}
 </style>
+
+<style id="fsg-css">
+/* shared across pages: top bar, footer, button fonts */
+button{font-family:inherit}
+.fsg-bar{position:sticky;top:0;z-index:35;background:rgba(11,15,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);text-align:left}
+.fsg-bar .fsg-in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.fsg-home{font:700 19px/1.2 "Playfair Display",Georgia,serif;color:#eef3f6;text-decoration:none;margin-right:auto;white-space:nowrap;letter-spacing:0}
+.fsg-home em{color:#ffd23f;font-style:italic}
+.fsg-nav{display:flex;gap:8px;align-items:center;margin:0;padding:0}
+.fsg-nav a{--c:#a98bff;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;white-space:nowrap;text-decoration:none;font:700 14.5px/1 Karla,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:2px solid color-mix(in srgb,var(--c) 70%,#000);box-shadow:inset 0 0 10px color-mix(in srgb,var(--c) 30%,transparent),0 0 10px color-mix(in srgb,var(--c) 30%,transparent);animation:fsgb 4.2s ease-in-out infinite;animation-delay:var(--d,0s);transition:background .2s}
+.fsg-nav a:hover{background:color-mix(in srgb,var(--c) 26%,transparent)}
+.fsg-nav a[aria-current=page]{background:var(--c);border-color:var(--c);color:#0b0f14;animation:none;box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.fsg-nav a:focus-visible,.fsg-home:focus-visible,.fsg-foot a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes fsgb{50%{box-shadow:inset 0 0 14px color-mix(in srgb,var(--c) 45%,transparent),0 0 24px color-mix(in srgb,var(--c) 70%,transparent);border-color:var(--c)}}
+@media(max-width:720px){.fsg-bar{position:relative}.fsg-bar .fsg-in{padding:10px 14px}.fsg-nav{width:100%;gap:7px;justify-content:space-between}.fsg-nav a{min-height:36px;padding:0 11px;font-size:13.5px;flex:none}.fsg-nav .fsg-long{display:none}}
+@media(max-width:360px){.fsg-nav a{padding:0 8px;font-size:12.5px}}
+.fsg-foot{position:relative;z-index:1;clear:both;margin-top:56px;border-top:1px solid rgba(255,255,255,.12);background:rgba(11,15,20,.6);color:#a9b4c2;font:15px/1.55 Karla,system-ui,sans-serif;text-align:left}
+.fsg-foot .fsg-in{max-width:1100px;margin:0 auto;padding:34px 20px 40px;display:grid;gap:22px}
+.fsg-letter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 20px;padding:20px 22px;border-radius:18px;text-decoration:none;color:#eef3f6;background:linear-gradient(135deg,rgba(255,79,163,.16),rgba(169,139,255,.1));border:1.5px solid rgba(255,79,163,.6);animation:fsgl 5s ease-in-out infinite}
+@keyframes fsgl{50%{box-shadow:0 0 30px -4px rgba(255,79,163,.6)}}
+.fsg-letter .k{grid-column:1;font:700 11px "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#ff4fa3}
+.fsg-letter .k b{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:999px;background:#3de0b0;color:#0b0f14}
+.fsg-letter .t{grid-column:1;font:900 clamp(22px,3vw,28px)/1.1 "Playfair Display",Georgia,serif;color:#eef3f6}
+.fsg-letter .d{grid-column:1;color:#a9b4c2}
+.fsg-letter .go{grid-column:2;grid-row:1/span 3;padding:12px 20px;border-radius:999px;background:#ff4fa3;color:#0b0f14;font:700 15px Karla,sans-serif;white-space:nowrap}
+.fsg-letter:hover .go{background:#ff7ac0}
+@media(max-width:600px){.fsg-letter{grid-template-columns:minmax(0,1fr)}.fsg-letter .go{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}}
+.fsg-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.fsg-row span{width:100%;font:700 11px "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#7f8a99}
+.fsg-row a{color:#eef3f6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:1px;font-weight:600}
+.fsg-row a:hover{border-color:#ffd23f;color:#ffd23f}
+.fsg-note{margin:0;font-size:14px;max-width:60em}
+.fsg-c{margin:0;font:700 11px "Space Mono",monospace;letter-spacing:.06em;color:#7f8a99}
+@media (prefers-reduced-motion:reduce){.fsg-nav a,.fsg-letter{animation:none!important}}
+</style>
 </head>
 <body>
+<!--fsg-bar--><div class="fsg-bar" role="banner"><div class="fsg-in"><a class="fsg-home" href="./" aria-label="Feral Scripture home">Feral <em>Scripture</em></a><nav class="fsg-nav" aria-label="Feral Scripture"><a href="daily.html" style="--c:#a98bff;--d:0s" aria-current="page">Field Page</a><a href="oracle.html" style="--c:#3de0b0;--d:-1s">Pull a card</a><a href="shop.html" style="--c:#ffd23f;--d:-2s">Field Shop</a><a href="https://feralscripture.substack.com/subscribe" style="--c:#ff4fa3;--d:-3s" target="_blank" rel="noopener"><span class="fsg-long">Sunday&nbsp;</span>Letter</a></nav></div></div><!--/fsg-bar-->
+
 <div class="wrap">
-<header><a href="./">← Feral Scripture</a><a href="shop.html">the field shop →</a></header>
+
 
 <section class="hero">
   <div class="kick">a daily practice · free</div>
@@ -158,12 +195,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
   <p class="note">Every question here comes from <em>The Scharaldi Sutra</em>, a guided journal of seven tenets and seven meditations.</p>
   <div class="cards">
     <a class="c" href="https://www.amazon.com/dp/B0HX4KDJCH" target="_blank" rel="noopener"><b>The Scharaldi Sutra</b><span>guided practice journal · paperback · black &amp; white $11.11 or full color $12.22 on Amazon →</span></a>
-    <a class="c" href="oracle.html"><b>Pull an oracle card</b><span>free · a card and a verse for the day →</span></a>
+    <a class="c" href="oracle.html"><b>Pull a card</b><span>free · a card and a verse for the day →</span></a>
     <a class="c" href="https://substack.com/@feralscripture" target="_blank" rel="noopener"><b>The Sunday Letter</b><span>one card, one poem, one question every Sunday · free →</span></a>
   </div>
 </section>
 
-<footer>Photographs and words: Daniel Scharaldi / Feral Scripture. Make as many pages as you like for your own keeping.</footer>
+<!--fsg-foot--><div class="fsg-foot" role="contentinfo"><div class="fsg-in"><a class="fsg-letter" href="https://feralscripture.substack.com/subscribe" target="_blank" rel="noopener"><span class="k"><b>free</b>every Sunday</span><span class="t">✉ The Sunday Letter</span><span class="d">One card, one poem, one question, in your inbox Sunday morning.</span><span class="go">Subscribe →</span></a><nav class="fsg-row" aria-label="Explore"><span>explore the field</span><a href="./">Home</a><a href="daily.html">The Field Page</a><a href="oracle.html">Pull a card</a><a href="shop.html">The Field Shop</a><a href="wheel.html">Turn the wheel</a><a href="oracle-guide.html">Oracle guidebook</a></nav><nav class="fsg-row" aria-label="Follow"><span>follow along</span><a href="https://instagram.com/0rganicmechanic" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@0rganicmechanic" target="_blank" rel="noopener">TikTok</a><a href="https://feralscripture.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://youtube.com/playlist?list=PL4pnJsLs32lmbtdQSGFqY7EcpRJ9SkHZi" target="_blank" rel="noopener">YouTube</a><a href="https://www.pinterest.com/feralscripture/" target="_blank" rel="noopener">Pinterest</a><a href="https://gist.com/@FeralScripture" target="_blank" rel="noopener">Gist</a><a href="https://feralscripture.etsy.com" target="_blank" rel="noopener">Etsy</a><a href="https://www.amazon.com/author/feralscripture" target="_blank" rel="noopener">Books on Amazon</a><a href="https://buymeacoffee.com/feralscripture" target="_blank" rel="noopener">Buy Me a Coffee</a></nav><p class="fsg-note">Photographs and words: Daniel Scharaldi / Feral Scripture. Make as many pages as you like for your own keeping.</p><p class="fsg-c">© 2026 Feral Scripture · Daniel Scharaldi · poems, photographs &amp; sound from the Gulf Coast</p></div></div><!--/fsg-foot-->
 </div>
 
 <img id="printImg" alt="">
@@ -293,5 +330,6 @@ function renderFile(){
 document.fonts.ready.then(()=>{setPage({...todayPage});renderFile()});
 Promise.all(["900 84px 'Playfair Display'","italic 700 40px 'Playfair Display'","400 46px Kalam","700 22px 'Space Mono'"].map(f=>document.fonts.load(f))).then(draw).catch(()=>{});
 </script>
+<script id="fsg-ov">document.querySelectorAll(".seal-ov,.keep-ov,.vd-ov").forEach(function(e){document.body.appendChild(e)})</script>
 </body>
 </html>
