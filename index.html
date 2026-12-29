@@ -2330,6 +2330,9 @@ body{overflow-x:clip!important}
 .fsv-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .fsv-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px Karla,system-ui,sans-serif;text-decoration:none;color:#0b0f14;background:var(--words)}
 .fsv-btn.ghost{background:transparent;color:var(--fs-ink);box-shadow:inset 0 0 0 1.5px var(--fs-line)}
+.fsv-btn.today{background:linear-gradient(135deg,#c9b2ff,#a98bff 55%,#8f6df0);color:#0b0f14;box-shadow:0 0 22px rgba(169,139,255,.45);animation:todayglow 4.5s ease-in-out infinite}
+@keyframes todayglow{50%{box-shadow:0 0 34px rgba(169,139,255,.75)}}
+@media (prefers-reduced-motion:reduce){.fsv-btn.today{animation:none}}
 .fsv-btn:hover{filter:brightness(1.08)}
 .fsv-btn:focus-visible,.fsv-chip:focus-visible,.fsv-top a:focus-visible,.fsv-el:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
@@ -2506,7 +2509,7 @@ html[data-theme="nebula"] body::after{background:radial-gradient(60% 50% at 80% 
 .fsv-door.oracle .ic i{width:40px;height:66px;border-radius:5px;background:center/cover url(oracle-cards/back.jpg);box-shadow:0 0 0 1.5px #ffd23f,0 6px 18px rgba(0,0,0,.5);rotate:-8deg;transition:rotate .4s}
 .fsv-door.oracle .ic i+i{position:absolute;rotate:7deg;translate:10px 2px;opacity:.7;z-index:-1}
 .fsv-door.oracle:hover .ic i{rotate:0deg}
-.fsv-door.oracle .free{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#3de0b0;color:#0b0f14;font:700 10px "Space Mono",monospace;vertical-align:2px}
+.fsv-door .free{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:999px;background:#3de0b0;color:#0b0f14;font:700 10px "Space Mono",monospace;vertical-align:2px}
 /* the shop: a little planet with the spinning ring, like the shop orb */
 .fsv-door.shop{--c:#ffd23f}
 .fsv-door.shop .ic i{position:absolute;inset:6px;border-radius:50%;background:center/cover url(studio/thumb/fs-204.jpg);box-shadow:0 0 0 2px #0b0f14,0 0 18px rgba(255,210,63,.6)}
@@ -2545,7 +2548,7 @@ $$('.section-label.centered').forEach(function(l){var t=l.textContent;l.textCont
 var h1=$('.name-primary');h1.innerHTML='Feral <em>Scripture</em>';
 var kick=el('p',{'class':'fsv-kick'},'poems, photographs &amp; sound from the Gulf Coast');
 h1.parentNode.insertBefore(kick,h1);
-var btns=el('div',{'class':'fsv-btns'},'<a class="fsv-btn" href="shop.html">✦ Enter the Field Shop</a><a class="fsv-btn ghost" href="https://substack.com/@feralscripture" target="_blank" rel="noopener">Read the words</a><a class="fsv-btn ghost" href="daily.html">Today’s Field Page</a>');
+var btns=el('div',{'class':'fsv-btns'},'<a class="fsv-btn" href="shop.html">✦ Enter the Field Shop</a><a class="fsv-btn today" href="daily.html">✧ Today’s Field Page</a>');
 var op=$('.opening-phrase');op.parentNode.insertBefore(btns,op.nextSibling);
 
 /* top bar */
@@ -2696,9 +2699,9 @@ var header=document.querySelector('.header');if(!header)return;
 var SEAL='<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="50" cy="50" r="40" stroke-dasharray="4 6"/><path d="M50 12 L55 45 L88 50 L55 55 L50 88 L45 55 L12 50 L45 45 Z" fill="currentColor" stroke="none"/><circle cx="50" cy="50" r="9" fill="#6b1a74" stroke="none"/></svg>';
 var d=document.createElement('nav');d.className='fsv-doors';d.setAttribute('aria-label','Start here');
 d.innerHTML=
- '<a class="fsv-door letter" href="#letter"><span class="ic"><i>'+SEAL+'</i></span><span><span class="k">free · every Sunday</span><b>The Sunday Letter</b><span class="d">One card, one poem, one question in your inbox. Leave anytime.</span><em>Break the seal →</em></span></a>'+
- '<a class="fsv-door oracle" href="oracle.html"><span class="ic"><i></i><i></i></span><span><span class="k">daily ritual <span class="free">free</span></span><b>Pull today’s card</b><span class="d">44 cards of art and verse. Your card, your question, saved for you.</span><em>Draw a card →</em></span></a>'+
- '<a class="fsv-door shop" href="shop.html"><span class="ic"><i></i></span><span><span class="k">the field shop</span><b>Take something home</b><span class="d">Canvas prints · books · the oracle deck · instant downloads</span><em>Step inside →</em></span></a>';
+ '<a class="fsv-door letter" href="#letter"><span class="ic"><i>'+SEAL+'</i></span><span><span class="k"><span class="free">free</span>every Sunday</span><b>The Sunday Letter</b><span class="d">One card, one poem, one question in your inbox. Leave anytime.</span><em>Break the seal →</em></span></a>'+
+ '<a class="fsv-door oracle" href="oracle.html"><span class="ic"><i></i><i></i></span><span><span class="k"><span class="free">free</span>daily ritual</span><b>Pull today’s card</b><span class="d">44 cards of art and verse. Your card, your question, saved for you.</span><em>Draw a card →</em></span></a>'+
+ '<a class="fsv-door shop" href="shop.html"><span class="ic"><i></i></span><span><span class="k">take something home</span><b>The Field Shop</b><span class="d">Canvas prints · books · the oracle deck · instant downloads</span><em>Step inside →</em></span></a>';
 header.parentNode.insertBefore(d,header.nextSibling);
 /* the letter door opens the Sunday Letter at the bottom and breaks its seal */
 var fsls=[].slice.call(document.querySelectorAll('.fsl[data-fsl]'));var L=fsls[fsls.length-1];if(L)L.id='letter';
